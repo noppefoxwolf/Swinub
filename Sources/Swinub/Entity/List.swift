@@ -38,7 +38,12 @@ public struct List: Codable, Identifiable, Equatable, Hashable, Sendable {
 
         public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.rawValue = try container.decode(String.self)
+            if let stringValue = try? container.decode(String.self) {
+                self.rawValue = stringValue
+            } else {
+                let intValue = try container.decode(Int64.self)
+                self.rawValue = String(intValue)
+            }
         }
 
         public func encode(to encoder: any Encoder) throws {

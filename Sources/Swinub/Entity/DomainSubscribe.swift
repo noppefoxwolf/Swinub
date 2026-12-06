@@ -26,20 +26,6 @@ public struct DomainSubscribe: Codable, Identifiable, Equatable, Hashable, Senda
         case updatedAt
     }
 
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.decode(ID.self, forKey: .id)
-        if let stringValue = try? container.decodeIfPresent(String.self, forKey: .listID) {
-            self.listID = List.ID(rawValue: stringValue)
-        } else if let intValue = try? container.decodeIfPresent(Int64.self, forKey: .listID) {
-            self.listID = List.ID(rawValue: String(intValue))
-        } else {
-            self.listID = nil
-        }
-        self.domain = try container.decode(String.self, forKey: .domain)
-        self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
-    }
-
     public struct ID: Equatable, Hashable, Sendable, Codable, CustomStringConvertible {
         public let rawValue: String
         public var description: String { rawValue }

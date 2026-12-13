@@ -4,7 +4,7 @@ import HTTPTypes
 /// Fetches servers from the joinmastodon.org server directory (api.joinmastodon.org).
 public struct GetServerDirectoryServers: HTTPEndpointRequest, Sendable {
     public typealias Response = [ServerDirectoryServer]
-    public typealias AuthorizationType = Never
+    public typealias AuthorizationValue = Never
 
     public init(
         host: String = "api.joinmastodon.org",

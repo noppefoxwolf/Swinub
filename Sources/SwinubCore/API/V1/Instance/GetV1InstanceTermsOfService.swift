@@ -4,7 +4,7 @@ import HTTPTypes
 // https://docs.joinmastodon.org/methods/instance/#terms_of_service
 public struct GetV1InstanceTermsOfService: HTTPEndpointRequest, Sendable {
     public typealias Response = TermsOfService
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(host: String, date: String? = nil, authorization: Authorization? = nil) {
         self.host = host

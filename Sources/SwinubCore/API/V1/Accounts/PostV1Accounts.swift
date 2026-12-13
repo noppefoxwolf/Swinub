@@ -4,7 +4,7 @@ import HTTPTypes
 // https://docs.joinmastodon.org/methods/accounts/#create
 public struct PostV1Accounts: HTTPEndpointRequest, Sendable {
     public typealias Response = OAuthToken
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(
         host: String,

@@ -4,7 +4,7 @@ import HTTPTypes
 /// - SeeAlso: https://nodeinfo.diaspora.software/
 public struct GetNodeInfo: HTTPEndpointRequest, Sendable {
     public typealias Response = NodeInfo
-    public typealias AuthorizationType = Never
+    public typealias AuthorizationValue = Never
 
     public init(link: NodeInfoLink) {
         self.link = link

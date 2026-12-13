@@ -3,7 +3,7 @@ import SwinubCore
 
 /// OAuth authorization using the out-of-band (copy/paste code) flow.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
-public struct OAuthOutOfBandAuthenticationService: Sendable {
+public struct OAuthAuthenticationService: Sendable {
     public static let redirectURI = "urn:ietf:wg:oauth:2.0:oob"
 
     private let session: any EndpointSession
@@ -20,7 +20,7 @@ public struct OAuthOutOfBandAuthenticationService: Sendable {
         clientName: String,
         scopes: [OAuthScope] = [.read],
         locale: Locale = .current
-    ) async throws -> OAuthOutOfBandAuthorizationRequest {
+    ) async throws -> OAuthAuthorizationRequest {
         let application = try await session.response(
             for: PostV1Apps(
                 host: host,
@@ -37,7 +37,7 @@ public struct OAuthOutOfBandAuthenticationService: Sendable {
             scopes: scopes
         ).makeURL(locale: locale)
 
-        return OAuthOutOfBandAuthorizationRequest(
+        return OAuthAuthorizationRequest(
             host: host,
             application: application,
             authorizationURL: authorizationURL,
@@ -47,7 +47,7 @@ public struct OAuthOutOfBandAuthenticationService: Sendable {
 
     public func exchange(
         code: String,
-        for request: OAuthOutOfBandAuthorizationRequest
+        for request: OAuthAuthorizationRequest
     ) async throws -> OAuthToken {
         try await session.response(
             for: PostOAuthToken(
@@ -64,7 +64,7 @@ public struct OAuthOutOfBandAuthenticationService: Sendable {
 
 /// Parameters for an out-of-band OAuth authorization request.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
-public struct OAuthOutOfBandAuthorizationRequest: Sendable {
+public struct OAuthAuthorizationRequest: Sendable {
     public let host: String
     public let application: MastodonApplication
     public let authorizationURL: URL

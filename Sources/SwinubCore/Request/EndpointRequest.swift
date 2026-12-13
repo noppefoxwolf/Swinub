@@ -3,7 +3,7 @@ import HTTPTypes
 
 public protocol EndpointRequest: Sendable {
     associatedtype Response: Decodable & Sendable
-    associatedtype AuthorizationType: Sendable
+    associatedtype AuthorizationValue: Sendable
 
     /// https
     var scheme: String { get }
@@ -17,7 +17,7 @@ public protocol EndpointRequest: Sendable {
     /// https://example.com/users/1
     var url: URL { get throws }
 
-    var authorization: AuthorizationType { get }
+    var authorization: AuthorizationValue { get }
 
     var queryItems: [URLQueryItem] { get }
 

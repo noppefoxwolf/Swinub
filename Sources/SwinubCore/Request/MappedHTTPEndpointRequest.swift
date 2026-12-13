@@ -16,7 +16,7 @@ public struct MappedHTTPEndpointRequest<Response: Decodable & Sendable, Base: HT
     }
 
     public var method: HTTPRequest.Method { base.method }
-    public var authorization: Base.AuthorizationType { base.authorization }
+    public var authorization: Base.AuthorizationValue { base.authorization }
     public var scheme: String { base.scheme }
     public var host: String { base.host }
     public var path: String { base.path }

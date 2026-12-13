@@ -4,7 +4,7 @@ import HTTPTypes
 /// Fetches categories from the joinmastodon.org server directory (api.joinmastodon.org).
 public struct GetServerDirectoryCategories: HTTPEndpointRequest, Sendable {
     public typealias Response = [ServerDirectoryCategory]
-    public typealias AuthorizationType = Never
+    public typealias AuthorizationValue = Never
 
     public init(host: String = "api.joinmastodon.org") {
         self.host = host

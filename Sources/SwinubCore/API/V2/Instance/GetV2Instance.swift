@@ -4,7 +4,7 @@ import HTTPTypes
 /// - SeeAlso: https://docs.joinmastodon.org/methods/instance/#v2
 public struct GetV2Instance: HTTPEndpointRequest, Sendable {
     public typealias Response = InstanceV2
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(host: String) {
         self.host = host

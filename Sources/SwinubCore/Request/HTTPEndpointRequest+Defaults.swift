@@ -13,7 +13,7 @@ extension HTTPEndpointRequest {
     }
 }
 
-extension HTTPEndpointRequest where AuthorizationType == Authorization {
+extension HTTPEndpointRequest where AuthorizationValue == Authorization {
     public func makeHTTPRequest() async throws -> (HTTPRequest, Data) {
         try await makeHTTPRequest(
             method: method,
@@ -25,7 +25,7 @@ extension HTTPEndpointRequest where AuthorizationType == Authorization {
     }
 }
 
-extension HTTPEndpointRequest where AuthorizationType == Authorization? {
+extension HTTPEndpointRequest where AuthorizationValue == Authorization? {
     public func makeHTTPRequest() async throws -> (HTTPRequest, Data) {
         try await makeHTTPRequest(
             method: method,

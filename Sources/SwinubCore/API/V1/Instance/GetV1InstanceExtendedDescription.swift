@@ -4,7 +4,7 @@ import HTTPTypes
 // https://docs.joinmastodon.org/methods/instance/#extended_description
 public struct GetV1InstanceExtendedDescription: HTTPEndpointRequest, Sendable {
     public typealias Response = ExtendedDescription
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(host: String, authorization: Authorization? = nil) {
         self.host = host

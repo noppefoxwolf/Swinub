@@ -4,7 +4,7 @@ import HTTPTypes
 // https://docs.joinmastodon.org/methods/directory/
 public struct GetV1Directory: HTTPEndpointRequest, Sendable {
     public typealias Response = [Account]
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public enum Order: String, Sendable {
         case active

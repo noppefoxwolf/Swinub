@@ -4,7 +4,7 @@ import HTTPTypes
 // https://docs.joinmastodon.org/methods/instance/#domain_blocks
 public struct GetV1InstanceDomainBlocks: HTTPEndpointRequest, Sendable {
     public typealias Response = [DomainBlock]
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(host: String, authorization: Authorization? = nil) {
         self.host = host

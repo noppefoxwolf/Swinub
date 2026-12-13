@@ -11,7 +11,7 @@ public struct GetWellKnownNodeInfoResponse: Codable, Sendable {
 /// - SeeAlso: https://nodeinfo.diaspora.software/
 public struct GetWellKnownNodeInfo: HTTPEndpointRequest, Sendable {
     public typealias Response = GetWellKnownNodeInfoResponse
-    public typealias AuthorizationType = Never
+    public typealias AuthorizationValue = Never
 
     public init(host: String) {
         self.host = host

@@ -25,11 +25,20 @@ public struct MastodonError: LocalizedError, Decodable, Sendable {
 
 public struct GeneralError: LocalizedError, Sendable {
     public var errorDescription: String?
+
+    public init(errorDescription: String?) {
+        self.errorDescription = errorDescription
+    }
 }
 
 public struct SwinubError: LocalizedError, Sendable {
     public let error: any Error
     public let httpResponse: HTTPResponse
+
+    public init(error: any Error, httpResponse: HTTPResponse) {
+        self.error = error
+        self.httpResponse = httpResponse
+    }
 
     public var errorDescription: String? {
         switch error {

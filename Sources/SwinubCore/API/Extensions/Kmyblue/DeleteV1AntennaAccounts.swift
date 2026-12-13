@@ -1,0 +1,27 @@
+import Foundation
+import HTTPTypes
+
+/// Kmyblue extension API (not part of the upstream Mastodon API).
+/// - SeeAlso: https://github.com/kmycode/mastodon/wiki/アンテナAPI
+public struct DeleteV1AntennaAccounts: HTTPEndpointRequest, Sendable {
+    public typealias Response = DeleteV1AntennaAccountsResponse
+
+    public init(id: Antenna.ID, accountIDs: [Account.ID], authorization: Authorization) {
+        self.id = id
+        self.accountIDs = accountIDs
+        self.authorization = authorization
+    }
+
+    public let id: Antenna.ID
+    public let accountIDs: [Account.ID]
+    public let authorization: Authorization
+    public var authority: String { authorization.host }
+    public let method: HTTPRequest.Method = .delete
+    public var path: String { "/api/v1/antennas/\(id)/accounts" }
+    public var body: EndpointRequestBody? {
+        .json(["account_ids": accountIDs.map(\.rawValue)])
+    }
+}
+
+/// - SeeAlso: https://github.com/kmycode/mastodon/wiki/アンテナAPI
+public struct DeleteV1AntennaAccountsResponse: Codable, Sendable {}

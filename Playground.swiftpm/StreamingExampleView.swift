@@ -1,10 +1,9 @@
 import SwiftUI
 import Swinub
-import SwinubStreaming
 
 struct StreamingExampleView: View {
     @State
-    var webSocketTask: WebSocketTask<SwinubStreaming.Message>
+    var webSocketTask: WebSocketTask<Message>
 
     @State
     var statuses: [Swinub.Status] = []

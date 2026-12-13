@@ -43,7 +43,7 @@ let package = Package(
                     package: "Swinub"
                 ),
                 .product(
-                    name: "SwinubAuthenticationServices",
+                    name: "Swinub_AuthenticationServices",
                     package: "Swinub"
                 )
             ],

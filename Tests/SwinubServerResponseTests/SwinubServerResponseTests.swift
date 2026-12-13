@@ -1,4 +1,5 @@
-import Swinub
+import Swinub_Core
+import Swinub_Foundation
 import Testing
 
 @Suite

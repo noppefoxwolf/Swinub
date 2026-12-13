@@ -348,8 +348,8 @@ public actor StreamingConnection {
     private func sleepForReconnect(attempt: Int, generation: UInt64) async {
         let delay = reconnectDelay(for: attempt)
         guard delay > .zero else { return }
-        let task = Task {
-            try? await Task.sleep(for: delay)
+        let task = Task<Void, Never> {
+            _ = try? await Task.sleep(for: delay)
         }
         sleepTask = task
         await task.value

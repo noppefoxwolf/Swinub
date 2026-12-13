@@ -12,13 +12,14 @@ struct MultipartBuilder {
 
         for item in items {
             if let part = try await item.load() {
+                let content = try await part.loadContent()
                 data.append(
                     Data.multipart(
                         boundary: boundary,
                         key: item.name,
-                        filename: part.filename,
-                        contentType: part.contentType,
-                        value: part.data
+                        filename: content.filename,
+                        contentType: content.contentType,
+                        value: content.data
                     )
                 )
             }

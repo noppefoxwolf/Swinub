@@ -12,12 +12,10 @@ public struct PostOAuthRevoke: HTTPEndpointRequest, Sendable {
         self.token = token
     }
 
-    var host: String
-    var clientID: String
-    var clientSecret: String
-    var token: String
-
-    public var authority: String { host }
+    public let host: String
+    let clientID: String
+    let clientSecret: String
+    let token: String
     public var path: String { "/oauth/revoke" }
     public let method: HTTPRequest.Method = .post
     public var body: EndpointRequestBody? {

@@ -14,7 +14,7 @@ public struct GetServerDirectoryServers: HTTPEndpointRequest, Sendable {
         ownership: String? = nil,
         registrations: String? = nil
     ) {
-        self.authority = host
+        self.host = host
         self.language = language
         self.category = category
         self.region = region
@@ -22,15 +22,15 @@ public struct GetServerDirectoryServers: HTTPEndpointRequest, Sendable {
         self.registrations = registrations
     }
 
-    public let authority: String
+    public let host: String
     public var path: String { "/servers" }
     public let method: HTTPRequest.Method = .get
 
-    public var language: String?
-    public var category: String?
-    public var region: String?
-    public var ownership: String?
-    public var registrations: String?
+    public let language: String?
+    public let category: String?
+    public let region: String?
+    public let ownership: String?
+    public let registrations: String?
 
     public var queryItems: [URLQueryItem] {
         var items: [URLQueryItem] = []

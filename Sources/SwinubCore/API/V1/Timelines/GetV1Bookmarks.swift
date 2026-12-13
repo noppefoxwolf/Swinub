@@ -11,10 +11,10 @@ public struct GetV1Bookmarks: HTTPEndpointRequest, Sendable {
     public let authorization: Authorization
     public var sinceID: Status.ID? = nil
     public var nextCursor: NextCursor? = nil
-    public var prevCursor: PrevCursor? = nil
+    public var previousCursor: PreviousCursor? = nil
     public var limit: Int = 20
 
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let path = "/api/v1/bookmarks"
     public let method: HTTPRequest.Method = .get
     public var queryItems: [URLQueryItem] {
@@ -25,7 +25,7 @@ public struct GetV1Bookmarks: HTTPEndpointRequest, Sendable {
         if let maxID = nextCursor?.maxID {
             items.append(URLQueryItem(name: "max_id", value: maxID))
         }
-        if let minID = prevCursor?.minID {
+        if let minID = previousCursor?.minID {
             items.append(URLQueryItem(name: "min_id", value: minID))
         }
         items.append(URLQueryItem(name: "limit", value: String(limit)))

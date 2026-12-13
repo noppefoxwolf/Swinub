@@ -5,7 +5,7 @@ import Testing
 @Suite
 struct CustomEmojiTests {
     @Test func fedibirdJSON() async throws {
-        // aliasesが無い場合でも[String]にはマッピングされないので、[String]?で持つ
+        // Kept as [String]? because a missing aliases key does not map to [String].
         let json = """
             {
               "shortcode": "shortcode",

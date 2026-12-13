@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/search/#v2
 public struct GetV2Search: HTTPEndpointRequest, Sendable {
-    public typealias Response = Search
+    public typealias Response = SearchResults
 
     public enum SearchType: String, Sendable {
         case accounts
@@ -12,8 +12,7 @@ public struct GetV2Search: HTTPEndpointRequest, Sendable {
     }
 
     public init(
-        authorization: Authorization,
-        q: String,
+        query: String,
         type: SearchType? = nil,
         resolve: Bool? = nil,
         following: Bool? = nil,
@@ -23,10 +22,11 @@ public struct GetV2Search: HTTPEndpointRequest, Sendable {
         minID: String? = nil,
         sinceID: String? = nil,
         limit: Int? = nil,
-        offset: Int? = nil
+        offset: Int? = nil,
+        authorization: Authorization
     ) {
         self.authorization = authorization
-        self.q = q
+        self.query = query
         self.type = type
         self.resolve = resolve
         self.following = following
@@ -40,7 +40,7 @@ public struct GetV2Search: HTTPEndpointRequest, Sendable {
     }
 
     public let authorization: Authorization
-    public let q: String
+    public let query: String
     public let type: SearchType?
     public let resolve: Bool?
     public let following: Bool?
@@ -51,11 +51,11 @@ public struct GetV2Search: HTTPEndpointRequest, Sendable {
     public let sinceID: String?
     public let limit: Int?
     public let offset: Int?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v2/search" }
     public var queryItems: [URLQueryItem] {
-        var items: [URLQueryItem] = [URLQueryItem(name: "q", value: q)]
+        var items: [URLQueryItem] = [URLQueryItem(name: "q", value: query)]
         if let type { items.append(URLQueryItem(name: "type", value: type.rawValue)) }
         if let resolve { items.append(URLQueryItem(name: "resolve", value: String(resolve))) }
         if let following { items.append(URLQueryItem(name: "following", value: String(following))) }

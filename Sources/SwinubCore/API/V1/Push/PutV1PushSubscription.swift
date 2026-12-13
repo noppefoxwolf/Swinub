@@ -10,9 +10,9 @@ public struct PutV1PushSubscription: HTTPEndpointRequest, Sendable {
     ) {
         self.authorization = authorization
     }
-    public var authorization: Authorization
+    public let authorization: Authorization
     public var configuration: SubscriptionConfiguration = .init()
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String { "/api/v1/push/subscription" }
     public var body: EndpointRequestBody? {

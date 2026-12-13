@@ -3,12 +3,12 @@ import Foundation
 import Swinub
 
 struct ScopeList: CustomStringConvertible, ExpressibleByArgument {
-    let scopes: [Scope]
+    let scopes: [OAuthScope]
     var description: String {
         scopes.map(\.rawValue).joined(separator: ",")
     }
 
-    init(scopes: [Scope]) {
+    init(scopes: [OAuthScope]) {
         self.scopes = scopes
     }
 
@@ -16,7 +16,7 @@ struct ScopeList: CustomStringConvertible, ExpressibleByArgument {
         let values = argument.split(separator: ",").map {
             String($0).trimmingCharacters(in: .whitespacesAndNewlines)
         }
-        let scopes = values.compactMap(Scope.init(rawValue:))
+        let scopes = values.compactMap(OAuthScope.init(rawValue:))
 
         guard scopes.count == values.count else {
             return nil

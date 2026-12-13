@@ -31,11 +31,11 @@ public struct PutV1Statuses: HTTPEndpointRequest, Sendable {
     }
 
     public init(
-        statusID: Status.ID,
+        id: Status.ID,
         parameters: Parameters,
         authorization: Authorization
     ) {
-        self.statusID = statusID
+        self.statusID = id
         self.parameters = parameters
         self.authorization = authorization
     }
@@ -43,7 +43,7 @@ public struct PutV1Statuses: HTTPEndpointRequest, Sendable {
     public let statusID: Status.ID
     public let parameters: Parameters
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String { "/api/v1/statuses/\(statusID)" }
 

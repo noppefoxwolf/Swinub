@@ -9,7 +9,7 @@ struct FollowedTagsTests {
         Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
     }
 
@@ -37,11 +37,11 @@ struct FollowedTagsTests {
     @Test
     func getFollowedTagsRequest() {
         let endpoint = GetV1FollowedTags(
-            authorization: authorization,
             maxID: "100",
             sinceID: "10",
             minID: "20",
-            limit: 100
+            limit: 100,
+            authorization: authorization
         )
 
         #expect(endpoint.method == .get)
@@ -56,7 +56,7 @@ struct FollowedTagsTests {
 
     @Test
     func postTagsFollowRequest() throws {
-        let endpoint = PostV1TagsFollow(
+        let endpoint = PostV1TagFollow(
             id: "caturday",
             authorization: authorization
         )
@@ -79,7 +79,7 @@ struct FollowedTagsTests {
 
     @Test
     func postTagsUnfollowRequest() throws {
-        let endpoint = PostV1TagsUnfollow(
+        let endpoint = PostV1TagUnfollow(
             id: "caturday",
             authorization: authorization
         )

@@ -15,7 +15,7 @@ public struct PutV1BookmarkCategory: HTTPEndpointRequest, Sendable {
     public let id: BookmarkCategory.ID
     public let title: String
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String { "/api/v1/bookmark_categories/\(id)" }
     public var body: EndpointRequestBody? {

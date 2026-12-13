@@ -13,11 +13,11 @@ public struct GetV1Directory: HTTPEndpointRequest, Sendable {
 
     public init(
         host: String,
-        authorization: Authorization? = nil,
         offset: Int? = nil,
         limit: Int? = nil,
         order: Order? = nil,
-        local: Bool? = nil
+        local: Bool? = nil,
+        authorization: Authorization? = nil
     ) {
         self.host = host
         self.authorization = authorization
@@ -28,12 +28,11 @@ public struct GetV1Directory: HTTPEndpointRequest, Sendable {
     }
 
     public let host: String
-    public var authorization: Authorization?
+    public let authorization: Authorization?
     public let offset: Int?
     public let limit: Int?
     public let order: Order?
     public let local: Bool?
-    public var authority: String { host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/directory" }
     public var queryItems: [URLQueryItem] {

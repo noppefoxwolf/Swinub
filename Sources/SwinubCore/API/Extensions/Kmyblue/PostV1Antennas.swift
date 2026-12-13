@@ -27,7 +27,7 @@ public struct PostV1Antennas: HTTPEndpointRequest, Sendable {
     public let ignoreReblog: Bool?
     public let favourite: Bool?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/antennas" }
     public var body: EndpointRequestBody? {

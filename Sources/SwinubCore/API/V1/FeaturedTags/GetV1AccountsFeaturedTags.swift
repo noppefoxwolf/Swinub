@@ -1,0 +1,18 @@
+import Foundation
+import HTTPTypes
+
+// https://docs.joinmastodon.org/methods/accounts/#featured_tags
+public struct GetV1AccountsFeaturedTags: HTTPEndpointRequest, Sendable {
+    public typealias Response = [FeaturedTag]
+
+    public init(id: Account.ID, authorization: Authorization) {
+        self.accountID = id
+        self.authorization = authorization
+    }
+
+    public let accountID: Account.ID
+    public let authorization: Authorization
+    public var host: String { authorization.host }
+    public let method: HTTPRequest.Method = .get
+    public var path: String { "/api/v1/accounts/\(accountID)/featured_tags" }
+}

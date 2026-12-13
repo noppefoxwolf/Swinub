@@ -13,7 +13,7 @@ public struct PostV1ReactionDeck: HTTPEndpointRequest, Sendable {
 
     public let emojis: [String]
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/reaction_deck" }
     public var body: EndpointRequestBody? {

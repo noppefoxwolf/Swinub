@@ -34,7 +34,7 @@ public struct GetV1TimelinesGroup: HTTPEndpointRequest, Sendable {
     public let onlyMedia: Bool?
     public let tagged: String?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/timelines/group/\(id)" }
     public var queryItems: [URLQueryItem] {

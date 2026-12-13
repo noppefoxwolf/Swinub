@@ -28,7 +28,7 @@ public struct GetV1EmojiReactions: HTTPEndpointRequest, Sendable {
     public let limit: Int?
     public let onlyMedia: Bool?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/emoji_reactions" }
     public var queryItems: [URLQueryItem] {

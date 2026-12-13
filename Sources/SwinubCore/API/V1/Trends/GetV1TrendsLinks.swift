@@ -3,21 +3,19 @@ import HTTPTypes
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/trends/#links
 public struct GetV1TrendsLinks: HTTPEndpointRequest, Sendable {
-    public typealias Response = [TrendsLink]
+    public typealias Response = [TrendLink]
 
-    public init(host: String, limit: Int? = nil, offset: Int? = nil, lang: String? = nil) {
+    public init(host: String, limit: Int? = nil, offset: Int? = nil, language: String? = nil) {
         self.host = host
         self.limit = limit
         self.offset = offset
-        self.lang = lang
+        self.language = language
     }
 
-    let host: String
+    public let host: String
     let limit: Int?
     let offset: Int?
-    let lang: String?
-
-    public var authority: String { host }
+    let language: String?
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/trends/links" }
     
@@ -32,8 +30,8 @@ public struct GetV1TrendsLinks: HTTPEndpointRequest, Sendable {
             items.append(URLQueryItem(name: "offset", value: String(offset)))
         }
         
-        if let lang = lang {
-            items.append(URLQueryItem(name: "lang", value: lang))
+        if let language {
+            items.append(URLQueryItem(name: "lang", value: language))
         }
         
         return items

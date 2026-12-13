@@ -15,10 +15,16 @@ extension Notification {
         public let id: String
         public let action: String
         public let text: String
-        public let statusIds: [Status.ID]?
+        public let statusIDs: [Status.ID]?
         public let createdAt: Date
         public let targetAccount: Account?
         public let appeal: Appeal?
+
+        enum CodingKeys: String, CodingKey {
+            case id, action, text
+            case statusIDs = "statusIds"
+            case createdAt, targetAccount, appeal
+        }
 
         public struct Appeal: Codable, Sendable {
             public let text: String
@@ -32,7 +38,7 @@ extension Notification {
         public let name: String
         public let description: String?
         public let language: String?
-        public let accountId: Account.ID
+        public let accountID: Account.ID
         public let local: Bool
         public let sensitive: Bool
         public let discoverable: Bool
@@ -52,7 +58,12 @@ extension Notification {
             public let id: String
             public let state: String
             public let createdAt: Date
-            public let accountId: Account.ID?
+            public let accountID: Account.ID?
+
+            enum CodingKeys: String, CodingKey {
+                case id, state, createdAt
+                case accountID = "accountId"
+            }
         }
     }
 
@@ -66,7 +77,7 @@ extension Notification {
 
 extension Notification.Collection {
     private enum DecodingKeys: String, CodingKey {
-        case id, uri, name, description, language, accountId, local, sensitive, discoverable, url, itemCount, createdAt, updatedAt, tag, items
+        case id, uri, name, description, language, accountID = "accountId", local, sensitive, discoverable, url, itemCount, createdAt, updatedAt, tag, items
     }
 
     public init(from decoder: any Decoder) throws {
@@ -76,7 +87,7 @@ extension Notification.Collection {
         self.name = try container.decode(String.self, forKey: .name)
         self.description = try container.decodeIfPresent(String.self, forKey: .description)
         self.language = try container.decodeIfPresent(String.self, forKey: .language)
-        self.accountId = try container.decode(Account.ID.self, forKey: .accountId)
+        self.accountID = try container.decode(Account.ID.self, forKey: .accountID)
         self.local = try container.decode(Bool.self, forKey: .local)
         self.sensitive = try container.decode(Bool.self, forKey: .sensitive)
         self.discoverable = try container.decode(Bool.self, forKey: .discoverable)

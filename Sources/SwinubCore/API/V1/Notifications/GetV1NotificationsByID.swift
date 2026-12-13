@@ -5,15 +5,15 @@ import HTTPTypes
 public struct GetV1NotificationsByID: HTTPEndpointRequest, Sendable {
     public typealias Response = Notification
 
-    public init(notificationID: Notification.ID, authorization: Authorization) {
-        self.notificationID = notificationID
+    public init(id: Notification.ID, authorization: Authorization) {
+        self.notificationID = id
         self.authorization = authorization
     }
     public let authorization: Authorization
-    public var notificationID: Notification.ID
+    public let notificationID: Notification.ID
     /// Set to an empty array to request all available fallback representations.
     public var supportedTypes: [String]?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/notifications/\(notificationID)" }
     public var queryItems: [URLQueryItem] {

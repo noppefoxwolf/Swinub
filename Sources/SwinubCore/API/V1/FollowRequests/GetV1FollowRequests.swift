@@ -6,10 +6,10 @@ public struct GetV1FollowRequests: HTTPEndpointRequest, Sendable {
     public typealias Response = [Account]
 
     public init(
-        authorization: Authorization,
         maxID: String? = nil,
         sinceID: String? = nil,
-        limit: Int? = nil
+        limit: Int? = nil,
+        authorization: Authorization
     ) {
         self.authorization = authorization
         self.maxID = maxID
@@ -19,7 +19,7 @@ public struct GetV1FollowRequests: HTTPEndpointRequest, Sendable {
 
     public var byAccountID: Account.ID { authorization.accountID }
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var path: String { "/api/v1/follow_requests" }
     public let method: HTTPRequest.Method = .get
 

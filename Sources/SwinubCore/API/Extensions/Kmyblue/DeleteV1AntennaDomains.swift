@@ -15,7 +15,7 @@ public struct DeleteV1AntennaDomains: HTTPEndpointRequest, Sendable {
     public let id: Antenna.ID
     public let domains: [String]
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/antennas/\(id)/domains" }
     public var body: EndpointRequestBody? {

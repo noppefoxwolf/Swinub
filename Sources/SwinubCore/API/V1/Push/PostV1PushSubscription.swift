@@ -10,8 +10,8 @@ public struct PostV1PushSubscription: HTTPEndpointRequest, Sendable {
         endpoint: URL,
         p256dh: Data,
         authKey: Data,
-        authorization: Authorization,
-        urlBuilder: (URL) -> URL  // { $0.appending(path: extra) }
+        urlBuilder: (URL) -> URL,
+        authorization: Authorization
     ) {
         self.authorization = authorization
 
@@ -20,7 +20,7 @@ public struct PostV1PushSubscription: HTTPEndpointRequest, Sendable {
         self.p256dh = p256dh
         self.authKey = authKey
     }
-    public var authorization: Authorization
+    public let authorization: Authorization
     let endpoint: URL
     let p256dh: Data
     let authKey: Data
@@ -62,7 +62,7 @@ public struct PostV1PushSubscription: HTTPEndpointRequest, Sendable {
         set { alerts.emojiReaction = newValue }
     }
 
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/push/subscription" }
     public var body: EndpointRequestBody? {

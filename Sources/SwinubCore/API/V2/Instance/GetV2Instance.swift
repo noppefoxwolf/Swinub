@@ -10,9 +10,8 @@ public struct GetV2Instance: HTTPEndpointRequest, Sendable {
         self.host = host
     }
 
-    let host: String
+    public let host: String
     public var authorization: Authorization?
-    public var authority: String { host }
     public var path: String { "/api/v2/instance" }
     public let method: HTTPRequest.Method = .get
 }

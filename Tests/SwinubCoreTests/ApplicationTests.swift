@@ -19,7 +19,7 @@ struct ApplicationTests {
         let data = Data(json.utf8)
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
-        let application = try decoder.decode(Application.self, from: data)
+        let application = try decoder.decode(MastodonApplication.self, from: data)
         #expect(application.vapidKey == nil)
     }
 }

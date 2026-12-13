@@ -3,27 +3,27 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/search/#v2
 public struct GetV2SearchHashtags: HTTPEndpointRequest, Sendable {
-    public typealias Response = Search
+    public typealias Response = SearchResults
 
-    public init(authorization: Authorization, q: String) {
+    public init(query: String, authorization: Authorization) {
         self.authorization = authorization
-        self.q = q
+        self.query = query
     }
 
-    public var authorization: Authorization
-    let q: String
+    public let authorization: Authorization
+    let query: String
     public var limit: Int = 20
     public var offset: Int? = nil
     public var excludeUnreviewed: Bool = false
     public var nextCursor: NextCursor? = nil
-    public var prevCursor: PrevCursor? = nil
+    public var previousCursor: PreviousCursor? = nil
 
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v2/search" }
     public var queryItems: [URLQueryItem] {
         var items: [URLQueryItem] = [
-            URLQueryItem(name: "q", value: q),
+            URLQueryItem(name: "q", value: query),
             URLQueryItem(name: "type", value: "hashtags"),
             URLQueryItem(name: "limit", value: String(limit)),
         ]
@@ -39,7 +39,7 @@ public struct GetV2SearchHashtags: HTTPEndpointRequest, Sendable {
         if let maxID = nextCursor?.maxID {
             items.append(URLQueryItem(name: "max_id", value: maxID))
         }
-        if let minID = prevCursor?.minID {
+        if let minID = previousCursor?.minID {
             items.append(URLQueryItem(name: "min_id", value: minID))
         }
 

@@ -20,7 +20,7 @@ public struct PostV1Accounts: HTTPEndpointRequest, Sendable {
         self.authorization = Authorization(
             host: host,
             accountID: .init(rawValue: ""),
-            oauthToken: appAccessToken
+            accessToken: appAccessToken
         )
         self.username = username
         self.email = email
@@ -31,14 +31,13 @@ public struct PostV1Accounts: HTTPEndpointRequest, Sendable {
     }
 
     public let host: String
-    public var authorization: Authorization?
+    public let authorization: Authorization?
     public let username: String
     public let email: String
     public let password: String
     public let agreement: Bool
     public let locale: String
     public let reason: String?
-    public var authority: String { host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/accounts" }
     public var body: EndpointRequestBody? {

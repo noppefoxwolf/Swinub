@@ -6,12 +6,12 @@ public struct PostV1Filter: HTTPEndpointRequest, Sendable {
     public typealias Response = FilterV1
 
     public init(
-        authorization: Authorization,
         phrase: String,
         context: [FilterContextV1],
         irreversible: Bool,
         wholeWord: Bool,
-        expiresIn: Int?
+        expiresIn: Int?,
+        authorization: Authorization
     ) {
         self.authorization = authorization
         self.phrase = phrase
@@ -26,7 +26,7 @@ public struct PostV1Filter: HTTPEndpointRequest, Sendable {
     let irreversible: Bool
     let wholeWord: Bool
     let expiresIn: Int?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/filters" }
     public var body: EndpointRequestBody? {

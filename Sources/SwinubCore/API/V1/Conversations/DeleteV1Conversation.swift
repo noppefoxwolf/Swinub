@@ -12,7 +12,7 @@ public struct DeleteV1Conversation: HTTPEndpointRequest, Sendable {
 
     public let id: Conversation.ID
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/conversations/\(id)" }
 }

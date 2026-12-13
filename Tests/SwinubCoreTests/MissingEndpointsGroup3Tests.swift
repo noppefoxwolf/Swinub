@@ -9,7 +9,7 @@ struct MissingEndpointsGroup3Tests {
         Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
     }
 
@@ -138,42 +138,42 @@ struct MissingEndpointsGroup3Tests {
     @Test
     func filterRequests() throws {
         #expect(
-            GetV2FiltersKeywords(authorization: authorization, filterID: "1").path
+            GetV2FilterKeywords(id: "1", authorization: authorization).path
                 == "/api/v2/filters/1/keywords"
         )
         #expect(
-            GetV2FiltersKeyword(authorization: authorization, keywordID: .init(rawValue: "2")).path
+            GetV2FilterKeyword(id: .init(rawValue: "2"), authorization: authorization).path
                 == "/api/v2/filters/keywords/2"
         )
-        let put = PutV2FiltersKeywords(
-            authorization: authorization,
-            keywordID: .init(rawValue: "2"),
-            keywordsAttribute: KeywordsAttribute(keyword: "other", wholeWord: false)
+        let put = PutV2FilterKeyword(
+            id: .init(rawValue: "2"),
+            keyword: FilterKeywordInput(keyword: "other", wholeWord: false),
+            authorization: authorization
         )
         #expect(put.method == .put)
         #expect(put.path == "/api/v2/filters/keywords/2")
 
         #expect(
-            GetV2FiltersStatuses(authorization: authorization, filterID: "1").path
+            GetV2FilterStatuses(id: "1", authorization: authorization).path
                 == "/api/v2/filters/1/statuses"
         )
-        let post = PostV2FiltersStatuses(
-            authorization: authorization,
+        let post = PostV2FilterStatuses(
             filterID: "1",
-            statusID: .init(rawValue: "3")
+            statusID: .init(rawValue: "3"),
+            authorization: authorization
         )
         #expect(post.method == .post)
         #expect(post.path == "/api/v2/filters/1/statuses")
         let decoded = try post.decode(Data(#"{"id":"897","status_id":"3"}"#.utf8))
-        #expect(decoded.statusId.rawValue == "3")
+        #expect(decoded.statusID.rawValue == "3")
 
         #expect(
-            GetV2FiltersStatus(authorization: authorization, filterStatusID: .init(rawValue: "897")).path
+            GetV2FilterStatus(id: .init(rawValue: "897"), authorization: authorization).path
                 == "/api/v2/filters/statuses/897"
         )
-        let delete = DeleteV2FiltersStatuses(
-            authorization: authorization,
-            filterStatusID: .init(rawValue: "897")
+        let delete = DeleteV2FilterStatus(
+            id: .init(rawValue: "897"),
+            authorization: authorization
         )
         #expect(delete.method == .delete)
         #expect(delete.path == "/api/v2/filters/statuses/897")

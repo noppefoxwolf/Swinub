@@ -15,7 +15,7 @@ public struct PatchV2NotificationsPolicy: HTTPEndpointRequest, Sendable {
     public var forNewAccounts: NotificationPolicy.Value?
     public var forPrivateMentions: NotificationPolicy.Value?
     public var forLimitedAccounts: NotificationPolicy.Value?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .patch
     public var path: String { "/api/v2/notifications/policy" }
     public var body: EndpointRequestBody? {

@@ -28,7 +28,7 @@ public struct GetV1TimelinesPersonal: HTTPEndpointRequest, Sendable {
     public let limit: Int?
     public let onlyMedia: Bool?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/timelines/personal" }
     public var queryItems: [URLQueryItem] {

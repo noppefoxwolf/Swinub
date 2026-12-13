@@ -7,7 +7,7 @@ struct NotificationTests {
     private let authorization = Authorization(
         host: "example.com",
         accountID: .init(rawValue: "1"),
-        oauthToken: "test"
+        accessToken: "test"
     )
 
     @Test func notificationQueryEncodesEachTypeAsAnArrayElement() {
@@ -21,7 +21,7 @@ struct NotificationTests {
         request.types = []
         #expect(!request.queryItems.contains { $0.name == "types[]" })
 
-        var detail = GetV1NotificationsByID(notificationID: .init(rawValue: "1"), authorization: authorization)
+        var detail = GetV1NotificationsByID(id: .init(rawValue: "1"), authorization: authorization)
         #expect(detail.queryItems.isEmpty)
         detail.supportedTypes = []
         #expect(detail.queryItems == [URLQueryItem(name: "supported_types[]", value: "")])
@@ -68,10 +68,10 @@ struct NotificationTests {
         #expect(notifications[4].type == .emojiReaction)
         let encodedKind = try JSONEncoder().encode(notifications[5].type)
         #expect(String(decoding: encodedKind, as: UTF8.self) == #""custom_notification""#)
-        #expect(notifications[0].report?.statusIds?.first?.rawValue == "27")
+        #expect(notifications[0].report?.statusIDs?.first?.rawValue == "27")
         #expect(notifications[1].event?.targetName == "example.org")
         #expect(notifications[2].moderationWarning?.appeal?.state == "pending")
-        #expect(notifications[3].collection?.items.first?.accountId?.rawValue == "1")
+        #expect(notifications[3].collection?.items.first?.accountID?.rawValue == "1")
         #expect(notifications[3].fallback?.title == "Added to a collection")
         #expect(notifications[3].groupKey == "ungrouped-5")
         #expect(notifications[3].filtered == true)
@@ -84,8 +84,8 @@ struct NotificationTests {
             endpoint: try #require(URL(string: "https://example.com/push")),
             p256dh: Data(),
             authKey: Data(),
-            authorization: authorization,
-            urlBuilder: { $0 }
+            urlBuilder: { $0 },
+            authorization: authorization
         )
         post.mention = true
         post.alerts.adminSignUp = true

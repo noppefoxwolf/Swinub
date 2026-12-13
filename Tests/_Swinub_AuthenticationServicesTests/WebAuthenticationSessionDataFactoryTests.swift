@@ -8,8 +8,8 @@ struct WebAuthenticationSessionDataFactoryTests {
     @Test func makeURL() async throws {
         let factory = WebAuthenticationSessionDataFactory(
             host: "",
-            clientId: "",
-            redirectUri: "",
+            clientID: "",
+            redirectURI: "",
             scopes: []
         )
         let url = try factory.makeURL(

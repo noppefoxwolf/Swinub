@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/accounts/#familiar_followers
 public struct GetV1AccountsFamiliarFollowers: HTTPEndpointRequest, Sendable {
-    public typealias Response = [FamiliarFollowers]
+    public typealias Response = [FamiliarFollowersResult]
 
     public init(ids: [Account.ID], authorization: Authorization) {
         self.accountIDs = ids
@@ -12,7 +12,7 @@ public struct GetV1AccountsFamiliarFollowers: HTTPEndpointRequest, Sendable {
 
     public let accountIDs: [Account.ID]
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/accounts/familiar_followers" }
     public var queryItems: [URLQueryItem] {

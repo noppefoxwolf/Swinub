@@ -5,17 +5,17 @@ import Testing
 @Suite
 struct FedibirdExtensionsTests {
     private var authorization: Authorization {
-        Authorization(host: "fedibird.com", accountID: .init(rawValue: "account-1"), oauthToken: "token")
+        Authorization(host: "fedibird.com", accountID: .init(rawValue: "account-1"), accessToken: "token")
     }
 
     @Test
-    func keywordSubscribeRequestAndDecode() throws {
-        let endpoint = PostV1KeywordSubscribes(keyword: "swift", authorization: authorization)
+    func keywordSubscriptionRequestAndDecode() throws {
+        let endpoint = PostV1KeywordSubscriptions(keyword: "swift", authorization: authorization)
         #expect(endpoint.path == "/api/v1/keyword_subscribes")
         let json = #"{"id":"1","name":null,"keyword":"swift","exclude_keyword":null,"ignorecase":true,"regexp":false,"ignore_block":false,"disabled":false,"match_hashtags":true,"match_urls":false}"#
         let decoded = try endpoint.decode(Data(json.utf8))
         #expect(decoded.keyword == "swift")
-        #expect(decoded.ignorecase == true)
+        #expect(decoded.ignoreCase == true)
     }
 
     @Test

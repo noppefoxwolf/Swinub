@@ -19,7 +19,7 @@ public struct PostV1HashtagMutes: HTTPEndpointRequest, Sendable {
     public let name: String
     public let expiresIn: Int?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/hashtag_mutes" }
     public var body: EndpointRequestBody? {

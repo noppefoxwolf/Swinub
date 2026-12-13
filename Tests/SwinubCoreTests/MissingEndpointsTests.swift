@@ -9,13 +9,13 @@ struct MissingEndpointsTests {
         Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
     }
 
     @Test
     func conversationsRequests() {
-        let get = GetV1Conversations(authorization: authorization, limit: 20)
+        let get = GetV1Conversations(limit: 20, authorization: authorization)
         #expect(get.method == .get)
         #expect(get.path == "/api/v1/conversations")
         #expect(get.queryItems == [URLQueryItem(name: "limit", value: "20")])
@@ -27,7 +27,7 @@ struct MissingEndpointsTests {
         #expect(delete.method == .delete)
         #expect(delete.path == "/api/v1/conversations/1")
 
-        let read = PostV1ConversationsRead(
+        let read = PostV1ConversationRead(
             id: .init(rawValue: "1"),
             authorization: authorization
         )
@@ -45,7 +45,7 @@ struct MissingEndpointsTests {
 
     @Test
     func domainBlockRequests() throws {
-        let post = PostV1DomainBlocks(domain: "example.com", authorization: authorization)
+        let post = PostV1DomainBlock(domain: "example.com", authorization: authorization)
         #expect(post.method == .post)
         let body = try #require(post.body)
         switch body {
@@ -56,7 +56,7 @@ struct MissingEndpointsTests {
             #expect(Bool(false))
         }
 
-        let delete = DeleteV1DomainBlocks(domain: "example.com", authorization: authorization)
+        let delete = DeleteV1DomainBlock(domain: "example.com", authorization: authorization)
         #expect(delete.method == .delete)
         #expect(delete.path == "/api/v1/domain_blocks")
     }
@@ -77,7 +77,7 @@ struct MissingEndpointsTests {
 
     @Test
     func pollAndPushRequests() {
-        let poll = GetV1Polls(id: .init(rawValue: "1"), authorization: authorization)
+        let poll = GetV1Poll(id: .init(rawValue: "1"), authorization: authorization)
         #expect(poll.method == .get)
         #expect(poll.path == "/api/v1/polls/1")
 

@@ -30,7 +30,7 @@ public struct ScheduledStatus: Codable, Identifiable, Sendable {
 extension ScheduledStatus {
     public struct Params: Codable, Sendable {
         public let text: String
-        public let mediaIds: [MediaAttachment.ID]?
+        public let mediaIDs: [MediaAttachment.ID]?
         public let sensitive: Bool?
         public let spoilerText: String?
         public let visibility: StatusVisibility?
@@ -39,12 +39,23 @@ extension ScheduledStatus {
         public let poll: Poll?
         public let idempotency: String?
         public let withRateLimit: Bool?
-        public let inReplyToId: Status.ID?
-        public let applicationId: Int?
+        public let inReplyToID: Status.ID?
+        public let applicationID: Int?
         // API Version 7
-        public let quotedStatusId: Status.ID?
+        public let quotedStatusID: Status.ID?
         // API Version 7
         public let quoteApprovalPolicy: QuoteApprovalPolicy?
+
+        enum CodingKeys: String, CodingKey {
+            case text
+            case mediaIDs = "mediaIds"
+            case sensitive, spoilerText, visibility, language, scheduledAt, poll
+            case idempotency, withRateLimit
+            case inReplyToID = "inReplyToId"
+            case applicationID = "applicationId"
+            case quotedStatusID = "quotedStatusId"
+            case quoteApprovalPolicy
+        }
 
         public struct Poll: Codable, Equatable, Sendable {
             public let options: [String]

@@ -18,7 +18,7 @@ public struct PostV1Markers: HTTPEndpointRequest, Sendable {
     public let homeLastReadID: String?
     public let notificationsLastReadID: String?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/markers" }
     public var body: EndpointRequestBody? {

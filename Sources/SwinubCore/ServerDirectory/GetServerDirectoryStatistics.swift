@@ -7,10 +7,10 @@ public struct GetServerDirectoryStatistics: HTTPEndpointRequest, Sendable {
     public typealias AuthorizationType = Never
 
     public init(host: String = "api.joinmastodon.org") {
-        self.authority = host
+        self.host = host
     }
 
-    public let authority: String
+    public let host: String
     public var path: String { "/statistics" }
     public let method: HTTPRequest.Method = .get
 }

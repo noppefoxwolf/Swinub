@@ -14,7 +14,7 @@ public struct PutV1AnnouncementsReactions: HTTPEndpointRequest, Sendable {
     public let id: Announcement.ID
     public let name: String
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String {
         let encodedName = name.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? name

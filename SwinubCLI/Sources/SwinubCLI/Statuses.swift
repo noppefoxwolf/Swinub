@@ -67,13 +67,13 @@ struct Statuses: AsyncParsableCommand {
             throw ValidationError("Pass --account or --account-id.")
         }
 
-        var request = GetV1AccountStatuses(
-            accountID: targetAccountID,
+        var request = GetV1AccountsStatuses(
+            id: targetAccountID,
             authorization: authorization
         )
         request.limit = limit
         request.nextCursor = maxID.map(NextCursor.init(maxID:))
-        request.prevCursor = minID.map(PrevCursor.init(minID:))
+        request.previousCursor = minID.map(PreviousCursor.init(minID:))
         request.sinceID = sinceID.map(Status.ID.init(rawValue:))
         request.pinned = pinned
         request.onlyMedia = onlyMedia

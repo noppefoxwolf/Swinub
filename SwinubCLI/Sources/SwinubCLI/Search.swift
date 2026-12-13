@@ -50,19 +50,19 @@ struct Search: AsyncParsableCommand {
         let result: Swinub.Search
         switch type {
         case .statuses:
-            var request = GetV2SearchStatuses(authorization: authorization, q: query)
+            var request = GetV2SearchStatuses(query: query, authorization: authorization)
             request.limit = limit
             request.nextCursor = maxID.map(NextCursor.init(maxID:))
-            request.prevCursor = minID.map(PrevCursor.init(minID:))
+            request.previousCursor = minID.map(PreviousCursor.init(minID:))
             request.resolve = resolve
             result = try await SwinubDefaults.session.response(for: request).response
         case .hashtags:
-            var request = GetV2SearchHashtags(authorization: authorization, q: query)
+            var request = GetV2SearchHashtags(query: query, authorization: authorization)
             request.limit = limit
             request.offset = offset
             request.excludeUnreviewed = excludeUnreviewed
             request.nextCursor = maxID.map(NextCursor.init(maxID:))
-            request.prevCursor = minID.map(PrevCursor.init(minID:))
+            request.previousCursor = minID.map(PreviousCursor.init(minID:))
             result = try await SwinubDefaults.session.response(for: request).response
         }
 

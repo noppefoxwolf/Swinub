@@ -9,7 +9,7 @@ struct ScheduledStatusesTests {
         Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
     }
 
@@ -51,7 +51,7 @@ struct ScheduledStatusesTests {
         let status = try decoder.decode(ScheduledStatus.self, from: Data(json.utf8))
         #expect(status.id == .init(rawValue: "3221"))
         #expect(status.params.text == "test post")
-        #expect(status.params.mediaIds == [.init(rawValue: "123"), .init(rawValue: "456")])
+        #expect(status.params.mediaIDs == [.init(rawValue: "123"), .init(rawValue: "456")])
         #expect(status.params.sensitive == true)
         #expect(status.params.spoilerText == "CW")
         #expect(status.params.visibility == .unlisted)
@@ -60,9 +60,9 @@ struct ScheduledStatusesTests {
         #expect(status.params.poll == .init(options: ["Yes", "No"], expiresIn: 86_400, multiple: false, hideTotals: true))
         #expect(status.params.idempotency == "idem-1")
         #expect(status.params.withRateLimit == false)
-        #expect(status.params.inReplyToId == .init(rawValue: "999"))
-        #expect(status.params.applicationId == 42)
-        #expect(status.params.quotedStatusId == .init(rawValue: "888"))
+        #expect(status.params.inReplyToID == .init(rawValue: "999"))
+        #expect(status.params.applicationID == 42)
+        #expect(status.params.quotedStatusID == .init(rawValue: "888"))
         #expect(status.params.quoteApprovalPolicy == .followers)
         #expect(status.mediaAttachments.isEmpty)
     }
@@ -70,11 +70,11 @@ struct ScheduledStatusesTests {
     @Test
     func getScheduledStatusesRequest() {
         let endpoint = GetV1ScheduledStatuses(
-            authorization: authorization,
             maxID: .init(rawValue: "100"),
             sinceID: .init(rawValue: "10"),
             minID: .init(rawValue: "20"),
-            limit: 40
+            limit: 40,
+            authorization: authorization
         )
 
         #expect(endpoint.method == .get)

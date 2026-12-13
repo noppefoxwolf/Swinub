@@ -5,14 +5,14 @@ import HTTPTypes
 public struct PostV1StatusesUnpin: HTTPEndpointRequest, Sendable {
     public typealias Response = Status
 
-    public init(statusID: Status.ID, authorization: Authorization) {
+    public init(id: Status.ID, authorization: Authorization) {
         self.authorization = authorization
-        self.statusID = statusID
+        self.statusID = id
     }
 
-    public var authorization: Authorization
+    public let authorization: Authorization
     public let statusID: Status.ID
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/statuses/\(statusID)/unpin" }
 }

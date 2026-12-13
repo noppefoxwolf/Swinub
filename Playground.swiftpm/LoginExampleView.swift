@@ -22,8 +22,8 @@ struct LoginExampleView: View {
                 }()
                 let dataFactory = WebAuthenticationSessionDataFactory(
                     host: host,
-                    clientId: app.clientId,
-                    redirectUri: app.redirectUri
+                    clientID: app.clientID,
+                    redirectURI: app.redirectURI
                 )
                 let url = try dataFactory.makeURL(locale: Locale(identifier: "en-US"))
                 let callbackURLScheme = try dataFactory.makeCallbackURLScheme()

@@ -7,7 +7,7 @@ extension StreamingEndpointRequest {
     func makeHeaderFields(authorization: Authorization?) -> HTTPFields {
         var headerFields = HTTPFields()
         if let authorization {
-            headerFields[.authorization] = "Bearer \(authorization.oauthToken)"
+            headerFields[.authorization] = "Bearer \(authorization.accessToken)"
             headerFields[.userAgent] = authorization.userAgent
         }
         return headerFields

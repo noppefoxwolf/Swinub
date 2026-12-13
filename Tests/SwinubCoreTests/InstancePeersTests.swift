@@ -9,7 +9,7 @@ struct InstancePeersTests {
     @Test func requestDefaults() async throws {
         let request = GetV1InstancePeers(host: "mastodon.social")
         #expect(request.method == .get)
-        #expect(request.authority == "mastodon.social")
+        #expect(request.host == "mastodon.social")
         #expect(request.path == "/api/v1/instance/peers")
         #expect(request.authorization == nil)
         #expect(try request.url.absoluteString == "https://mastodon.social/api/v1/instance/peers")
@@ -24,7 +24,7 @@ struct InstancePeersTests {
         let authorization = Authorization(
             host: "mastodon.social",
             accountID: Account.ID(rawValue: "1"),
-            oauthToken: "test-token",
+            accessToken: "test-token",
             userAgent: "SwinubTests"
         )
         let request = GetV1InstancePeers(

@@ -99,9 +99,9 @@ public struct InstanceConfiguration: Codable, Sendable {
     
     /// api/v2/instance only
     public let urls: InstanceURLsConfiguration?
-    // fedibird拡張
+    // Fedibird extension.
     public let search: InstanceSearchConfiguration?
-    // firefish拡張
+    // Firefish extension.
     public let reactions: InstanceReactionsConfiguration?
 }
 
@@ -127,7 +127,7 @@ public struct InstanceMediaAttachmentsConfiguration: Codable, Sendable {
     public let imageSizeLimit: Int
     public let imageMatrixLimit: Int
     public let videoSizeLimit: Int
-    // IceShrinp系ではvideoFrameRateLimitの代わりにvideoFrameLimitが採用されているケースがある
+    // IceShrinp-family servers may use videoFrameLimit instead of videoFrameRateLimit.
     // https://rindo.garden/api/v1/instance
     public let videoFrameLimit: Int?
     public let videoFrameRateLimit: Int?
@@ -144,13 +144,13 @@ public struct InstancePollsConfiguration: Codable, Sendable {
 
 /// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceSearchConfiguration: Codable, Sendable {
-    // fedibird拡張ではあるが、同じキーがあるとは限らないので念の為optionalにしている
+    // Fedibird extension.ではあるが、同じキーがあるとは限らないので念の為optionalにしている
     public let supportedPrefix: [String]?
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceReactionsConfiguration: Codable, Sendable {
-    // firefish拡張ではあるが、同じキーがあるとは限らないので念の為optionalにしている
+    // Firefish extension.ではあるが、同じキーがあるとは限らないので念の為optionalにしている
     public let maxReactions: Int?
     public let defaultReaction: String?
 }

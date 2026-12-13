@@ -2,7 +2,7 @@ import Foundation
 import RegexBuilder
 
 /// Pagination cursor derived from the `Link` response header.
-public struct PrevCursor: Codable, Equatable, Sendable {
+public struct PreviousCursor: Codable, Equatable, Sendable {
     public init(minID: String) {
         self.minID = minID
     }
@@ -28,7 +28,7 @@ fileprivate enum Relation: String {
 public struct ResponseHeaderLinkDecoder {
     public init() {}
 
-    public func decode(from data: Data) -> (prev: PrevCursor?, next: NextCursor?) {
+    public func decode(from data: Data) -> (previous: PreviousCursor?, next: NextCursor?) {
         let urlReference = Reference<URL?>()
         let relReference = Reference<Relation?>()
         let regex = Regex {
@@ -59,12 +59,12 @@ public struct ResponseHeaderLinkDecoder {
             #"""#
         }
 
-        var prevCursor: PrevCursor? = nil
+        var previousCursor: PreviousCursor? = nil
         var nextCursor: NextCursor? = nil
 
         let text = String(data: data, encoding: .utf8)
         guard let text else {
-            return (prev: nil, next: nil)
+            return (previous: nil, next: nil)
         }
 
         for match in text.matches(of: regex) {
@@ -86,10 +86,10 @@ public struct ResponseHeaderLinkDecoder {
                 nextCursor = NextCursor(maxID: maxID)
             case .prev:
                 guard let minID = components.getQueryValue(forName: "min_id") else { continue }
-                prevCursor = PrevCursor(minID: minID)
+                previousCursor = PreviousCursor(minID: minID)
             }
         }
-        return (prev: prevCursor, next: nextCursor)
+        return (previous: previousCursor, next: nextCursor)
     }
 }
 

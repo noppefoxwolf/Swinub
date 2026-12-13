@@ -44,11 +44,11 @@ struct ScheduledStatuses: AsyncParsableCommand {
             )
             let statuses = try await SwinubDefaults.session.response(
                 for: GetV1ScheduledStatuses(
-                    authorization: authorization,
                     maxID: maxID.map(ScheduledStatus.ID.init(rawValue:)),
                     sinceID: sinceID.map(ScheduledStatus.ID.init(rawValue:)),
                     minID: minID.map(ScheduledStatus.ID.init(rawValue:)),
-                    limit: limit
+                    limit: limit,
+                    authorization: authorization
                 )
             ).response
 

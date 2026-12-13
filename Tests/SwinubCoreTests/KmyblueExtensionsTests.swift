@@ -10,7 +10,7 @@ struct KmyblueExtensionsTests {
         Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
     }
 
@@ -94,17 +94,18 @@ struct KmyblueExtensionsTests {
         let deck = try post.decode(Data(#"[{"name":"igyo","url":"https://example.com/igyo.png","static_url":"https://example.com/igyo-static.png","width":32,"height":32}]"#.utf8))
         #expect(deck.first?.name == "igyo")
         #expect(deck.first?.width == 32)
+        #expect(deck.first?.staticURL?.absoluteString == "https://example.com/igyo-static.png")
     }
 
     @Test
     func listFavouriteAndStatusExtensionRequests() {
-        let favourite = PostV1ListFavourite(id: .init(rawValue: "5"), authorization: authorization)
+        let favourite = PostV1ListsFavourite(id: .init(rawValue: "5"), authorization: authorization)
         #expect(favourite.path == "/api/v1/lists/5/favourite")
 
-        let referred = GetV1StatusReferredBy(id: .init(rawValue: "10"), authorization: authorization)
+        let referred = GetV1StatusesReferredBy(id: .init(rawValue: "10"), authorization: authorization)
         #expect(referred.path == "/api/v1/statuses/10/referred_by")
 
-        let mentioned = GetV1StatusMentionedBy(id: .init(rawValue: "10"), authorization: authorization)
+        let mentioned = GetV1StatusesMentionedBy(id: .init(rawValue: "10"), authorization: authorization)
         #expect(mentioned.path == "/api/v1/statuses/10/mentioned_by")
 
         let reactions = GetV1EmojiReactions(authorization: authorization)

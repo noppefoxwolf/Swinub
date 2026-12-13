@@ -20,10 +20,10 @@ struct TransportTests {
         let authorization = Authorization(
             host: "example.com",
             accountID: .init(rawValue: "1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
-        let request = DeleteV1ListAccounts(
-            id: .init(rawValue: "10"),
+        let request = DeleteV1ListsAccounts(
+            listID: .init(rawValue: "10"),
             accountIDs: [.init(rawValue: "1"), .init(rawValue: "2")],
             authorization: authorization
         )
@@ -42,7 +42,7 @@ struct TransportTests {
         let authorization = Authorization(
             host: "example.com",
             accountID: .init(rawValue: "1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
         let request = GetV1TimelinesHome(authorization: authorization)
         let (_, data) = try await request.makeHTTPRequest()
@@ -55,7 +55,7 @@ struct TransportTests {
         request.authorization = Authorization(
             host: "example.com",
             accountID: .init(rawValue: "1"),
-            oauthToken: "secret-token",
+            accessToken: "secret-token",
             userAgent: "TestAgent/1.0"
         )
 

@@ -29,7 +29,7 @@ public struct PutV1Antenna: HTTPEndpointRequest, Sendable {
     public let ignoreReblog: Bool?
     public let favourite: Bool?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String { "/api/v1/antennas/\(id)" }
     public var body: EndpointRequestBody? {

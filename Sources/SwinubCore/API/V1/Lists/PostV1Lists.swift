@@ -21,7 +21,7 @@ public struct PostV1Lists: HTTPEndpointRequest, Sendable {
     public let repliesPolicy: List.RepliesPolicy?
     public let exclusive: Bool?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/lists" }
     public var body: EndpointRequestBody? {

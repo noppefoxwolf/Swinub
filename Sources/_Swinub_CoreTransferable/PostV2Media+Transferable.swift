@@ -6,8 +6,8 @@ import SwinubCore
 extension PostV2Media {
     /// Creates a request from a `Transferable` media value.
     public init(
-        authorization: Authorization,
-        media: any Transferable & Sendable
+        media: any Transferable & Sendable,
+        authorization: Authorization
     ) async throws {
         self.init(
             authorization: authorization,

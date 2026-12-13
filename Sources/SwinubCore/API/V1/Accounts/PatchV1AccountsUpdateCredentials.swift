@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/accounts/#update_credentials
 public struct PatchV1AccountsUpdateCredentials: HTTPEndpointRequest, Sendable {
-    public typealias Response = VerifyCredentialAccount
+    public typealias Response = VerifyCredentialsAccount
     
     public init(authorization: Authorization) {
         self.authorization = authorization
@@ -35,7 +35,7 @@ public struct PatchV1AccountsUpdateCredentials: HTTPEndpointRequest, Sendable {
         public var value: String
     }
     
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var path: String { "/api/v1/accounts/update_credentials" }
     public let method: HTTPRequest.Method = .patch
     

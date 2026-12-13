@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/statuses/#delete
 public struct DeleteV1Statuses: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1StatusesResponse
+    public typealias Response = EmptyResponse
 
     public init(id: Status.ID, authorization: Authorization) {
         self.authorization = authorization
@@ -17,4 +17,3 @@ public struct DeleteV1Statuses: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/statuses/#delete
-public struct DeleteV1StatusesResponse: Codable, Sendable {}

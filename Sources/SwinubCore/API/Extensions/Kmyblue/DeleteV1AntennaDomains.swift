@@ -4,7 +4,7 @@ import HTTPTypes
 /// Kmyblue extension API (not part of the upstream Mastodon API).
 /// - SeeAlso: https://github.com/kmycode/mastodon/wiki/アンテナAPI
 public struct DeleteV1AntennaDomains: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1AntennaDomainsResponse
+    public typealias Response = EmptyResponse
 
     public init(id: Antenna.ID, domains: [String], authorization: Authorization) {
         self.id = id
@@ -23,5 +23,3 @@ public struct DeleteV1AntennaDomains: HTTPEndpointRequest, Sendable {
     }
 }
 
-/// - SeeAlso: https://github.com/kmycode/mastodon/wiki/アンテナAPI
-public struct DeleteV1AntennaDomainsResponse: Codable, Sendable {}

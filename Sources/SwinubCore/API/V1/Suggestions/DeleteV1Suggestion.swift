@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/suggestions/#remove
 public struct DeleteV1Suggestion: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1SuggestionsResponse
+    public typealias Response = EmptyResponse
 
     public init(id: Account.ID, authorization: Authorization) {
         self.accountID = id
@@ -18,4 +18,3 @@ public struct DeleteV1Suggestion: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/suggestions/#remove
-public struct DeleteV1SuggestionsResponse: Codable, Sendable {}

@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/grouped_notifications/#dismiss-group
 public struct PostV2NotificationsGroupDismiss: HTTPEndpointRequest, Sendable {
-    public typealias Response = PostV2NotificationsGroupDismissResponse
+    public typealias Response = EmptyResponse
 
     public init(groupKey: String, authorization: Authorization) {
         self.groupKey = groupKey
@@ -18,4 +18,3 @@ public struct PostV2NotificationsGroupDismiss: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/grouped_notifications/#dismiss-group
-public struct PostV2NotificationsGroupDismissResponse: Codable, Sendable {}

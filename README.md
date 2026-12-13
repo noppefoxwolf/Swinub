@@ -50,7 +50,10 @@ import _Swinub_Foundation
 ## Usage
 
 Create an `Authorization` with the instance host and an OAuth access token.
-Set your own `userAgent` so instances can tell your app apart.
+The host is the bare instance host (optionally with a port), without a
+scheme or path. Set your own `userAgent` so instances can tell your app
+apart: the default (`dev.noppe.Swinub`) is shared by every consumer that
+does not set one.
 
 ```swift
 import Swinub
@@ -85,6 +88,15 @@ let links = httpResponse.paginationLinks
 let nextOffset = links.next?.offset
 let nextQueryItems = links.next?.queryItems
 ```
+
+### Rate limits
+
+`httpResponse.rateLimit` parses the `X-RateLimit-Limit`,
+`X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers into a typed
+`RateLimit` (`limit`/`remaining` as `Int?`, `reset` as `Date?`), or `nil`
+when the response carries none of them. It is available on the
+`HTTPResponse` inside a thrown `SwinubError` too, so a `429` handler can
+read `reset` without digging through header fields.
 
 ### Streaming
 
@@ -134,6 +146,20 @@ mislead, the final segment is singular (`GetV1Status`, `GetV1Poll`,
 `GetV1Tag`). In endpoint initializers, a single ID parameter is labeled
 `id:` (multiple IDs keep named labels such as `filterID:`/`statusID:`), and
 `authorization:` always comes last.
+
+## Known limitations
+
+- **No `Idempotency-Key` support.** Endpoints cannot add arbitrary
+  headers, so there is currently no way to send an `Idempotency-Key`
+  when creating a status. Retrying a request whose response was lost can
+  therefore post twice. This is a known constraint, recorded here rather
+  than papered over with a speculative header API; it needs a deliberate
+  design (for example a `headers` property on endpoints) if it is added.
+- **Host strings are not normalized.** `Authorization.host` (and the
+  `host:` of unauthenticated endpoints) must be a bare host, optionally
+  with a port (`mastodon.social`, `localhost:3000`). Passing a scheme or
+  a path (`https://mastodon.social`) will not produce a valid request
+  URL.
 
 ## Apps Using
 

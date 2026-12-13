@@ -3,7 +3,7 @@ import HTTPTypes
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#delete-v1
 public struct DeleteV1Filter: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1FilterResponse
+    public typealias Response = EmptyResponse
 
     public init(
         id: String,
@@ -20,4 +20,3 @@ public struct DeleteV1Filter: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#delete-v1
-public struct DeleteV1FilterResponse: Codable, Sendable {}

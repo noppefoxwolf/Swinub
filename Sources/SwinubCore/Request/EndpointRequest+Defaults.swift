@@ -1,10 +1,6 @@
 import Foundation
 import HTTPTypes
 
-struct RequestFailedToMakeComponentsError: LocalizedError {
-    var errorDescription: String? { "Request failed to make url components." }
-}
-
 extension EndpointRequest {
     public var url: URL {
         get throws {
@@ -20,6 +16,15 @@ extension EndpointRequest {
     }
 
     public func decode(_ data: Data) throws -> Response {
+        // Some servers answer empty-body endpoints with 204 and no body at
+        // all instead of `{}`. Normalize that here, in the one decode path
+        // every transport goes through, so `EmptyResponse` endpoints do not
+        // fail on a successful response. Other response types keep failing:
+        // an empty body carries none of their fields.
+        let data = data.allSatisfy({ $0 == 0x20 || $0 == 0x09 || $0 == 0x0A || $0 == 0x0D })
+            && Response.self == EmptyResponse.self
+            ? Data("{}".utf8)
+            : data
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         decoder.dateDecodingStrategy = .iso8601WithOptionalFractionalSeconds

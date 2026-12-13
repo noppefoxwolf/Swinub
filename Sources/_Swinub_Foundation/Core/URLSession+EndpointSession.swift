@@ -21,36 +21,54 @@ extension URLSession: EndpointSession {
             (responseData, httpResponse) = try await self.data(for: httpRequest)
         }
 
-        do {
-            switch httpResponse.status.kind {
-            case .successful:
-                let response = try request.decode(responseData)
-                return (response, httpResponse)
+        return try decodeTransportResponse(
+            for: request,
+            data: responseData,
+            httpResponse: httpResponse
+        )
+    }
+}
+
+/// Turns a completed transport response into the endpoint's `Response`,
+/// or throws `SwinubError` wrapping the server/decoding error.
+///
+/// Split out of `URLSession.response(for:)` so the status/body handling
+/// (including empty-body `EmptyResponse` endpoints) is testable without
+/// stubbing `URLSession`, which is not reliably available on Linux.
+func decodeTransportResponse<T: HTTPEndpointRequest>(
+    for request: T,
+    data responseData: Data,
+    httpResponse: HTTPResponse
+) throws -> (response: T.Response, httpResponse: HTTPResponse) {
+    do {
+        switch httpResponse.status.kind {
+        case .successful:
+            let response = try request.decode(responseData)
+            return (response, httpResponse)
+        default:
+            switch httpResponse.headerFields[.contentType] {
+            case let .some(contentType) where contentType.contains("text/html"):
+                #if canImport(Darwin)
+                let errorDescription = String(
+                    localized: "Service Unavailable",
+                    bundle: .module
+                )
+                #else
+                let errorDescription = "Service Unavailable"
+                #endif
+                throw MessageError(errorDescription: errorDescription)
+            case let .some(contentType) where contentType.contains("text/plain"):
+                let errorDescription = String(data: responseData, encoding: .utf8)
+                throw MessageError(errorDescription: errorDescription)
             default:
-                switch httpResponse.headerFields[.contentType] {
-                case let .some(contentType) where contentType.contains("text/html"):
-                    #if canImport(Darwin)
-                    let errorDescription = String(
-                        localized: "Service Unavailable",
-                        bundle: .module
-                    )
-                    #else
-                    let errorDescription = "Service Unavailable"
-                    #endif
-                    throw MessageError(errorDescription: errorDescription)
-                case let .some(contentType) where contentType.contains("text/plain"):
-                    let errorDescription = String(data: responseData, encoding: .utf8)
-                    throw MessageError(errorDescription: errorDescription)
-                default:
-                    let decoder = JSONDecoder()
-                    decoder.keyDecodingStrategy = .convertFromSnakeCase
-                    decoder.dateDecodingStrategy = .iso8601WithOptionalFractionalSeconds
-                    throw try decoder.decode(MastodonError.self, from: responseData)
-                }
+                let decoder = JSONDecoder()
+                decoder.keyDecodingStrategy = .convertFromSnakeCase
+                decoder.dateDecodingStrategy = .iso8601WithOptionalFractionalSeconds
+                throw try decoder.decode(MastodonError.self, from: responseData)
             }
-        } catch {
-            throw SwinubError(error: error, httpResponse: httpResponse)
         }
+    } catch {
+        throw SwinubError(error: error, httpResponse: httpResponse)
     }
 }
 

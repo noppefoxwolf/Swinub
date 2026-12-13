@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/notifications/#clear
 public struct PostV1NotificationsClear: HTTPEndpointRequest, Sendable {
-    public typealias Response = PostV1NotificationsClearResponse
+    public typealias Response = EmptyResponse
 
     public init(authorization: Authorization) {
         self.authorization = authorization
@@ -16,4 +16,3 @@ public struct PostV1NotificationsClear: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/notifications/#clear
-public struct PostV1NotificationsClearResponse: Codable, Sendable {}

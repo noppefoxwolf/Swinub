@@ -4,7 +4,7 @@ import HTTPTypes
 /// Kmyblue extension API (not part of the upstream Mastodon API).
 /// - SeeAlso: https://github.com/kmycode/mastodon/wiki/アンテナAPI
 public struct PostV1AntennaExcludeAccounts: HTTPEndpointRequest, Sendable {
-    public typealias Response = PostV1AntennaExcludeAccountsResponse
+    public typealias Response = EmptyResponse
 
     public init(id: Antenna.ID, accountIDs: [Account.ID], authorization: Authorization) {
         self.id = id
@@ -23,5 +23,3 @@ public struct PostV1AntennaExcludeAccounts: HTTPEndpointRequest, Sendable {
     }
 }
 
-/// - SeeAlso: https://github.com/kmycode/mastodon/wiki/アンテナAPI
-public struct PostV1AntennaExcludeAccountsResponse: Codable, Sendable {}

@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/filters/#statuses-remove
 public struct DeleteV2FilterStatus: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV2FiltersStatusesResponse
+    public typealias Response = EmptyResponse
 
     public init(id: FilterStatus.ID, authorization: Authorization) {
         self.authorization = authorization
@@ -18,4 +18,3 @@ public struct DeleteV2FilterStatus: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#statuses-remove
-public struct DeleteV2FiltersStatusesResponse: Codable, Sendable {}

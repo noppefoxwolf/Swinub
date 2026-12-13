@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/domain_blocks/#block
 public struct PostV1DomainBlock: HTTPEndpointRequest, Sendable {
-    public typealias Response = PostV1DomainBlocksResponse
+    public typealias Response = EmptyResponse
 
     public init(domain: String, authorization: Authorization) {
         self.domain = domain
@@ -21,4 +21,3 @@ public struct PostV1DomainBlock: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/domain_blocks/#block
-public struct PostV1DomainBlocksResponse: Codable, Sendable {}

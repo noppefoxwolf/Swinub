@@ -3,7 +3,7 @@ import HTTPTypes
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#keywords-delete
 public struct DeleteV2FilterKeyword: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV2FiltersKeywordsResponse
+    public typealias Response = EmptyResponse
 
     public init(
         id: String,
@@ -21,4 +21,3 @@ public struct DeleteV2FilterKeyword: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#keywords-delete
-public struct DeleteV2FiltersKeywordsResponse: Codable, Sendable {}

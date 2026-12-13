@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/featured_tags/#unfeature
 public struct DeleteV1FeaturedTag: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1FeaturedTagsResponse
+    public typealias Response = EmptyResponse
 
     public init(id: FeaturedTag.ID, authorization: Authorization) {
         self.id = id
@@ -18,4 +18,3 @@ public struct DeleteV1FeaturedTag: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/featured_tags/#unfeature
-public struct DeleteV1FeaturedTagsResponse: Codable, Sendable {}

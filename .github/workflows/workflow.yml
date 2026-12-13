@@ -3,10 +3,11 @@ name: Swift Package Manager Test
 on: [push, pull_request]
 
 jobs:
-  test:
-    name: Test
-    runs-on: xcode-27
-    
+  test-linux:
+    name: Test (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.4.3-noble
+
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4

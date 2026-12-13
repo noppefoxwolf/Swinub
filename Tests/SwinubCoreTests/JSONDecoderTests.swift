@@ -18,7 +18,7 @@ struct JSONDecoderTests {
             """
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
-        let tag = try decoder.decode(Tag.self, from: Data(json.utf8))
+        let tag = try decoder.decode(SwinubCore.Tag.self, from: Data(json.utf8))
         #expect(tag.url == nil)
     }
 

@@ -14,13 +14,13 @@ extension StreamingEndpointRequest {
     }
 }
 
-extension StreamingEndpointRequest where AuthorizationType == Authorization {
+extension StreamingEndpointRequest where AuthorizationValue == Authorization {
     public var headerFields: HTTPFields {
         makeHeaderFields(authorization: authorization)
     }
 }
 
-extension StreamingEndpointRequest where AuthorizationType == Authorization? {
+extension StreamingEndpointRequest where AuthorizationValue == Authorization? {
     public var headerFields: HTTPFields {
         makeHeaderFields(authorization: authorization)
     }

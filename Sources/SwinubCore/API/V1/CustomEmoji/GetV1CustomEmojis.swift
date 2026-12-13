@@ -4,7 +4,7 @@ import HTTPTypes
 /// - SeeAlso: https://docs.joinmastodon.org/methods/custom_emojis/#get
 public struct GetV1CustomEmojis: HTTPEndpointRequest, Sendable {
     public typealias Response = [CustomEmoji]
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(host: String) {
         self.host = host

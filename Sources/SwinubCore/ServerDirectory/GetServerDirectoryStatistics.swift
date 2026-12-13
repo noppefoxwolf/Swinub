@@ -4,7 +4,7 @@ import HTTPTypes
 /// Fetches statistics from the joinmastodon.org server directory (api.joinmastodon.org).
 public struct GetServerDirectoryStatistics: HTTPEndpointRequest, Sendable {
     public typealias Response = [ServerDirectoryStatistic]
-    public typealias AuthorizationType = Never
+    public typealias AuthorizationValue = Never
 
     public init(host: String = "api.joinmastodon.org") {
         self.host = host

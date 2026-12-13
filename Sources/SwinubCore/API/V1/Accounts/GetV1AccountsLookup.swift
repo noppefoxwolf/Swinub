@@ -4,7 +4,7 @@ import HTTPTypes
 /// - SeeAlso: https://docs.joinmastodon.org/methods/accounts/#lookup
 public struct GetV1AccountsLookup: HTTPEndpointRequest, Sendable {
     public typealias Response = Account
-    public typealias AuthorizationType = Never
+    public typealias AuthorizationValue = Never
 
     public init(host: String, acct: String) {
         self.host = host

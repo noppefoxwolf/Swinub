@@ -4,7 +4,7 @@ import HTTPTypes
 // https://docs.joinmastodon.org/methods/instance/#peers
 public struct GetV1InstancePeers: HTTPEndpointRequest, Sendable {
     public typealias Response = [String]
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(host: String, authorization: Authorization? = nil) {
         self.host = host

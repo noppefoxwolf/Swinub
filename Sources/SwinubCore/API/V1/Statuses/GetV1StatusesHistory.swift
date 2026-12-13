@@ -4,7 +4,7 @@ import HTTPTypes
 // https://docs.joinmastodon.org/methods/statuses/#history
 public struct GetV1StatusesHistory: HTTPEndpointRequest, Sendable {
     public typealias Response = [StatusEdit]
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(id: Status.ID, host: String, authorization: Authorization? = nil) {
         self.statusID = id

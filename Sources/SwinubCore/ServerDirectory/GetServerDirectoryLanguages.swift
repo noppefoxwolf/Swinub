@@ -4,7 +4,7 @@ import HTTPTypes
 /// Fetches languages from the joinmastodon.org server directory (api.joinmastodon.org).
 public struct GetServerDirectoryLanguages: HTTPEndpointRequest, Sendable {
     public typealias Response = [ServerDirectoryLanguage]
-    public typealias AuthorizationType = Never
+    public typealias AuthorizationValue = Never
 
     public init(host: String = "api.joinmastodon.org") {
         self.host = host

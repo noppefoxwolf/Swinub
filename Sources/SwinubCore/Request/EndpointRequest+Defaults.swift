@@ -32,6 +32,6 @@ extension EndpointRequest {
     }
 }
 
-extension EndpointRequest where AuthorizationType == Never {
+extension EndpointRequest where AuthorizationValue == Never {
     public var authorization: Never { fatalError() }
 }

@@ -4,7 +4,7 @@ import HTTPTypes
 // https://docs.joinmastodon.org/methods/instance/#translation_languages
 public struct GetV1InstanceTranslationLanguages: HTTPEndpointRequest, Sendable {
     public typealias Response = [String: [String]]
-    public typealias AuthorizationType = Authorization?
+    public typealias AuthorizationValue = Authorization?
 
     public init(host: String, authorization: Authorization? = nil) {
         self.host = host

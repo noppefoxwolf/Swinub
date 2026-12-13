@@ -1,7 +1,7 @@
 import ArgumentParser
 import Foundation
 import Swinub
-import SwinubAuthenticationServices
+import Swinub_AuthenticationServices
 
 struct Auth: AsyncParsableCommand {
     static let configuration = CommandConfiguration(

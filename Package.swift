@@ -8,54 +8,85 @@ let package = Package(
     platforms: [.iOS(.v16), .macOS(.v15)],
     products: [
         .library(
-            name: "Swinub",
-            targets: ["Swinub", "SwinubStreaming"]
+            name: "SwinubCore",
+            targets: ["SwinubCore"]
         ),
         .library(
-            name: "SwinubAuthenticationServices",
-            targets: ["SwinubAuthenticationServices"]
-        )
+            name: "Swinub_Foundation",
+            targets: ["Swinub_Foundation"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-http-types", from: "1.5.1"),
-        .package(url: "https://github.com/noppefoxwolf/CoreTransferableBackport", from: "0.0.4"),
     ],
     targets: [
         .target(
-            name: "Swinub",
+            name: "SwinubCore",
             dependencies: [
                 .product(name: "HTTPTypes", package: "swift-http-types"),
+            ]
+        ),
+        .target(
+            name: "Swinub_Foundation",
+            dependencies: [
+                "SwinubCore",
+                .product(name: "HTTPTypes", package: "swift-http-types"),
                 .product(name: "HTTPTypesFoundation", package: "swift-http-types"),
-                "CoreTransferableBackport",
             ],
             resources: [.copy("Resources/PrivacyInfo.xcprivacy")]
         ),
-        .target(
-            name: "SwinubStreaming",
-            dependencies: ["Swinub"]
-        ),
-        .target(
-            name: "SwinubAuthenticationServices",
-            dependencies: ["Swinub"]
+        .testTarget(
+            name: "SwinubCoreTests",
+            dependencies: ["SwinubCore"]
         ),
         .testTarget(
-            name: "SwinubStreamingTests",
-            dependencies: ["SwinubStreaming"]
-        ),
-        .testTarget(
-            name: "SwinubTests",
-            dependencies: ["Swinub"]
-        ),
-        .testTarget(
-            name: "SwinubAuthenticationServicesTests",
-            dependencies: ["SwinubAuthenticationServices"]
-        ),
-        .testTarget(
-            name: "SwinubServerResponseTests",
-            dependencies: ["Swinub"]
+            name: "Swinub_FoundationTests",
+            dependencies: ["SwinubCore", "Swinub_Foundation"]
         ),
     ]
 )
+
+#if !os(Linux)
+package.products += [
+    .library(
+        name: "Swinub",
+        targets: ["Swinub"]
+    ),
+    .library(
+        name: "Swinub_AuthenticationServices",
+        targets: ["Swinub_AuthenticationServices"]
+    ),
+]
+package.dependencies += [
+    .package(url: "https://github.com/noppefoxwolf/CoreTransferableBackport", from: "0.0.4"),
+]
+package.targets += [
+    .target(
+        name: "Swinub",
+        dependencies: ["SwinubCore", "Swinub_Foundation"]
+    ),
+    .target(
+        name: "Swinub_AuthenticationServices",
+        dependencies: ["SwinubCore", "Swinub_Foundation"]
+    ),
+    .testTarget(
+        name: "Swinub_AuthenticationServicesTests",
+        dependencies: ["Swinub_AuthenticationServices"]
+    ),
+    .testTarget(
+        name: "SwinubServerResponseTests",
+        dependencies: ["SwinubCore", "Swinub_Foundation"]
+    ),
+]
+// Transferable-based multipart support is Apple-only.
+package.targets.first { $0.name == "Swinub_Foundation" }?.dependencies.append(
+    .product(
+        name: "CoreTransferableBackport",
+        package: "CoreTransferableBackport",
+        condition: .when(platforms: [.iOS, .macOS, .visionOS])
+    )
+)
+#endif
 
 let swiftSettings: [SwiftSetting] = [
     .enableExperimentalFeature("ExistentialAny"),

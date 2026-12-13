@@ -21,7 +21,7 @@ let package = Package(
             name: "SwinubCLI",
             dependencies: [
                 .product(name: "Swinub", package: "Swinub"),
-                .product(name: "SwinubAuthenticationServices", package: "Swinub"),
+                .product(name: "Swinub_AuthenticationServices", package: "Swinub"),
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
                 .product(name: "Hummingbird", package: "hummingbird"),
             ]

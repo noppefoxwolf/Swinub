@@ -5,7 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "Swinub",
-    platforms: [.iOS(.v16), .macOS(.v15)],
+    platforms: [.iOS("18.2"), .macOS("15.2")],
     products: [
         .library(
             name: "SwinubCore",
@@ -57,9 +57,6 @@ package.products += [
         targets: ["Swinub_AuthenticationServices"]
     ),
 ]
-package.dependencies += [
-    .package(url: "https://github.com/noppefoxwolf/CoreTransferableBackport", from: "0.0.4"),
-]
 package.targets += [
     .target(
         name: "Swinub",
@@ -78,14 +75,6 @@ package.targets += [
         dependencies: ["SwinubCore", "Swinub_Foundation"]
     ),
 ]
-// Transferable-based multipart support is Apple-only.
-package.targets.first { $0.name == "Swinub_Foundation" }?.dependencies.append(
-    .product(
-        name: "CoreTransferableBackport",
-        package: "CoreTransferableBackport",
-        condition: .when(platforms: [.iOS, .macOS, .visionOS])
-    )
-)
 #endif
 
 let swiftSettings: [SwiftSetting] = [

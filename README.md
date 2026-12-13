@@ -122,26 +122,36 @@ read `reset` without digging through header fields.
 
 ### Streaming
 
+Use `StreamingConnection` for an always-on, multiplexed WebSocket connection
+with keep-alive pings, automatic reconnection, and explicit `pause()`/`resume()`
+for app lifecycle transitions:
+
 ```swift
-var request = ConnectV1Streaming(stream: .user, host: "mastodon.social")
-request.authorization = authorization
+let request = ConnectV1Streaming(authorization: authorization)
+let connection = URLSession.shared.streamingConnection(for: request)
 
-let webSocketTask = try SwinubDefaults.streamingSession.webSocketTask(for: request)
-webSocketTask.resume()
+await connection.setSubscriptions([.user, .publicLocal])
+await connection.start()
 
-for try await message in webSocketTask.messages {
-    switch message.event {
-    case .update(let status):
-        print(status.id)
-    default:
+for await event in connection.events {
+    switch event {
+    case .stateChanged(.connected):
+        // Initial connect, reconnect, or foreground resume.
+        break
+    case .message(let message):
+        if case .update(let status) = message.event {
+            print(status.id)
+        }
+    case .stateChanged:
         break
     }
 }
 ```
 
 The access token is sent in the `Authorization: Bearer` header, not in the
-URL. Messages that fail to decode are skipped; the stream throws when the
-connection closes or errors, and reconnecting is the caller's responsibility.
+URL. See [docs/Streaming.md](docs/Streaming.md) for streaming host discovery,
+background/foreground lifecycle (`pause()`/`resume()`), configuration, and
+the low-level `WebSocketTask` API.
 
 ### Custom endpoints
 

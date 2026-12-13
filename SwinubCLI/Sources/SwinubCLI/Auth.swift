@@ -68,7 +68,7 @@ extension Auth {
         }
 
         private func runOutOfBandAuth() async throws -> String {
-            let service = OAuthOutOfBandAuthenticationService()
+            let service = OAuthOutOfBandAuthenticationService(session: URLSession.shared)
             let authorizationRequest = try await service.makeAuthorizationRequest(
                 host: host,
                 clientName: clientName,

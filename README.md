@@ -30,15 +30,17 @@ let package = Package(
 
 | Product | Platforms | Contents |
 | --- | --- | --- |
-| `Swinub` | iOS, macOS | Umbrella product that re-exports `SwinubCore` and `_Swinub_Foundation`. Import this for normal app use. |
+| `Swinub` | iOS, macOS, Linux | Umbrella product that re-exports `SwinubCore` and `_Swinub_Foundation`. Import this for normal app use. |
 | `SwinubCore` | iOS, macOS, Linux | Entities, endpoint request definitions, request building, and response decoding. No transport: it does not talk to the network by itself. |
 | `_Swinub_Foundation` | iOS, macOS, Linux | The `URLSession` transport: `EndpointSession` conformance for HTTP requests and WebSocket streaming. |
 | `_Swinub_AuthenticationServices` | iOS, macOS | OAuth helpers built on AuthenticationServices. |
 | `_Swinub_CoreTransferable` | iOS, macOS | `Transferable` conveniences for multipart uploads. |
 
-The `Swinub` umbrella product is not available on Linux. On Linux (or when
-you want the layers separately), depend on and import both `SwinubCore` and
-`_Swinub_Foundation`:
+The `Swinub` umbrella product is available on Linux too; it re-exports
+`SwinubCore` and `_Swinub_Foundation`. Only
+`_Swinub_AuthenticationServices` and `_Swinub_CoreTransferable` are
+Apple-platform only. If you want the layers separately, depend on and
+import them directly:
 
 ```swift
 import SwinubCore
@@ -67,7 +69,22 @@ let (statuses, httpResponse) = try await URLSession.shared.response(for: request
 `response(for:)` returns the decoded response together with the
 `HTTPResponse`, so status, rate-limit, and `Link` headers stay accessible.
 `SwinubDefaults.session` holds a replaceable default `EndpointSession` if you prefer
-not to pass `URLSession.shared` around.
+not to pass `URLSession.shared` around. Replace the defaults at most once,
+at app launch, before any request runs; code that needs a specific session
+should receive one by injection instead.
+
+### Pagination
+
+`httpResponse.cursors` gives the `max_id`/`min_id` cursors from the `Link`
+header. For offset-based endpoints (search, trends, directory, ...), use
+`httpResponse.paginationLinks`, which preserves the full `next`/`prev`
+links and their query items:
+
+```swift
+let links = httpResponse.paginationLinks
+let nextOffset = links.next?.offset
+let nextQueryItems = links.next?.queryItems
+```
 
 ### Streaming
 

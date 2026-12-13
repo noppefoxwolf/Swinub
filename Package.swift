@@ -15,6 +15,10 @@ let package = Package(
             name: "_Swinub_Foundation",
             targets: ["_Swinub_Foundation"]
         ),
+        .library(
+            name: "Swinub",
+            targets: ["Swinub"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-http-types", from: "1.8.0"),
@@ -25,6 +29,10 @@ let package = Package(
             dependencies: [
                 .product(name: "HTTPTypes", package: "swift-http-types"),
             ]
+        ),
+        .target(
+            name: "Swinub",
+            dependencies: ["SwinubCore", "_Swinub_Foundation"]
         ),
         .target(
             name: "_Swinub_Foundation",
@@ -41,17 +49,15 @@ let package = Package(
         ),
         .testTarget(
             name: "_Swinub_FoundationTests",
-            dependencies: ["SwinubCore", "_Swinub_Foundation"]
+            // Depending on the umbrella target keeps it building on Linux,
+            // where no other target imports it.
+            dependencies: ["Swinub", "SwinubCore", "_Swinub_Foundation"]
         ),
     ]
 )
 
 #if !os(Linux)
 package.products += [
-    .library(
-        name: "Swinub",
-        targets: ["Swinub"]
-    ),
     .library(
         name: "_Swinub_AuthenticationServices",
         targets: ["_Swinub_AuthenticationServices"]
@@ -63,12 +69,8 @@ package.products += [
 ]
 package.targets += [
     .target(
-        name: "Swinub",
-        dependencies: ["SwinubCore", "_Swinub_Foundation"]
-    ),
-    .target(
         name: "_Swinub_AuthenticationServices",
-        dependencies: ["SwinubCore", "_Swinub_Foundation"]
+        dependencies: ["SwinubCore"]
     ),
     .testTarget(
         name: "_Swinub_AuthenticationServicesTests",

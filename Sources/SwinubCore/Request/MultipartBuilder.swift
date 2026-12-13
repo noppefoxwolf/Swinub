@@ -3,7 +3,7 @@ import Foundation
 struct MultipartBuilder {
     let boundary: String
 
-    init(boundary: String = "__boundary__") {
+    init(boundary: String = "SwinubBoundary-\(UUID().uuidString)") {
         self.boundary = boundary
     }
 

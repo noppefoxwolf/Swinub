@@ -78,7 +78,7 @@ struct Instance: AsyncParsableCommand {
         print("version: \(instance.version)")
 
         if let capabilities = instance.fedibirdCapabilities, !capabilities.isEmpty {
-            let values = capabilities.map(fedibirdCapabilityValue).joined(separator: ", ")
+            let values = capabilities.map(\.rawValue).joined(separator: ", ")
             print("fedibird_capabilities: \(values)")
         }
 
@@ -106,7 +106,7 @@ struct Instance: AsyncParsableCommand {
         }
 
         if let capabilities = instance.fedibirdCapabilities, !capabilities.isEmpty {
-            let values = capabilities.map(fedibirdCapabilityValue).joined(separator: ", ")
+            let values = capabilities.map(\.rawValue).joined(separator: ", ")
             print("fedibird_capabilities: \(values)")
         }
 
@@ -116,16 +116,6 @@ struct Instance: AsyncParsableCommand {
         print("approval_required: \(instance.registrations.approvalRequired)")
     }
 
-    private func fedibirdCapabilityValue(
-        _ capability: NonFrozenEnum<FedibirdCapability>
-    ) -> String {
-        switch capability {
-        case .value(let value):
-            value.rawValue
-        case .unknown(let value):
-            value
-        }
-    }
 }
 
 private enum InstanceResponse {

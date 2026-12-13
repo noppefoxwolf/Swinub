@@ -1,13 +1,25 @@
 import Foundation
 
 /// - SeeAlso: https://docs.joinmastodon.org/entities/Quote/
-public enum QuoteState: String, CaseIterable, Codable, Sendable {
-    case pending
-    case accepted
-    case rejected
-    case revoked
-    case deleted
-    case unauthorized
+/// A quote state. Compatible servers can return additional values, so
+/// unknown states decode instead of failing the whole status.
+public struct QuoteState: RawRepresentable, CaseIterable, Codable, Equatable, Hashable, Sendable {
+    public let rawValue: String
+
+    public init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    public static let pending = Self(rawValue: "pending")
+    public static let accepted = Self(rawValue: "accepted")
+    public static let rejected = Self(rawValue: "rejected")
+    public static let revoked = Self(rawValue: "revoked")
+    public static let deleted = Self(rawValue: "deleted")
+    public static let unauthorized = Self(rawValue: "unauthorized")
+
+    public static let allCases: [Self] = [
+        .pending, .accepted, .rejected, .revoked, .deleted, .unauthorized,
+    ]
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/entities/Quote/

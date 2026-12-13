@@ -16,7 +16,7 @@ public struct PutV1KeywordSubscription: HTTPEndpointRequest, Sendable {
         ignoreBlock: Bool? = nil,
         mediaOnly: Bool? = nil,
         disabled: Bool? = nil,
-        listID: String? = nil,
+        listID: List.ID? = nil,
         matchHashtags: Bool? = nil,
         matchURLs: Bool? = nil,
         authorization: Authorization
@@ -45,7 +45,7 @@ public struct PutV1KeywordSubscription: HTTPEndpointRequest, Sendable {
     public let ignoreBlock: Bool?
     public let mediaOnly: Bool?
     public let disabled: Bool?
-    public let listID: String?
+    public let listID: List.ID?
     public let matchHashtags: Bool?
     public let matchURLs: Bool?
     public let authorization: Authorization
@@ -77,7 +77,7 @@ public struct PutV1KeywordSubscription: HTTPEndpointRequest, Sendable {
             json["disabled"] = disabled
         }
         if let listID {
-            json["list_id"] = listID
+            json["list_id"] = listID.rawValue
         }
         if let matchHashtags {
             json["match_hashtags"] = matchHashtags

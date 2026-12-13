@@ -1,6 +1,5 @@
 import Foundation
 import SwinubCore
-import _Swinub_Foundation
 
 /// OAuth authorization using the out-of-band (copy/paste code) flow.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
@@ -9,7 +8,10 @@ public struct OAuthOutOfBandAuthenticationService: Sendable {
 
     private let session: any EndpointSession
 
-    public init(session: any EndpointSession = URLSession.shared) {
+    /// The session is required rather than defaulted so this target does
+    /// not depend on the transport layer; pass `URLSession.shared` (from
+    /// the `Swinub` umbrella or `_Swinub_Foundation`) for the usual case.
+    public init(session: any EndpointSession) {
         self.session = session
     }
 

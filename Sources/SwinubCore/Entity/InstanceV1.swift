@@ -20,7 +20,7 @@ public struct InstanceV1: Codable, Sendable {
     // https://docs.joinmastodon.org/entities/Instance/#configuration
     public let configuration: InstanceConfiguration?
 
-    public let fedibirdCapabilities: [NonFrozenEnum<FedibirdCapability>]?
+    public let fedibirdCapabilities: [FedibirdCapability]?
     // Fedibird quote_id support flag. Mastodon upstream uses quoted_status_id and apiVersions.
     public let featureQuote: Bool?
     public let registrations: Bool?
@@ -51,7 +51,7 @@ extension InstanceV1 {
         self.urls = try container.decodeIfPresent(URLs.self, forKey: .urls)
         self.thumbnail = try container.decodeLenientURLIfPresent(forKey: .thumbnail)
         self.configuration = try container.decodeIfPresent(InstanceConfiguration.self, forKey: .configuration)
-        self.fedibirdCapabilities = try container.decodeIfPresent([NonFrozenEnum<FedibirdCapability>].self, forKey: .fedibirdCapabilities)
+        self.fedibirdCapabilities = try container.decodeIfPresent([FedibirdCapability].self, forKey: .fedibirdCapabilities)
         self.featureQuote = try container.decodeIfPresent(Bool.self, forKey: .featureQuote)
         self.registrations = try container.decodeIfPresent(Bool.self, forKey: .registrations)
         self.approvalRequired = try container.decodeIfPresent(Bool.self, forKey: .approvalRequired)

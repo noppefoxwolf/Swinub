@@ -1,0 +1,54 @@
+import Foundation
+import Testing
+
+@testable import SwinubCore
+
+@Suite
+struct MultipartTests {
+    @Test
+    func postV2MediaBodyUsesPart() async throws {
+        let authorization = Authorization(host: "example.com", accountID: .init(rawValue: "1"), oauthToken: "token")
+        var request = PostV2Media(
+            authorization: authorization,
+            file: .init(
+                data: Data("jpeg".utf8),
+                filename: "file.jpg",
+                contentType: "public.jpeg"
+            )
+        )
+        request.description = "alt text"
+
+        guard case .multipart(let items) = request.body else {
+            Issue.record("expected multipart body")
+            return
+        }
+        #expect(items.map(\.name) == ["file", "description"])
+
+        let data = try await MultipartBuilder().build(items)
+        let body = String(decoding: data, as: UTF8.self)
+        #expect(body.contains("filename=\"file.jpg\""))
+        #expect(body.contains("public.jpeg"))
+        #expect(body.contains("alt text"))
+    }
+
+    @Test
+    func updateCredentialsBodyUsesParts() async throws {
+        let authorization = Authorization(host: "example.com", accountID: .init(rawValue: "1"), oauthToken: "token")
+        var request = PatchV1AccountsUpdateCredentials(authorization: authorization)
+        request.avatar = .init(
+            data: Data("png".utf8),
+            filename: "avatar.png",
+            contentType: "public.png"
+        )
+
+        guard case .multipart(let items) = request.body else {
+            Issue.record("expected multipart body")
+            return
+        }
+        let data = try await MultipartBuilder().build(items)
+        let body = String(decoding: data, as: UTF8.self)
+        #expect(body.contains("name=\"avatar\""))
+        #expect(body.contains("filename=\"avatar.png\""))
+        #expect(!body.contains("name=\"header\""))
+    }
+}

@@ -76,6 +76,26 @@ not to pass `URLSession.shared` around. Replace the defaults at most once,
 at app launch, before any request runs; code that needs a specific session
 should receive one by injection instead.
 
+### Design: session + request, no Client type
+
+Swinub deliberately has no `Client` type that bundles a host and
+credentials. An endpoint request is a self-contained value: it carries its
+`Authorization` (host, access token, user agent), or a bare `host:` for
+unauthenticated endpoints, together with its parameters. A session is only
+the transport that executes the request and decodes the response:
+
+```swift
+let request = GetV1TimelinesHome(authorization: authorization)
+let (statuses, httpResponse) = try await URLSession.shared.response(for: request)
+```
+
+Keeping connection details in the request value means a request can be
+built, stored, logged, and handed to any `EndpointSession` without hidden
+state, and switching accounts or instances is just building the next
+request with a different `Authorization`. If you want a client-like
+convenience, wrap `Authorization` and a session in your own type; the
+library does not prescribe one.
+
 ### Pagination
 
 `httpResponse.cursors` gives the `max_id`/`min_id` cursors from the `Link`

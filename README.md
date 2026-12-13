@@ -8,12 +8,14 @@ the endpoint's `Response` type.
 
 ## Install
 
+Upgrading from 0.2.x? See the [migration guide](MIGRATION.md).
+
 Add Swinub to your package dependencies:
 
 ```swift
 let package = Package(
     dependencies: [
-        .package(url: "https://github.com/noppefoxwolf/Swinub", from: "0.2.8")
+        .package(url: "https://github.com/noppefoxwolf/Swinub", from: "0.3.0")
     ],
     targets: [
         .target(

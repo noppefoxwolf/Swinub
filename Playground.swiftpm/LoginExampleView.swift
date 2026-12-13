@@ -1,7 +1,7 @@
 import AuthenticationServices
 import SwiftUI
 import Swinub
-import Swinub_AuthenticationServices
+import _Swinub_AuthenticationServices
 
 struct LoginExampleView: View {
 

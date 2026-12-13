@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import Swinub_AuthenticationServices
+@testable import _Swinub_AuthenticationServices
 
 @Suite("WebAuthenticationSessionDataFactoryTests")
 struct WebAuthenticationSessionDataFactoryTests {

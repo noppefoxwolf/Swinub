@@ -1,19 +1,28 @@
 import Foundation
 
+/// A streaming stream name. Compatible servers can return additional
+/// values, so unknown stream names decode instead of failing the whole
+/// message.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/
-public enum StreamKind: String, Codable, Sendable {
-    case `public` = "public"
-    case publicMedia = "public:media"
-    case publicLocal = "public:local"
-    case publicLocalMedia = "public:local:media"
-    case publicRemote = "public:remote"
-    case publicRemoteMedia = "public:remote:media"
-    case hashtag = "hashtag"
-    case hashtagLocal = "hashtag:local"
-    case user = "user"
-    case userNotification = "user:notification"
-    case list = "list"
-    case direct = "direct"
+public struct StreamKind: RawRepresentable, Codable, Equatable, Hashable, Sendable {
+    public let rawValue: String
+
+    public init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    public static let `public` = Self(rawValue: "public")
+    public static let publicMedia = Self(rawValue: "public:media")
+    public static let publicLocal = Self(rawValue: "public:local")
+    public static let publicLocalMedia = Self(rawValue: "public:local:media")
+    public static let publicRemote = Self(rawValue: "public:remote")
+    public static let publicRemoteMedia = Self(rawValue: "public:remote:media")
+    public static let hashtag = Self(rawValue: "hashtag")
+    public static let hashtagLocal = Self(rawValue: "hashtag:local")
+    public static let user = Self(rawValue: "user")
+    public static let userNotification = Self(rawValue: "user:notification")
+    public static let list = Self(rawValue: "list")
+    public static let direct = Self(rawValue: "direct")
 }
 
 // https://docs.joinmastodon.org/methods/streaming/#events

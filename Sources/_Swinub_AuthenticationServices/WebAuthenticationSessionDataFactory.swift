@@ -1,6 +1,5 @@
 import Foundation
 import SwinubCore
-import _Swinub_Foundation
 
 /// Creates data for `ASWebAuthenticationSession`-based OAuth authorization.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize

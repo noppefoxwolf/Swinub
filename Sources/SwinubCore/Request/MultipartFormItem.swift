@@ -29,7 +29,7 @@ public struct MultipartFormItem: Sendable {
     public init(name: String, value: String?) {
         self.init(name: name) {
             value.map {
-                Part(data: Data($0.utf8), contentType: "public.utf8-plain-text")
+                Part(data: Data($0.utf8), contentType: "text/plain; charset=utf-8")
             }
         }
     }

@@ -99,11 +99,12 @@ struct StreamingDecodeTests {
         let message = try await nextStreamingMessage(request: request) {
             try await queue.next()
         }
-        guard case .unknown(let name) = message.event else {
+        guard case .unknown(let name, let payload) = message.event else {
             Issue.record("Expected an unknown event, got \(message.event)")
             return
         }
         #expect(name == "unknown.event")
+        #expect(payload == "{}")
     }
 
     @Test func receiveErrorEndsStreamWithThrow() async {

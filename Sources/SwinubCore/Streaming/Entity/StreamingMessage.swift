@@ -51,17 +51,25 @@ public struct StreamingMessage: Decodable, Sendable {
             )
             event = .announcement(announcement)
         case .announcementReaction:
-            event = .announcementReaction
+            let payload = try container.decode(String.self, forKey: .payload)
+            let reaction = try jsonDecoder.decode(
+                AnnouncementReaction.self,
+                from: Data(payload.utf8)
+            )
+            event = .announcementReaction(reaction)
         case .announcementDelete:
-            event = .announcementDelete
+            let payload = try container.decode(String.self, forKey: .payload)
+            event = .announcementDelete(announcementID: .init(rawValue: payload))
         case .statusUpdate:
             let payload = try container.decode(String.self, forKey: .payload)
             let status = try jsonDecoder.decode(Status.self, from: Data(payload.utf8))
             event = .statusUpdate(status)
         case .encryptedMessage:
-            event = .encryptedMessage
+            let payload = try container.decodeIfPresent(String.self, forKey: .payload)
+            event = .encryptedMessage(payload: payload)
         default:
-            event = .unknown(eventType.rawValue)
+            let payload = try container.decodeIfPresent(String.self, forKey: .payload)
+            event = .unknown(name: eventType.rawValue, payload: payload)
         }
     }
 }

@@ -51,4 +51,35 @@ struct MultipartTests {
         #expect(body.contains("filename=\"avatar.png\""))
         #expect(!body.contains("name=\"header\""))
     }
+
+    @Test
+    func boundaryIsUniquePerBuilder() {
+        #expect(MultipartBuilder().boundary != MultipartBuilder().boundary)
+        #expect(!MultipartBuilder().boundary.contains("__boundary__"))
+    }
+
+    @Test
+    func stringPartContentTypeIsMIMEType() async throws {
+        let items = [MultipartFormItem(name: "description", value: "alt text")]
+        let data = try await MultipartBuilder(boundary: "test-boundary").build(items)
+        let body = String(decoding: data, as: UTF8.self)
+        #expect(body.contains("Content-Type: text/plain; charset=utf-8"))
+        #expect(!body.contains("public.utf8-plain-text"))
+    }
+
+    @Test
+    func filenameIsSanitized() async throws {
+        let items = [
+            MultipartFormItem(
+                name: "file",
+                value: Data("jpeg".utf8),
+                filename: "evil\"\r\nContent-Type: text/html",
+                contentType: "image/jpeg"
+            )
+        ]
+        let data = try await MultipartBuilder(boundary: "test-boundary").build(items)
+        let body = String(decoding: data, as: UTF8.self)
+        #expect(body.contains(#"filename="evilContent-Type: text/html""#))
+        #expect(!body.contains("\r\nContent-Type: text/html\r\n\r\n"))
+    }
 }

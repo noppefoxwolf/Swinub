@@ -9,7 +9,7 @@ public struct PutV1DomainSubscription: HTTPEndpointRequest, Sendable {
     public init(
         id: DomainSubscription.ID,
         domain: String? = nil,
-        listID: String? = nil,
+        listID: List.ID? = nil,
         excludeReblog: Bool? = nil,
         mediaOnly: Bool? = nil,
         authorization: Authorization
@@ -24,7 +24,7 @@ public struct PutV1DomainSubscription: HTTPEndpointRequest, Sendable {
 
     public let id: DomainSubscription.ID
     public let domain: String?
-    public let listID: String?
+    public let listID: List.ID?
     public let excludeReblog: Bool?
     public let mediaOnly: Bool?
     public let authorization: Authorization
@@ -37,7 +37,7 @@ public struct PutV1DomainSubscription: HTTPEndpointRequest, Sendable {
             json["domain"] = domain
         }
         if let listID {
-            json["list_id"] = listID
+            json["list_id"] = listID.rawValue
         }
         if let excludeReblog {
             json["exclude_reblog"] = excludeReblog

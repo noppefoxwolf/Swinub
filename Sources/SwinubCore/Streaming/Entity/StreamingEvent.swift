@@ -29,6 +29,23 @@ struct StreamingEventType: Codable, Sendable, Equatable {
     static var encryptedMessage: Self { Self.init(rawValue: "encryptedMessage") }
 }
 
+/// An emoji reaction to an announcement, from the
+/// `announcement.reaction` streaming event.
+/// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/#events
+public struct AnnouncementReaction: Codable, Equatable, Sendable {
+    public let name: String
+    public let count: Int
+    public let announcementID: Announcement.ID
+
+    enum CodingKeys: String, CodingKey {
+        case name
+        case count
+        // Streaming payloads are decoded with convertFromSnakeCase, which
+        // turns `announcement_id` into `announcementId`.
+        case announcementID = "announcementId"
+    }
+}
+
 /// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/#events
 public enum StreamingEvent: Sendable {
     case update(Status)
@@ -37,9 +54,13 @@ public enum StreamingEvent: Sendable {
     case filtersChanged
     case conversation(Conversation)
     case announcement(Announcement)
-    case announcementReaction
-    case announcementDelete
+    case announcementReaction(AnnouncementReaction)
+    case announcementDelete(announcementID: Announcement.ID)
     case statusUpdate(Status)
-    case encryptedMessage
-    case unknown(String)
+    /// The raw payload string, kept undecoded because its shape is not
+    /// part of the documented streaming API.
+    case encryptedMessage(payload: String?)
+    /// An event this version does not know, with its raw payload string
+    /// preserved so callers can still handle it.
+    case unknown(name: String, payload: String?)
 }

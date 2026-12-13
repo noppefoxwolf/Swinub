@@ -8,9 +8,9 @@ extension PostV2Media {
     public init(
         media: any Transferable & Sendable,
         authorization: Authorization
-    ) async throws {
+    ) {
         self.init(
-            file: try await MultipartFormItem.Part(media),
+            file: MultipartFormItem.Part(media),
             authorization: authorization
         )
     }

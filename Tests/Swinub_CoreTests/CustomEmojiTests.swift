@@ -1,5 +1,5 @@
 import Foundation
-import Swinub
+import Swinub_Core
 import Testing
 
 @Suite

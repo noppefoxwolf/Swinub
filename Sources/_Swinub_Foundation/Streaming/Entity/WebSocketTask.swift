@@ -14,12 +14,13 @@ public final class WebSocketTask<Message: Decodable & Sendable>: Sendable {
         self.task = task
         self.messages = AsyncThrowingStream<Message, any Error>(
             unfolding: {
-                try await nextStreamingMessage(request: request) {
-                    try await task.receive().string()
+                try await withTaskCancellationHandler {
+                    try await nextStreamingMessage(request: request) {
+                        try await task.receive().string()
+                    }
+                } onCancel: {
+                    task.cancel(with: .normalClosure, reason: nil)
                 }
-            },
-            onCancel: {
-                task.cancel(with: .normalClosure, reason: nil)
             }
         )
     }

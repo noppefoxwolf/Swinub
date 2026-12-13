@@ -12,6 +12,21 @@ public protocol StreamingSession: Sendable {
     ) throws -> WebSocketTask<T.Response>
 }
 
+extension StreamingSession {
+    /// Creates a managed, auto-reconnecting streaming connection for the given
+    /// request.
+    public func streamingConnection(
+        for request: ConnectV1Streaming,
+        configuration: StreamingConfiguration = .init()
+    ) -> StreamingConnection {
+        StreamingConnection(
+            request: request,
+            session: self,
+            configuration: configuration
+        )
+    }
+}
+
 extension URLSession: StreamingSession {
     public func webSocketTask<T: StreamingEndpointRequest>(for request: T) throws -> WebSocketTask<
         T.Response

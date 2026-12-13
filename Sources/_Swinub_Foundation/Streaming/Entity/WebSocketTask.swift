@@ -14,8 +14,12 @@ public final class WebSocketTask<Message: Decodable & Sendable>: Sendable {
         self.task = task
         self.messages = AsyncThrowingStream<Message, any Error>(
             unfolding: {
-                try await nextStreamingMessage(request: request) {
-                    try await task.receive().string()
+                try await withTaskCancellationHandler {
+                    try await nextStreamingMessage(request: request) {
+                        try await task.receive().string()
+                    }
+                } onCancel: {
+                    task.cancel(with: .normalClosure, reason: nil)
                 }
             }
         )
@@ -28,7 +32,43 @@ public final class WebSocketTask<Message: Decodable & Sendable>: Sendable {
     public func cancel() {
         task.cancel(with: .normalClosure, reason: nil)
     }
+
+    /// Sends a multiplexing command (`subscribe` or `unsubscribe`) over this
+    /// WebSocket connection.
+    public func send(_ command: StreamingCommand) async throws {
+        let data = try JSONEncoder().encode(command)
+        guard let text = String(data: data, encoding: .utf8) else {
+            throw MessageError(errorDescription: "Failed to encode streaming command as UTF-8")
+        }
+        try await task.send(.string(text))
+    }
+
+    /// Sends a WebSocket ping frame and waits for the matching pong.
+    public func ping() async throws {
+        try await withCheckedThrowingContinuation {
+            (continuation: CheckedContinuation<Void, any Error>) in
+            task.sendPing { error in
+                if let error {
+                    continuation.resume(throwing: error)
+                } else {
+                    continuation.resume()
+                }
+            }
+        }
+    }
 }
+
+/// Internal transport boundary so `StreamingConnection` can be tested
+/// deterministically without opening real network sockets.
+protocol StreamingSocket: Sendable {
+    var messages: AsyncThrowingStream<StreamingMessage, any Error> { get }
+    func resume()
+    func cancel()
+    func send(_ command: StreamingCommand) async throws
+    func ping() async throws
+}
+
+extension WebSocketTask: StreamingSocket where Message == StreamingMessage {}
 
 /// Receives messages until one decodes successfully.
 ///

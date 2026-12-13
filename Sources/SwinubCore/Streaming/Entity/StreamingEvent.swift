@@ -1,4 +1,3 @@
-
 // https://docs.joinmastodon.org/methods/streaming/#events
 struct StreamingEventType: Codable, Sendable, Equatable {
     let rawValue: String
@@ -17,16 +16,18 @@ struct StreamingEventType: Codable, Sendable, Equatable {
         try container.encode(rawValue)
     }
 
-    static var update: Self { Self.init(rawValue: "update") }
-    static var delete: Self { Self.init(rawValue: "delete") }
-    static var notification: Self { Self.init(rawValue: "notification") }
-    static var filtersChanged: Self { Self.init(rawValue: "filtersChanged") }
-    static var conversation: Self { Self.init(rawValue: "conversation") }
-    static var announcement: Self { Self.init(rawValue: "announcement") }
-    static var announcementReaction: Self { Self.init(rawValue: "announcement.reaction") }
-    static var announcementDelete: Self { Self.init(rawValue: "announcement.delete") }
-    static var statusUpdate: Self { Self.init(rawValue: "status.update") }
-    static var encryptedMessage: Self { Self.init(rawValue: "encryptedMessage") }
+    static var update: Self { Self(rawValue: "update") }
+    static var delete: Self { Self(rawValue: "delete") }
+    static var notification: Self { Self(rawValue: "notification") }
+    static var filtersChanged: Self { Self(rawValue: "filters_changed") }
+    static var conversation: Self { Self(rawValue: "conversation") }
+    static var announcement: Self { Self(rawValue: "announcement") }
+    static var announcementReaction: Self { Self(rawValue: "announcement.reaction") }
+    static var announcementDelete: Self { Self(rawValue: "announcement.delete") }
+    static var statusUpdate: Self { Self(rawValue: "status.update") }
+    static var notificationsMerged: Self { Self(rawValue: "notifications_merged") }
+    static var encryptedMessage: Self { Self(rawValue: "encrypted_message") }
+    static var encryptedMessageLegacy: Self { Self(rawValue: "encryptedMessage") }
 }
 
 /// An emoji reaction to an announcement, from the
@@ -57,6 +58,7 @@ public enum StreamingEvent: Sendable {
     case announcementReaction(AnnouncementReaction)
     case announcementDelete(announcementID: Announcement.ID)
     case statusUpdate(Status)
+    case notificationsMerged
     /// The raw payload string, kept undecoded because its shape is not
     /// part of the documented streaming API.
     case encryptedMessage(payload: String?)

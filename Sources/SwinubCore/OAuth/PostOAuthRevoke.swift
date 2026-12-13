@@ -3,7 +3,7 @@ import HTTPTypes
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#revoke
 public struct PostOAuthRevoke: HTTPEndpointRequest, Sendable {
-    public typealias Response = PostOAuthRevokeResponse
+    public typealias Response = EmptyResponse
 
     public init(host: String, clientID: String, clientSecret: String, token: String) {
         self.host = host
@@ -28,4 +28,3 @@ public struct PostOAuthRevoke: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#revoke
-public struct PostOAuthRevokeResponse: Codable, Sendable {}

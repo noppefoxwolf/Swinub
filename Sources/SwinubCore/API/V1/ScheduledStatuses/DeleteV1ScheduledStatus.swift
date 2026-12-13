@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/scheduled_statuses/#cancel
 public struct DeleteV1ScheduledStatus: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1ScheduledStatusResponse
+    public typealias Response = EmptyResponse
 
     public init(
         id: ScheduledStatus.ID,
@@ -21,4 +21,3 @@ public struct DeleteV1ScheduledStatus: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/scheduled_statuses/#cancel
-public struct DeleteV1ScheduledStatusResponse: Codable, Sendable {}

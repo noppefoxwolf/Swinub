@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/lists/#accounts-add
 public struct PostV1ListsAccounts: HTTPEndpointRequest, Sendable {
-    public typealias Response = PostV1ListAccountsResponse
+    public typealias Response = EmptyResponse
 
     public init(
         listID: List.ID,
@@ -29,4 +29,3 @@ public struct PostV1ListsAccounts: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/lists/#accounts-add
-public struct PostV1ListAccountsResponse: Codable, Sendable {}

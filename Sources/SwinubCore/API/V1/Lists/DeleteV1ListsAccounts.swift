@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/lists/#accounts-remove
 public struct DeleteV1ListsAccounts: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1ListAccountsResponse
+    public typealias Response = EmptyResponse
 
     public init(
         listID: List.ID,
@@ -29,4 +29,3 @@ public struct DeleteV1ListsAccounts: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/lists/#accounts-remove
-public struct DeleteV1ListAccountsResponse: Codable, Sendable {}

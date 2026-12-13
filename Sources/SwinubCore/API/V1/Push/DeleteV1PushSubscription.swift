@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/push/#delete
 public struct DeleteV1PushSubscription: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1PushSubscriptionResponse
+    public typealias Response = EmptyResponse
 
     public init(authorization: Authorization) {
         self.authorization = authorization
@@ -16,4 +16,3 @@ public struct DeleteV1PushSubscription: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/push/#delete
-public struct DeleteV1PushSubscriptionResponse: Codable, Sendable {}

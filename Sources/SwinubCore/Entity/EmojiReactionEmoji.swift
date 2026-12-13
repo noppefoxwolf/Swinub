@@ -22,13 +22,13 @@ public struct EmojiReactionEmoji: Codable, Equatable, Hashable, Sendable {
         case domain
         case custom
         case count
-        case lastUsedAt 
+        case lastUsedAt
         case url
         case staticURL = "staticUrl"
         case width
         case height
         case thumbhash
-        case alternateName 
+        case alternateName
         case ruby
         case aliases
     }

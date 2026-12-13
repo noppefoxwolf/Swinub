@@ -2,6 +2,11 @@ import Foundation
 import HTTPTypes
 
 //https://docs.joinmastodon.org/methods/statuses/#create
+/// Creates a status.
+///
+/// Known constraint: there is no way to send an `Idempotency-Key` header
+/// (endpoints cannot add arbitrary headers), so retrying a request whose
+/// response was lost can post twice. See "Known limitations" in the README.
 public struct PostV1Statuses: HTTPEndpointRequest, Sendable {
     public typealias Response = Status
 
@@ -22,6 +27,8 @@ public struct PostV1Statuses: HTTPEndpointRequest, Sendable {
         public var spoilerText: String? = nil
         public var pollOptions: [String]? = nil
         public var pollExpiresIn: Int? = nil
+        /// Whether voters may select multiple poll options.
+        public var pollMultiple: Bool = false
         public var language: Locale.Language? = nil
         public var quote: QuoteReference? = nil
         public var quoteApprovalPolicy: QuoteApprovalPolicy? = nil
@@ -84,7 +91,7 @@ extension PostV1Statuses.Parameters {
         return [
             "options": pollOptions.filter({ !$0.isEmpty }),
             "expires_in": expiresIn,
-            "multiple": false,
+            "multiple": pollMultiple,
         ]
     }
 }

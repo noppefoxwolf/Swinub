@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/announcements/#delete-reactions
 public struct DeleteV1AnnouncementsReactions: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1AnnouncementsReactionsResponse
+    public typealias Response = EmptyResponse
 
     public init(id: Announcement.ID, name: String, authorization: Authorization) {
         self.id = id
@@ -23,4 +23,3 @@ public struct DeleteV1AnnouncementsReactions: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/announcements/#delete-reactions
-public struct DeleteV1AnnouncementsReactionsResponse: Codable, Sendable {}

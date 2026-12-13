@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/domain_blocks/#unblock
 public struct DeleteV1DomainBlock: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1DomainBlocksResponse
+    public typealias Response = EmptyResponse
 
     public init(domain: String, authorization: Authorization) {
         self.domain = domain
@@ -21,4 +21,3 @@ public struct DeleteV1DomainBlock: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/domain_blocks/#unblock
-public struct DeleteV1DomainBlocksResponse: Codable, Sendable {}

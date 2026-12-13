@@ -59,4 +59,32 @@ struct PostV1StatusesTests {
             #expect(Bool(false))
         }
     }
+
+    @Test
+    func pollMultiple() throws {
+        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), accessToken: "")
+
+        var parameters = PostV1Statuses.Parameters()
+        parameters.pollOptions = ["a", "b"]
+        parameters.pollExpiresIn = 3600
+        // Single-choice is the default.
+        var endpoint = PostV1Statuses(parameters: parameters, authorization: authorization)
+        var dictionary = try pollDictionary(from: endpoint)
+        #expect(dictionary["multiple"] as? Bool == false)
+
+        parameters.pollMultiple = true
+        endpoint = PostV1Statuses(parameters: parameters, authorization: authorization)
+        dictionary = try pollDictionary(from: endpoint)
+        #expect(dictionary["multiple"] as? Bool == true)
+        #expect(dictionary["options"] as? [String] == ["a", "b"])
+    }
+
+    private func pollDictionary(from endpoint: PostV1Statuses) throws -> [String: Any] {
+        guard case .json(let jsonBody) = endpoint.body else {
+            Issue.record("Expected a JSON body")
+            return [:]
+        }
+        let body = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
+        return try #require(body["poll"] as? [String: Any])
+    }
 }

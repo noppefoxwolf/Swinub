@@ -4,7 +4,7 @@ import HTTPTypes
 /// Fedibird / Kmyblue extension API (not part of the upstream Mastodon API).
 /// - SeeAlso: https://github.com/fedibird/mastodon/blob/fedibird/app/controllers/api/v1/circles_controller.rb
 public struct DeleteV1Circle: HTTPEndpointRequest, Sendable {
-    public typealias Response = DeleteV1CircleResponse
+    public typealias Response = EmptyResponse
 
     public init(
         id: Circle.ID,

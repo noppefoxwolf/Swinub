@@ -2,6 +2,7 @@ import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
+import HTTPTypes
 import SwinubCore
 import Testing
 
@@ -115,6 +116,130 @@ struct StreamingDecodeTests {
             _ = try await nextStreamingMessage(request: request) {
                 try await queue.next()
             }
+        }
+    }
+}
+
+
+@Suite
+struct TransportResponseTests {
+    private var authorization: Authorization {
+        Authorization(host: "example.com", accountID: .init(rawValue: "1"), accessToken: "token")
+    }
+
+    private func httpResponse(
+        code: Int,
+        headers: [(HTTPField.Name, String)] = []
+    ) -> HTTPResponse {
+        var fields = HTTPFields()
+        for (name, value) in headers {
+            fields[name] = value
+        }
+        return HTTPResponse(status: .init(code: code), headerFields: fields)
+    }
+
+    /// A 204 with no body must not fail an `EmptyResponse` endpoint.
+    @Test func emptyBody204DecodesAsEmptyResponse() throws {
+        let request = DeleteV1Statuses(id: .init(rawValue: "10"), authorization: authorization)
+        let (response, httpResponse) = try decodeTransportResponse(
+            for: request,
+            data: Data(),
+            httpResponse: httpResponse(code: 204)
+        )
+        #expect(response == EmptyResponse())
+        #expect(httpResponse.status.code == 204)
+    }
+
+    @Test func emptyObject200DecodesAsEmptyResponse() throws {
+        let request = DeleteV1List(id: .init(rawValue: "10"), authorization: authorization)
+        let (response, _) = try decodeTransportResponse(
+            for: request,
+            data: Data("{}".utf8),
+            httpResponse: httpResponse(code: 200)
+        )
+        #expect(response == EmptyResponse())
+    }
+
+    @Test func serverErrorJSONThrowsSwinubErrorWithMastodonError() throws {
+        let request = GetV1TimelinesHome(authorization: authorization)
+        do {
+            _ = try decodeTransportResponse(
+                for: request,
+                data: Data(#"{"error":"Record not found"}"#.utf8),
+                httpResponse: httpResponse(code: 404)
+            )
+            Issue.record("Expected decodeTransportResponse to throw")
+        } catch let error as SwinubError {
+            #expect(error.httpResponse.status.code == 404)
+            let mastodonError = try #require(error.error as? MastodonError)
+            #expect(mastodonError.error == "Record not found")
+        }
+    }
+
+    /// The 429 handler path: rate-limit headers stay readable from the
+    /// `HTTPResponse` carried by the thrown `SwinubError`.
+    @Test func rateLimitedErrorExposesRateLimit() throws {
+        let request = GetV1TimelinesHome(authorization: authorization)
+        do {
+            _ = try decodeTransportResponse(
+                for: request,
+                data: Data(#"{"error":"Too many requests"}"#.utf8),
+                httpResponse: httpResponse(code: 429, headers: [
+                    (.limit, "300"),
+                    (.remaining, "0"),
+                    (.reset, "2026-12-13T12:00:00.000Z"),
+                ])
+            )
+            Issue.record("Expected decodeTransportResponse to throw")
+        } catch let error as SwinubError {
+            let rateLimit = try #require(error.httpResponse.rateLimit)
+            #expect(rateLimit.limit == 300)
+            #expect(rateLimit.remaining == 0)
+            #expect(rateLimit.reset == Date(timeIntervalSince1970: 1_797_163_200))
+        }
+    }
+
+    @Test func plainTextErrorBecomesMessageError() throws {
+        let request = GetV1TimelinesHome(authorization: authorization)
+        do {
+            _ = try decodeTransportResponse(
+                for: request,
+                data: Data("upstream unavailable".utf8),
+                httpResponse: httpResponse(code: 502, headers: [(.contentType, "text/plain")])
+            )
+            Issue.record("Expected decodeTransportResponse to throw")
+        } catch let error as SwinubError {
+            let messageError = try #require(error.error as? MessageError)
+            #expect(messageError.errorDescription == "upstream unavailable")
+        }
+    }
+
+    @Test func htmlErrorBecomesServiceUnavailable() throws {
+        let request = GetV1TimelinesHome(authorization: authorization)
+        do {
+            _ = try decodeTransportResponse(
+                for: request,
+                data: Data("<html><body>Bad Gateway</body></html>".utf8),
+                httpResponse: httpResponse(code: 502, headers: [(.contentType, "text/html")])
+            )
+            Issue.record("Expected decodeTransportResponse to throw")
+        } catch let error as SwinubError {
+            let messageError = try #require(error.error as? MessageError)
+            #expect(messageError.errorDescription == "Service Unavailable")
+        }
+    }
+
+    /// A successful status with an undecodable body is a decoding failure,
+    /// wrapped with the response so callers can tell it apart from a
+    /// server rejection.
+    @Test func undecodableSuccessBodyThrowsSwinubError() {
+        let request = GetV1TimelinesHome(authorization: authorization)
+        #expect(throws: SwinubError.self) {
+            _ = try decodeTransportResponse(
+                for: request,
+                data: Data("not json".utf8),
+                httpResponse: httpResponse(code: 200)
+            )
         }
     }
 }

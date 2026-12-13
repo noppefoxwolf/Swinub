@@ -42,13 +42,13 @@ public struct KeywordSubscription: Codable, Identifiable, Equatable, Hashable, S
         case id
         case name
         case keyword
-        case excludeKeyword 
+        case excludeKeyword
         case ignoreCase = "ignorecase"
         case regexp
-        case ignoreBlock 
+        case ignoreBlock
         case disabled
-        case matchHashtags 
-        case matchURLs 
+        case matchHashtags
+        case matchURLs
     }
 
     public struct ID: MastodonID {

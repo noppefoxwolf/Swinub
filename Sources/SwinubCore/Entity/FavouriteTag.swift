@@ -20,7 +20,7 @@ public struct FavouriteTag: Codable, Identifiable, Equatable, Hashable, Sendable
     enum CodingKeys: String, CodingKey {
         case id
         case name
-        case updatedAt 
+        case updatedAt
     }
 
     public struct ID: MastodonID {

@@ -4,7 +4,7 @@ import HTTPTypes
 /// Kmyblue extension API (not part of the upstream Mastodon API).
 /// - SeeAlso: https://github.com/kmycode/mastodon/blob/kb_development/app/controllers/api/v1/bookmark_categories_controller.rb
 public struct PostV1BookmarkCategoryStatuses: HTTPEndpointRequest, Sendable {
-    public typealias Response = PostV1BookmarkCategoryStatusesResponse
+    public typealias Response = EmptyResponse
 
     public init(id: BookmarkCategory.ID, statusIDs: [Status.ID], authorization: Authorization) {
         self.id = id
@@ -23,5 +23,3 @@ public struct PostV1BookmarkCategoryStatuses: HTTPEndpointRequest, Sendable {
     }
 }
 
-/// - SeeAlso: https://github.com/kmycode/mastodon/blob/kb_development/app/controllers/api/v1/bookmark_categories_controller.rb
-public struct PostV1BookmarkCategoryStatusesResponse: Codable, Sendable {}

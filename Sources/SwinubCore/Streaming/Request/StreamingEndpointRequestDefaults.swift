@@ -2,7 +2,7 @@ import Foundation
 import HTTPTypes
 
 extension StreamingEndpointRequest {
-    public var headerFields: HTTPFields { [] }
+    public var headerFields: HTTPFields { HTTPFields() }
 
     func makeHeaderFields(authorization: Authorization?) -> HTTPFields {
         var headerFields = HTTPFields()

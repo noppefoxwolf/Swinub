@@ -9,6 +9,8 @@ public struct Relationship: Codable, Identifiable, Sendable {
     public let blockedBy: Bool
     public let muting: Bool
     public let requested: Bool
+    public let endorsed: Bool?
+    public let note: String?
     public let accountSubscribing: [String: AccountSubscription]?
 
     public struct ID: Equatable, Hashable, Sendable, Codable, CustomStringConvertible {

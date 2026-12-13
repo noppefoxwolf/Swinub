@@ -48,6 +48,13 @@ public struct Thumbnail: Codable, Sendable {
 public struct Rule: Codable, Sendable {
     public let id: ID
     public let text: String
+    public let hint: String?
+    public let translations: [String: Translation]?
+
+    public struct Translation: Codable, Sendable {
+        public let text: String
+        public let hint: String?
+    }
 
     public struct ID: Equatable, Hashable, Sendable, Codable, CustomStringConvertible {
         public let rawValue: String

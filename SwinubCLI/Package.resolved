@@ -1,5 +1,4 @@
 {
-  "originHash" : "10fb76bdbd27f170a5c4960dcc8d7aab9aa66491965a0b7d13baeeca7c5121ea",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -8,15 +7,6 @@
       "state" : {
         "revision" : "7744c2a035c68ec14726c709f031835e3e30bde1",
         "version" : "1.34.0"
-      }
-    },
-    {
-      "identity" : "coretransferablebackport",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/noppefoxwolf/CoreTransferableBackport",
-      "state" : {
-        "revision" : "fa75d4b76bc75d2f37c2d7277ccec4acd8c35930",
-        "version" : "0.0.4"
       }
     },
     {

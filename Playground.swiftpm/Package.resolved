@@ -1,15 +1,5 @@
 {
-  "originHash" : "0b14b6a6651e4e9ab3fd7b1ecdcdc3ab052fdcff7712c1babea45009c96b2129",
   "pins" : [
-    {
-      "identity" : "coretransferablebackport",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/noppefoxwolf/CoreTransferableBackport",
-      "state" : {
-        "revision" : "fa75d4b76bc75d2f37c2d7277ccec4acd8c35930",
-        "version" : "0.0.4"
-      }
-    },
     {
       "identity" : "swift-async-algorithms",
       "kind" : "remoteSourceControl",

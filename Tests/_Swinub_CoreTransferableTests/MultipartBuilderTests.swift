@@ -35,30 +35,42 @@ struct MultipartBuilderTests {
             accountID: .init(rawValue: "1"),
             accessToken: "token"
         )
-        let request = try await PostV2Media(
+        let request = PostV2Media(
             media: Jpeg(data: Data("test".utf8), name: "test.jpg"),
             authorization: authorization
         )
-        #expect(request.file.data == Data("test".utf8))
-        #expect(request.file.filename == "file.jpg")
-        #expect(request.file.contentType == UTType.jpeg.identifier)
+        guard case .multipart(let items) = request.body else {
+            Issue.record("expected multipart body")
+            return
+        }
+        let data = try await MultipartBuilder().build(items)
+        let body = String(decoding: data, as: UTF8.self)
+        #expect(body.contains("test"))
+        #expect(body.contains("filename=\"file.jpg\""))
+        #expect(body.contains(UTType.jpeg.identifier))
     }
 
     @Test
-    func setAvatarAndHeaderFromTransferable() async throws {
+    func avatarAndHeaderFromTransferable() async throws {
         let authorization = Authorization(
             host: "example.com",
             accountID: .init(rawValue: "1"),
             accessToken: "token"
         )
         var request = PatchV1AccountsUpdateCredentials(authorization: authorization)
-        try await request.setAvatar(Jpeg(data: Data("avatar".utf8), name: "avatar.jpg"))
-        try await request.setHeader(Jpeg(data: Data("header".utf8), name: "header.jpg"))
-        #expect(request.avatar?.data == Data("avatar".utf8))
-        #expect(request.header?.data == Data("header".utf8))
+        request.avatar = MultipartFormItem.Part(Jpeg(data: Data("avatar".utf8), name: "avatar.jpg"))
+        request.header = MultipartFormItem.Part(Jpeg(data: Data("header".utf8), name: "header.jpg"))
+        guard case .multipart(let items) = request.body else {
+            Issue.record("expected multipart body")
+            return
+        }
+        let data = try await MultipartBuilder().build(items)
+        let body = String(decoding: data, as: UTF8.self)
+        #expect(body.contains("avatar"))
+        #expect(body.contains("header"))
 
-        try await request.setAvatar(nil)
-        try await request.setHeader(nil)
+        request.avatar = nil
+        request.header = nil
         #expect(request.avatar == nil)
         #expect(request.header == nil)
     }

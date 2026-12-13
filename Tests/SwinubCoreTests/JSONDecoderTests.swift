@@ -1,49 +1,84 @@
 import Foundation
-import SwinubCore
 import Testing
+
+@testable import SwinubCore
 
 @Suite
 struct JSONDecoderTests {
-    @Test func uRLDecode() async throws {
-        if #available(iOS 17.0, *) {
-            // URL(string:) always returns non-nil.
-        } else {
-            struct Object: Codable {
-                let url: URL?
-            }
-            let urlString = "https://example.com/😀"
-            let json = """
-                {
-                    "url" : "\(urlString)"
-                }
-                """
-            let url = URL(string: urlString)
-            #expect(url == nil)
-            let object = try JSONDecoder().decode(Object.self, from: Data(json.utf8))
-            #expect(object.url == nil)
-        }
-    }
-
-    @Test func emojiReactionDecode() async throws {
+    @Test func lenientURLDecode() throws {
+        // Entities opt into lenient URL decoding explicitly; a value that is
+        // not a valid URL decodes as nil instead of failing the whole entity.
         let json = """
             {
-                    "emojiReaction": [
-                        {
-                            "illigalKey" : "!!!"
-                        },
-                        {
-                            "name" : "name",
-                            "count" : 0,
-                            "accountIds" : ["id"],
-                            "me" : true,
-                        }
-                    ]
+                "name": "swift",
+                "url": 123,
+                "history": [],
+                "following": null
             }
             """
-        struct Object: Codable {
-            let emojiReaction: [EmojiReaction]?
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        let tag = try decoder.decode(Tag.self, from: Data(json.utf8))
+        #expect(tag.url == nil)
+    }
+
+    @Test func lenientEmojiReactionDecode() throws {
+        // A compatible server reusing the key with a different shape decodes
+        // as nil through the internal helper entities call explicitly.
+        struct Object: Decodable {
+            let emojiReactions: [EmojiReaction]?
+
+            enum CodingKeys: CodingKey {
+                case emojiReactions
+            }
+
+            init(from decoder: any Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                self.emojiReactions = try container.decodeLenientEmojiReactionsIfPresent(
+                    forKey: .emojiReactions
+                )
+            }
         }
+        let json = """
+            {
+                "emojiReactions": [
+                    {
+                        "illigalKey" : "!!!"
+                    },
+                    {
+                        "name" : "name",
+                        "count" : 0,
+                        "accountIds" : ["id"],
+                        "me" : true
+                    }
+                ]
+            }
+            """
         let object = try JSONDecoder().decode(Object.self, from: Data(json.utf8))
-        #expect(object.emojiReaction?.count == nil)
+        #expect(object.emojiReactions == nil)
+    }
+
+    @Test func dateDecodeWithAndWithoutFractionalSeconds() throws {
+        struct Object: Decodable {
+            let createdAt: Date
+        }
+        for strategy in [
+            JSONDecoder.DateDecodingStrategy.iso8601WithOptionalFractionalSeconds,
+            .millisecondsISO8601,
+        ] {
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            decoder.dateDecodingStrategy = strategy
+
+            let fractional = try decoder.decode(
+                Object.self,
+                from: Data(#"{"created_at":"2026-12-13T11:17:11.123Z"}"#.utf8)
+            )
+            let plain = try decoder.decode(
+                Object.self,
+                from: Data(#"{"created_at":"2026-12-13T11:17:11Z"}"#.utf8)
+            )
+            #expect(abs(fractional.createdAt.timeIntervalSince(plain.createdAt) - 0.123) < 0.001)
+        }
     }
 }

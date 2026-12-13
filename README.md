@@ -2,31 +2,117 @@
 
 [![Swift Package Manager Test](https://github.com/noppefoxwolf/Swinub/actions/workflows/workflow.yml/badge.svg)](https://github.com/noppefoxwolf/Swinub/actions/workflows/workflow.yml)
 
-Swinub is simple mastodon api library.
+Swinub is a simple Mastodon API library for Swift. Each API endpoint is a
+typed request value, and a session executes it and decodes the response into
+the endpoint's `Response` type.
 
-```swift
-let authorization = ...
-let request = GetV1TimelinesHome(authorization: authorization)
-let (statuses, httpResponse) = try await URLSession.shared.response(request)
-```
+## Install
 
-# Install
+Add Swinub to your package dependencies:
 
 ```swift
 let package = Package(
     dependencies: [
-        .package(url: "https://github.com/noppefoxwolf/Swinub", from: "0.0.x")
+        .package(url: "https://github.com/noppefoxwolf/Swinub", from: "0.2.8")
     ],
+    targets: [
+        .target(
+            name: "YourTarget",
+            dependencies: [
+                .product(name: "Swinub", package: "Swinub")
+            ]
+        )
+    ]
 )
 ```
 
-# Apps Using
+## Which product to import
+
+| Product | Platforms | Contents |
+| --- | --- | --- |
+| `Swinub` | iOS, macOS | Umbrella product that re-exports `SwinubCore` and `_Swinub_Foundation`. Import this for normal app use. |
+| `SwinubCore` | iOS, macOS, Linux | Entities, endpoint request definitions, request building, and response decoding. No transport: it does not talk to the network by itself. |
+| `_Swinub_Foundation` | iOS, macOS, Linux | The `URLSession` transport: `Session` conformance for HTTP requests and WebSocket streaming. |
+| `_Swinub_AuthenticationServices` | iOS, macOS | OAuth helpers built on AuthenticationServices. |
+| `_Swinub_CoreTransferable` | iOS, macOS | `Transferable` conveniences for multipart uploads. |
+
+The `Swinub` umbrella product is not available on Linux. On Linux (or when
+you want the layers separately), depend on and import both `SwinubCore` and
+`_Swinub_Foundation`:
+
+```swift
+import SwinubCore
+import _Swinub_Foundation
+```
+
+## Usage
+
+Create an `Authorization` with the instance host and an OAuth access token.
+Set your own `userAgent` so instances can tell your app apart.
+
+```swift
+import Swinub
+
+let authorization = Authorization(
+    host: "mastodon.social",
+    accountID: .init(rawValue: "123456"),
+    oauthToken: "<access token>",
+    userAgent: "YourApp/1.0"
+)
+
+let request = GetV1TimelinesHome(authorization: authorization)
+let (statuses, httpResponse) = try await URLSession.shared.response(for: request)
+```
+
+`response(for:)` returns the decoded response together with the
+`HTTPResponse`, so status, rate-limit, and `Link` headers stay accessible.
+`SwinubDefaults.session` holds a replaceable default `Session` if you prefer
+not to pass `URLSession.shared` around.
+
+### Streaming
+
+```swift
+var request = ConnectV1Streaming(stream: .user, host: "mastodon.social")
+request.authorization = authorization
+
+let webSocketTask = try SwinubDefaults.streamingSession.webSocketTask(for: request)
+webSocketTask.resume()
+
+for try await message in webSocketTask.messages {
+    switch message.event {
+    case .update(let status):
+        print(status.id)
+    default:
+        break
+    }
+}
+```
+
+The access token is sent in the `Authorization: Bearer` header, not in the
+URL. Messages that fail to decode are skipped; the stream throws when the
+connection closes or errors, and reconnecting is the caller's responsibility.
+
+### Custom endpoints
+
+Endpoint bodies are `EndpointRequestBody` values. A JSON body carries
+already-encoded `Data`, so encode your parameters at the endpoint:
+
+```swift
+struct Parameters: Encodable {
+    let name: String
+}
+
+var body: EndpointRequestBody? {
+    .json(try! JSONEncoder().encode(Parameters(name: "example")))
+}
+```
+
+## Apps Using
 
 <p float="left">
     <a href="https://apps.apple.com/app/id1668645019"><img src="https://github.com/noppefoxwolf/markdown-resources/blob/main/app-icons/dev.noppe.snowfox.png" height="65"></a>
 </p>
 
-
-# License
+## License
 
 Swinub is available under the MIT license. See the LICENSE file for more info.

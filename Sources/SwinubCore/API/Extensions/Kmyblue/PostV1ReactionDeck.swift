@@ -17,6 +17,6 @@ public struct PostV1ReactionDeck: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/reaction_deck" }
     public var body: EndpointRequestBody? {
-        .json(["emojis": emojis])
+        .jsonObject(["emojis": emojis])
     }
 }

@@ -21,7 +21,7 @@ struct AccountSubscribeTests {
             return
         }
 
-        let data = try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
+        let data = payload
         let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
 
         #expect(object?["reblogs"] as? Bool == false)
@@ -45,7 +45,7 @@ struct AccountSubscribeTests {
             return
         }
 
-        let data = try JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys])
+        let data = payload
         let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
 
         #expect(object?["list_id"] as? String == "7")

@@ -29,6 +29,6 @@ public struct PutV1ScheduledStatus: HTTPEndpointRequest, Sendable {
             formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
             body["scheduled_at"] = formatter.string(from: scheduledAt)
         }
-        return .json(body)
+        return .jsonObject(body)
     }
 }

@@ -16,7 +16,7 @@ public struct PostV1NotificationsDismiss: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/notifications/dismiss" }
     public var body: EndpointRequestBody? {
-        .json(["id": id.rawValue])
+        .jsonObject(["id": id.rawValue])
     }
 }
 

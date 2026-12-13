@@ -33,6 +33,6 @@ public struct PutV1FollowTag: HTTPEndpointRequest, Sendable {
         if let mediaOnly {
             json["media_only"] = mediaOnly
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

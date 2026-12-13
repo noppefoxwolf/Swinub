@@ -39,6 +39,6 @@ public struct PutV1HashtagMute: HTTPEndpointRequest, Sendable {
         if let preserveExpiry {
             json["preserve_expiry"] = preserveExpiry
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

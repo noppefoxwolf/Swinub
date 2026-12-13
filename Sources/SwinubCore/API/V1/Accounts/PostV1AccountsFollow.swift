@@ -39,6 +39,6 @@ public struct PostV1AccountsFollow: HTTPEndpointRequest, Sendable {
             jsonObject["languages"] = languages
         }
         
-        return .json(jsonObject)
+        return .jsonObject(jsonObject)
     }
 }

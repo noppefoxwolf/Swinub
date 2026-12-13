@@ -27,11 +27,14 @@ public struct PostV1Apps: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/apps" }
     public let method: HTTPRequest.Method = .post
     public var body: EndpointRequestBody? {
-        .json([
+        var jsonObject: [String: Any] = [
             "client_name": clientName,
             "redirect_uris": redirectURI,
-            "website": website as Any,
             "scopes": scopes.map(\.rawValue).joined(separator: " "),
-        ])
+        ]
+        if let website {
+            jsonObject["website"] = website
+        }
+        return .jsonObject(jsonObject)
     }
 }

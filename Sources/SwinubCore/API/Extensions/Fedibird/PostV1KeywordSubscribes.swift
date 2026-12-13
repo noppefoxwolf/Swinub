@@ -82,6 +82,6 @@ public struct PostV1KeywordSubscribes: HTTPEndpointRequest, Sendable {
         if let matchURLs {
             json["match_urls"] = matchURLs
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

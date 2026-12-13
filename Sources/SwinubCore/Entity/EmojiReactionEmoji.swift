@@ -33,3 +33,22 @@ public struct EmojiReactionEmoji: Codable, Equatable, Hashable, Sendable {
         case aliases
     }
 }
+
+extension EmojiReactionEmoji {
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.name = try container.decode(String.self, forKey: .name)
+        self.domain = try container.decodeIfPresent(String.self, forKey: .domain)
+        self.custom = try container.decode(Bool.self, forKey: .custom)
+        self.count = try container.decode(Int.self, forKey: .count)
+        self.lastUsedAt = try container.decodeIfPresent(Date.self, forKey: .lastUsedAt)
+        self.url = try container.decodeLenientURLIfPresent(forKey: .url)
+        self.staticURL = try container.decodeLenientURLIfPresent(forKey: .staticURL)
+        self.width = try container.decodeIfPresent(Int.self, forKey: .width)
+        self.height = try container.decodeIfPresent(Int.self, forKey: .height)
+        self.thumbhash = try container.decodeIfPresent(String.self, forKey: .thumbhash)
+        self.alternateName = try container.decodeIfPresent(String.self, forKey: .alternateName)
+        self.ruby = try container.decodeIfPresent(String.self, forKey: .ruby)
+        self.aliases = try container.decodeIfPresent([String].self, forKey: .aliases)
+    }
+}

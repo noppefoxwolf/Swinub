@@ -31,17 +31,20 @@ public struct PostV2Filter: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v2/filters" }
     public let method: HTTPRequest.Method = .post
     public var body: EndpointRequestBody? {
-        .json([
+        var jsonObject: [String: Any] = [
             "title": title,
             "context": context.map(\.rawValue),
             "filter_action": filterAction.rawValue,
-            "expires_in": expiresIn.map(String.init) as Any,
             "keywords_attributes": keywordsAttributes.map({ keywordsAttribute in
                 [
                     "keyword": keywordsAttribute.keyword,
                     "whole_word": keywordsAttribute.wholeWord,
                 ] as [String: Any]
             }),
-        ])
+        ]
+        if let expiresIn {
+            jsonObject["expires_in"] = String(expiresIn)
+        }
+        return .jsonObject(jsonObject)
     }
 }

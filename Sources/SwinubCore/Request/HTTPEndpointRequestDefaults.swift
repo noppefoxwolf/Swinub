@@ -28,11 +28,7 @@ extension HTTPEndpointRequest {
         switch body {
         case .none:
             return (httpRequest, Data())
-        case .json(let jsonObject):
-            let data = try JSONSerialization.data(
-                withJSONObject: jsonObject,
-                options: []
-            )
+        case .json(let data):
             httpRequest.headerFields[.contentType] = "application/json; charset=utf-8"
             return (httpRequest, data)
         case .multipart(let multipartFormItems):

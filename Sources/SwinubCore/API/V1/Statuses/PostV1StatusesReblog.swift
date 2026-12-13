@@ -17,7 +17,7 @@ public struct PostV1StatusesReblog: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/statuses/\(statusID)/reblog" }
     public var body: EndpointRequestBody? {
-        .json([
+        .jsonObject([
             "visibility": visibility.rawValue
         ])
     }

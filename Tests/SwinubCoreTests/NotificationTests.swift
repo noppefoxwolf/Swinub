@@ -102,7 +102,7 @@ struct NotificationTests {
                 Issue.record("Expected a JSON body")
                 continue
             }
-            let object = try #require(value as? [String: Any])
+            let object = try #require(JSONSerialization.jsonObject(with: value) as? [String: Any])
             let data = try #require(object["data"] as? [String: Any])
             let alerts = try #require(data["alerts"] as? [String: Bool])
             #expect(alerts["mention"] == true)

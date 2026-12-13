@@ -50,7 +50,7 @@ struct MissingEndpointsTests {
         let body = try #require(post.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: String])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: String])
             #expect(dictionary["domain"] == "example.com")
         case .multipart:
             #expect(Bool(false))
@@ -101,7 +101,7 @@ struct MissingEndpointsTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["description"] as? String == "alt text")
             #expect(dictionary["focus"] as? String == "0.5,-0.5")
         case .multipart:

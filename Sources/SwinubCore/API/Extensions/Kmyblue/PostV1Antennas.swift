@@ -40,7 +40,7 @@ public struct PostV1Antennas: HTTPEndpointRequest, Sendable {
         if let ignoreReblog { json["ignore_reblog"] = ignoreReblog }
         if let favourite { json["favourite"] = favourite }
         if let listID { json["list_id"] = listID.rawValue }
-        return .json(json)
+        return .jsonObject(json)
 
     }
 }

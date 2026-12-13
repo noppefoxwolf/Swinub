@@ -1,8 +1,7 @@
 import Foundation
 import HTTPTypes
 
-/// Wraps a base endpoint request, transforming its response.
-public struct MapHTTPEndpointRequest<Response: Codable & Sendable, Base: HTTPEndpointRequest>:
+public struct MapHTTPEndpointRequest<Response: Decodable & Sendable, Base: HTTPEndpointRequest>:
     HTTPEndpointRequest
 {
     public typealias Response = Response
@@ -22,6 +21,7 @@ public struct MapHTTPEndpointRequest<Response: Codable & Sendable, Base: HTTPEnd
     public var authority: String { base.authority }
     public var path: String { base.path }
     public var url: URL { get throws { try base.url } }
+    public var queryItems: [URLQueryItem] { base.queryItems }
     public var body: EndpointRequestBody? { base.body }
     public func makeHTTPRequest() async throws -> (HTTPRequest, Data) {
         try await base.makeHTTPRequest()
@@ -33,9 +33,9 @@ public struct MapHTTPEndpointRequest<Response: Codable & Sendable, Base: HTTPEnd
 }
 
 extension HTTPEndpointRequest {
-    public func map<T: Codable>(_ transform: @escaping @Sendable (Self.Response) throws -> T)
-        -> MapHTTPEndpointRequest<T, Self>
-    {
+    public func map<T: Decodable & Sendable>(
+        _ transform: @escaping @Sendable (Self.Response) throws -> T
+    ) -> MapHTTPEndpointRequest<T, Self> {
         MapHTTPEndpointRequest(base: self, transform: transform)
     }
 }

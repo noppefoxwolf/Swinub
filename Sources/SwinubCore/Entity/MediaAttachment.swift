@@ -46,3 +46,21 @@ public struct MediaAttachment: Codable, Identifiable, Sendable {
         }
     }
 }
+
+extension MediaAttachment {
+    private enum DecodingKeys: String, CodingKey {
+        case id, type, url, previewUrl, remoteUrl, description, blurhash, meta
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: DecodingKeys.self)
+        self.id = try container.decode(ID.self, forKey: .id)
+        self.type = try container.decode(MediaAttachmentType.self, forKey: .type)
+        self.url = try container.decodeLenientURLIfPresent(forKey: .url)
+        self.previewUrl = try container.decodeLenientURLIfPresent(forKey: .previewUrl)
+        self.remoteUrl = try container.decodeLenientURLIfPresent(forKey: .remoteUrl)
+        self.description = try container.decodeIfPresent(String.self, forKey: .description)
+        self.blurhash = try container.decodeIfPresent(String.self, forKey: .blurhash)
+        self.meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
+    }
+}

@@ -18,6 +18,6 @@ public struct PostV2FiltersStatuses: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v2/filters/\(filterID)/statuses" }
     public let method: HTTPRequest.Method = .post
     public var body: EndpointRequestBody? {
-        .json(["status_id": statusID.rawValue])
+        .jsonObject(["status_id": statusID.rawValue])
     }
 }

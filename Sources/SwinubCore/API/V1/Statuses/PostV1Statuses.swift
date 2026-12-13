@@ -37,7 +37,7 @@ public struct PostV1Statuses: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/statuses" }
     public var body: EndpointRequestBody? {
-        .json(_parameters.makeJSONBody() as Any)
+        .jsonObject(_parameters.makeJSONBody())
     }
 }
 

@@ -33,12 +33,15 @@ public struct PutV1Filter: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/filters/\(filterID)" }
     public let method: HTTPRequest.Method = .put
     public var body: EndpointRequestBody? {
-        .json([
+        var jsonObject: [String: Any] = [
             "phrase": phrase,
             "context": context.map(\.rawValue).joined(separator: ","),
             "irreversible": "\(irreversible)",
             "wholeWord": "\(wholeWord)",
-            "expires_in": expiresIn.map(String.init) as Any,
-        ])
+        ]
+        if let expiresIn {
+            jsonObject["expires_in"] = String(expiresIn)
+        }
+        return .jsonObject(jsonObject)
     }
 }

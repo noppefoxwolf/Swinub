@@ -22,7 +22,7 @@ public struct PutV2FiltersKeywords: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v2/filters/keywords/\(keywordID)" }
     public let method: HTTPRequest.Method = .put
     public var body: EndpointRequestBody? {
-        .json([
+        .jsonObject([
             "keyword": keywordsAttribute.keyword,
             "whole_word": keywordsAttribute.wholeWord,
         ])

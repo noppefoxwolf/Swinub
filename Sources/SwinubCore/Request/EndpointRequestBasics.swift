@@ -22,7 +22,7 @@ extension EndpointRequest {
     public func decode(_ data: Data) throws -> Response {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
-        decoder.dateDecodingStrategy = .millisecondsISO8601
+        decoder.dateDecodingStrategy = .iso8601WithOptionalFractionalSeconds
         return try decoder.decode(Response.self, from: data)
     }
 }

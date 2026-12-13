@@ -23,7 +23,11 @@ public struct VerifyCredentialAccount: Codable, Identifiable, Sendable {
     public let followersCount: Int
     public let followingCount: Int
     public let statusesCount: Int
-    // ISO 8601 Date string like "2024-09-06"
+    /// ISO 8601 date string as returned by the server.
+    ///
+    /// This stays a `String` rather than a `Date` because Mastodon returns a
+    /// date only (for example `"2024-09-06"`) here, not a date-time;
+    /// converting it would invent a time of day the server did not provide.
     public let lastStatusAt: String?
     public let noindex: Bool?
 
@@ -51,3 +55,38 @@ public struct VerifyCredentialAccount: Codable, Identifiable, Sendable {
     }
 }
 
+
+extension VerifyCredentialAccount {
+    private enum DecodingKeys: String, CodingKey {
+        case id, username, acct, url, displayName, locked, bot, discoverable, group, createdAt, note, avatar, avatarStatic, header, headerStatic, followersCount, followingCount, statusesCount, lastStatusAt, noindex, source, emojis, roles, fields, role
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: DecodingKeys.self)
+        self.id = try container.decode(Account.ID.self, forKey: .id)
+        self.username = try container.decode(String.self, forKey: .username)
+        self.acct = try container.decode(String.self, forKey: .acct)
+        self.url = try container.decodeLenientURLIfPresent(forKey: .url)
+        self.displayName = try container.decode(String.self, forKey: .displayName)
+        self.locked = try container.decode(Bool.self, forKey: .locked)
+        self.bot = try container.decode(Bool.self, forKey: .bot)
+        self.discoverable = try container.decodeIfPresent(Bool.self, forKey: .discoverable)
+        self.group = try container.decodeIfPresent(Bool.self, forKey: .group)
+        self.createdAt = try container.decode(Date.self, forKey: .createdAt)
+        self.note = try container.decode(String.self, forKey: .note)
+        self.avatar = try container.decodeLenientURLIfPresent(forKey: .avatar)
+        self.avatarStatic = try container.decodeLenientURLIfPresent(forKey: .avatarStatic)
+        self.header = try container.decodeLenientURLIfPresent(forKey: .header)
+        self.headerStatic = try container.decodeLenientURLIfPresent(forKey: .headerStatic)
+        self.followersCount = try container.decode(Int.self, forKey: .followersCount)
+        self.followingCount = try container.decode(Int.self, forKey: .followingCount)
+        self.statusesCount = try container.decode(Int.self, forKey: .statusesCount)
+        self.lastStatusAt = try container.decodeIfPresent(String.self, forKey: .lastStatusAt)
+        self.noindex = try container.decodeIfPresent(Bool.self, forKey: .noindex)
+        self.source = try container.decodeIfPresent(Source.self, forKey: .source)
+        self.emojis = try container.decode([CustomEmoji].self, forKey: .emojis)
+        self.roles = try container.decodeIfPresent([Role].self, forKey: .roles)
+        self.fields = try container.decode([AccountField].self, forKey: .fields)
+        self.role = try container.decodeIfPresent(Role.self, forKey: .role)
+    }
+}

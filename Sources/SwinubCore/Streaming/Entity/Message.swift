@@ -14,7 +14,7 @@ public struct Message: Decodable, Sendable {
     public init(from decoder: any Decoder) throws {
         let jsonDecoder = JSONDecoder()
         jsonDecoder.keyDecodingStrategy = .convertFromSnakeCase
-        jsonDecoder.dateDecodingStrategy = .millisecondsISO8601
+        jsonDecoder.dateDecodingStrategy = .iso8601WithOptionalFractionalSeconds
 
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.stream = try container.decode([Stream].self, forKey: .stream)

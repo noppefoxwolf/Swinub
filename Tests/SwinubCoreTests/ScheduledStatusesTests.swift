@@ -116,7 +116,7 @@ struct ScheduledStatusesTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["scheduled_at"] as? String == "2026-12-01T12:00:00.000Z")
         case .multipart:
             #expect(Bool(false))
@@ -147,7 +147,7 @@ struct ScheduledStatusesTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["status"] as? String == "scheduled hello")
             #expect(dictionary["visibility"] as? String == "unlisted")
             #expect(dictionary["spoiler_text"] as? String == "CW")

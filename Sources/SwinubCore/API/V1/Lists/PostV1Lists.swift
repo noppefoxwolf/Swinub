@@ -34,6 +34,6 @@ public struct PostV1Lists: HTTPEndpointRequest, Sendable {
         if let exclusive {
             json["exclusive"] = exclusive
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

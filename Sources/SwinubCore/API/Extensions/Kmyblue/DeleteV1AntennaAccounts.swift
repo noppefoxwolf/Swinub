@@ -19,7 +19,7 @@ public struct DeleteV1AntennaAccounts: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/antennas/\(id)/accounts" }
     public var body: EndpointRequestBody? {
-        .json(["account_ids": accountIDs.map(\.rawValue)])
+        .jsonObject(["account_ids": accountIDs.map(\.rawValue)])
     }
 }
 

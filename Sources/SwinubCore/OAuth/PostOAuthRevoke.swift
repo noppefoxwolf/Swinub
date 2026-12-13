@@ -21,7 +21,7 @@ public struct PostOAuthRevoke: HTTPEndpointRequest, Sendable {
     public var path: String { "/oauth/revoke" }
     public let method: HTTPRequest.Method = .post
     public var body: EndpointRequestBody? {
-        .json([
+        .jsonObject([
             "client_id": clientID,
             "client_secret": clientSecret,
             "token": token,

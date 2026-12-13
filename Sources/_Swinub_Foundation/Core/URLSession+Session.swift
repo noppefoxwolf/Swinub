@@ -13,10 +13,11 @@ extension URLSession: Session {
         let (httpRequest, data) = try await request.makeHTTPRequest()
 
         let (responseData, httpResponse): (Data, HTTPResponse)
-        switch request.method {
-        case .post, .put, .patch:
+        // Branch on the body, not the method: some DELETE endpoints carry a
+        // JSON body, and data(for:) would silently drop it.
+        if shouldUploadBody(data) {
             (responseData, httpResponse) = try await self.upload(for: httpRequest, from: data)
-        default:
+        } else {
             (responseData, httpResponse) = try await self.data(for: httpRequest)
         }
 
@@ -43,7 +44,7 @@ extension URLSession: Session {
                 default:
                     let decoder = JSONDecoder()
                     decoder.keyDecodingStrategy = .convertFromSnakeCase
-                    decoder.dateDecodingStrategy = .millisecondsISO8601
+                    decoder.dateDecodingStrategy = .iso8601WithOptionalFractionalSeconds
                     throw try decoder.decode(MastodonError.self, from: responseData)
                 }
             }
@@ -51,4 +52,12 @@ extension URLSession: Session {
             throw SwinubError(error: error, httpResponse: httpResponse)
         }
     }
+}
+
+/// Whether the request body must be sent with an upload task.
+///
+/// `URLSession.data(for:)` does not send a body, so any non-empty body —
+/// including one on a DELETE request — needs `upload(for:from:)`.
+func shouldUploadBody(_ data: Data) -> Bool {
+    !data.isEmpty
 }

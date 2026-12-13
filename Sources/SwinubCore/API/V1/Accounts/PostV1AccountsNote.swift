@@ -18,6 +18,6 @@ public struct PostV1AccountsNote: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/accounts/\(accountID)/note" }
     public var body: EndpointRequestBody? {
-        .json(["comment": comment])
+        .jsonObject(["comment": comment])
     }
 }

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 
 @testable import SwinubCore
-@testable import Swinub_Foundation
+@testable import _Swinub_Foundation
 
 @Suite
 struct StatusTests {

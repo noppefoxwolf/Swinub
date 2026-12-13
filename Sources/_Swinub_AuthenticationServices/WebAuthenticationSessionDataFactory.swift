@@ -1,6 +1,6 @@
 import Foundation
 import SwinubCore
-import Swinub_Foundation
+import _Swinub_Foundation
 
 public struct WebAuthenticationSessionDataFactory {
     let host: String

@@ -1,8 +1,5 @@
-#if canImport(CoreTransferable)
-import CoreTransferable
 import Foundation
 import HTTPTypes
-import SwinubCore
 
 // https://docs.joinmastodon.org/methods/accounts/#update_credentials
 public struct PatchV1AccountsUpdateCredentials: HTTPEndpointRequest, Sendable {
@@ -19,8 +16,8 @@ public struct PatchV1AccountsUpdateCredentials: HTTPEndpointRequest, Sendable {
     public var bot: Bool? = nil
     public var discoverable: Bool? = nil
     
-    public var avatar: (any Transferable & Sendable)? = nil
-    public var header: (any Transferable & Sendable)? = nil
+    public var avatar: MultipartFormItem.Part? = nil
+    public var header: MultipartFormItem.Part? = nil
     
     public var fieldsAttributes: [FieldAttribute]? = nil
     
@@ -52,8 +49,8 @@ public struct PatchV1AccountsUpdateCredentials: HTTPEndpointRequest, Sendable {
         items.append(MultipartFormItem(name: "bot", value: bot?.stringValue))
         items.append(MultipartFormItem(name: "discoverable", value: discoverable?.stringValue))
         
-        items.append(MultipartFormItem(name: "avatar", value: avatar))
-        items.append(MultipartFormItem(name: "header", value: header))
+        items.append(MultipartFormItem(name: "avatar", part: avatar))
+        items.append(MultipartFormItem(name: "header", part: header))
         
         if let fieldsAttributes, !fieldsAttributes.isEmpty {
             for (index, field) in fieldsAttributes.enumerated() {
@@ -74,5 +71,3 @@ public struct PatchV1AccountsUpdateCredentials: HTTPEndpointRequest, Sendable {
 private extension Bool {
     var stringValue: String { self ? "true" : "false" }
 }
-
-#endif

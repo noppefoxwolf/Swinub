@@ -1,6 +1,6 @@
 import Foundation
 import SwinubCore
-import Swinub_Foundation
+import _Swinub_Foundation
 
 public struct OAuthOutOfBandAuthenticationService: Sendable {
     public static let redirectURI = "urn:ietf:wg:oauth:2.0:oob"

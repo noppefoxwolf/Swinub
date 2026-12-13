@@ -12,8 +12,8 @@ let package = Package(
             targets: ["SwinubCore"]
         ),
         .library(
-            name: "Swinub_Foundation",
-            targets: ["Swinub_Foundation"]
+            name: "_Swinub_Foundation",
+            targets: ["_Swinub_Foundation"]
         ),
     ],
     dependencies: [
@@ -27,7 +27,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Swinub_Foundation",
+            name: "_Swinub_Foundation",
             dependencies: [
                 "SwinubCore",
                 .product(name: "HTTPTypes", package: "swift-http-types"),
@@ -40,8 +40,8 @@ let package = Package(
             dependencies: ["SwinubCore"]
         ),
         .testTarget(
-            name: "Swinub_FoundationTests",
-            dependencies: ["SwinubCore", "Swinub_Foundation"]
+            name: "_Swinub_FoundationTests",
+            dependencies: ["SwinubCore", "_Swinub_Foundation"]
         ),
     ]
 )
@@ -53,26 +53,38 @@ package.products += [
         targets: ["Swinub"]
     ),
     .library(
-        name: "Swinub_AuthenticationServices",
-        targets: ["Swinub_AuthenticationServices"]
+        name: "_Swinub_AuthenticationServices",
+        targets: ["_Swinub_AuthenticationServices"]
+    ),
+    .library(
+        name: "_Swinub_CoreTransferable",
+        targets: ["_Swinub_CoreTransferable"]
     ),
 ]
 package.targets += [
     .target(
         name: "Swinub",
-        dependencies: ["SwinubCore", "Swinub_Foundation"]
+        dependencies: ["SwinubCore", "_Swinub_Foundation"]
     ),
     .target(
-        name: "Swinub_AuthenticationServices",
-        dependencies: ["SwinubCore", "Swinub_Foundation"]
+        name: "_Swinub_AuthenticationServices",
+        dependencies: ["SwinubCore", "_Swinub_Foundation"]
     ),
     .testTarget(
-        name: "Swinub_AuthenticationServicesTests",
-        dependencies: ["Swinub_AuthenticationServices"]
+        name: "_Swinub_AuthenticationServicesTests",
+        dependencies: ["_Swinub_AuthenticationServices"]
+    ),
+    .target(
+        name: "_Swinub_CoreTransferable",
+        dependencies: ["SwinubCore"]
+    ),
+    .testTarget(
+        name: "_Swinub_CoreTransferableTests",
+        dependencies: ["SwinubCore", "_Swinub_CoreTransferable"]
     ),
     .testTarget(
         name: "SwinubServerResponseTests",
-        dependencies: ["SwinubCore", "Swinub_Foundation"]
+        dependencies: ["SwinubCore", "_Swinub_Foundation"]
     ),
 ]
 #endif

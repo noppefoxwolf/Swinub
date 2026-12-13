@@ -1,8 +1,5 @@
-#if canImport(CoreTransferable)
-import CoreTransferable
 import Foundation
 import HTTPTypes
-import SwinubCore
 
 // https://docs.joinmastodon.org/methods/media/#v2
 public struct PostV2Media: HTTPEndpointRequest, Sendable {
@@ -10,14 +7,14 @@ public struct PostV2Media: HTTPEndpointRequest, Sendable {
 
     public init(
         authorization: Authorization,
-        media: any Transferable & Sendable
+        file: MultipartFormItem.Part
     ) {
         self.authorization = authorization
-        self.media = media
+        self.file = file
     }
 
     public let authorization: Authorization
-    let media: any Transferable & Sendable
+    public let file: MultipartFormItem.Part
     public var description: String?
 
     public var authority: String { authorization.host }
@@ -26,10 +23,8 @@ public struct PostV2Media: HTTPEndpointRequest, Sendable {
 
     public var body: EndpointRequestBody? {
         .multipart([
-            MultipartFormItem(name: "file", value: media),
+            MultipartFormItem(name: "file", part: file),
             MultipartFormItem(name: "description", value: description),
         ])
     }
 }
-
-#endif

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 
 @testable import SwinubCore
-import Swinub_Foundation
+import _Swinub_Foundation
 
 @Suite
 struct WebPushSubscriptionTests {

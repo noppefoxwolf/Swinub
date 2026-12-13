@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-/// Fedibird extension API (not part of the upstream Mastodon API).
+/// Fedibird / Kmyblue extension API (not part of the upstream Mastodon API).
 /// - SeeAlso: https://github.com/fedibird/mastodon/blob/fedibird/app/controllers/api/v1/circles_controller.rb
 public struct GetV1Circles: HTTPEndpointRequest, Sendable {
     public typealias Response = [Circle]

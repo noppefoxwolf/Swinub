@@ -63,7 +63,7 @@ public struct StreamingConfiguration: Sendable, Equatable {
 /// from a ``ConnectV1Streaming`` request and a ``StreamingSession`` rather than
 /// owning account credentials itself.
 public actor StreamingConnection {
-    public let events: AsyncStream<StreamingConnectionEvent>
+    public nonisolated let events: AsyncStream<StreamingConnectionEvent>
     private let continuation: AsyncStream<StreamingConnectionEvent>.Continuation
 
     public private(set) var state: StreamingState = .disconnected

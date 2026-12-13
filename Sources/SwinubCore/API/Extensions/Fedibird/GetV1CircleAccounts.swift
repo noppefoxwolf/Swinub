@@ -1,25 +1,33 @@
 import Foundation
 import HTTPTypes
 
-/// Kmyblue extension API (not part of the upstream Mastodon API).
-/// - SeeAlso: https://github.com/kmycode/mastodon/wiki/絵文字リアクションAPI
-public struct GetV1EmojiReactions: HTTPEndpointRequest, Sendable {
-    public typealias Response = [Status]
+/// Fedibird / Kmyblue extension API (not part of the upstream Mastodon API).
+/// - SeeAlso: https://github.com/fedibird/mastodon/blob/fedibird/app/controllers/api/v1/circles/accounts_controller.rb
+public struct GetV1CircleAccounts: HTTPEndpointRequest, Sendable {
+    public typealias Response = [Account]
 
-    public init(maxID: String? = nil, sinceID: String? = nil, limit: Int? = nil, authorization: Authorization) {
+    public init(
+        id: Circle.ID,
+        maxID: String? = nil,
+        sinceID: String? = nil,
+        limit: Int? = nil,
+        authorization: Authorization
+    ) {
+        self.id = id
         self.maxID = maxID
         self.sinceID = sinceID
         self.limit = limit
         self.authorization = authorization
     }
 
+    public let id: Circle.ID
     public let maxID: String?
     public let sinceID: String?
     public let limit: Int?
     public let authorization: Authorization
     public var authority: String { authorization.host }
     public let method: HTTPRequest.Method = .get
-    public var path: String { "/api/v1/emoji_reactions" }
+    public var path: String { "/api/v1/circles/\(id)/accounts" }
     public var queryItems: [URLQueryItem] {
         var items: [URLQueryItem] = []
         if let maxID { items.append(URLQueryItem(name: "max_id", value: maxID)) }

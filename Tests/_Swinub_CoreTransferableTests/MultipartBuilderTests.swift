@@ -2,6 +2,7 @@
 import CoreTransferable
 import Foundation
 import Testing
+import UniformTypeIdentifiers
 
 @testable import SwinubCore
 @testable import _Swinub_CoreTransferable
@@ -25,6 +26,41 @@ struct MultipartBuilderTests {
         #expect(filename == "file.jpg")
         #expect(contentType == .jpeg)
         #expect(data.count == 4)
+    }
+
+    @Test
+    func postV2MediaFromTransferable() async throws {
+        let authorization = Authorization(
+            host: "example.com",
+            accountID: .init(rawValue: "1"),
+            accessToken: "token"
+        )
+        let request = try await PostV2Media(
+            media: Jpeg(data: Data("test".utf8), name: "test.jpg"),
+            authorization: authorization
+        )
+        #expect(request.file.data == Data("test".utf8))
+        #expect(request.file.filename == "file.jpg")
+        #expect(request.file.contentType == UTType.jpeg.identifier)
+    }
+
+    @Test
+    func setAvatarAndHeaderFromTransferable() async throws {
+        let authorization = Authorization(
+            host: "example.com",
+            accountID: .init(rawValue: "1"),
+            accessToken: "token"
+        )
+        var request = PatchV1AccountsUpdateCredentials(authorization: authorization)
+        try await request.setAvatar(Jpeg(data: Data("avatar".utf8), name: "avatar.jpg"))
+        try await request.setHeader(Jpeg(data: Data("header".utf8), name: "header.jpg"))
+        #expect(request.avatar?.data == Data("avatar".utf8))
+        #expect(request.header?.data == Data("header".utf8))
+
+        try await request.setAvatar(nil)
+        try await request.setHeader(nil)
+        #expect(request.avatar == nil)
+        #expect(request.header == nil)
     }
 }
 

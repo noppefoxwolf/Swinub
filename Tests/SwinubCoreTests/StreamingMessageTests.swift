@@ -32,15 +32,44 @@ struct StreamingMessageTests {
         #expect(announcementID == Announcement.ID(rawValue: "42"))
     }
 
-    @Test func encryptedMessageCarriesPayload() throws {
+    @Test func filtersChangedDecodesSnakeCaseEventName() throws {
         let message = try decode(
-            #"{"stream":["user"],"event":"encryptedMessage","payload":"ciphertext"}"#
+            #"{"stream":["user"],"event":"filters_changed"}"#
         )
-        guard case .encryptedMessage(let payload) = message.event else {
-            Issue.record("Expected encryptedMessage, got \(message.event)")
+        guard case .filtersChanged = message.event else {
+            Issue.record("Expected filtersChanged, got \(message.event)")
             return
         }
-        #expect(payload == "ciphertext")
+    }
+
+    @Test func notificationsMergedDecodes() throws {
+        let message = try decode(
+            #"{"stream":["user"],"event":"notifications_merged"}"#
+        )
+        guard case .notificationsMerged = message.event else {
+            Issue.record("Expected notificationsMerged, got \(message.event)")
+            return
+        }
+    }
+
+    @Test func encryptedMessageCarriesPayload() throws {
+        let snakeCase = try decode(
+            #"{"stream":["user"],"event":"encrypted_message","payload":"ciphertext"}"#
+        )
+        guard case .encryptedMessage(let snakePayload) = snakeCase.event else {
+            Issue.record("Expected encryptedMessage, got \(snakeCase.event)")
+            return
+        }
+        #expect(snakePayload == "ciphertext")
+
+        let legacy = try decode(
+            #"{"stream":["user"],"event":"encryptedMessage","payload":"ciphertext"}"#
+        )
+        guard case .encryptedMessage(let legacyPayload) = legacy.event else {
+            Issue.record("Expected encryptedMessage, got \(legacy.event)")
+            return
+        }
+        #expect(legacyPayload == "ciphertext")
     }
 
     @Test func unknownEventKeepsNameAndPayload() throws {

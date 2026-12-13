@@ -64,7 +64,9 @@ public struct StreamingMessage: Decodable, Sendable {
             let payload = try container.decode(String.self, forKey: .payload)
             let status = try jsonDecoder.decode(Status.self, from: Data(payload.utf8))
             event = .statusUpdate(status)
-        case .encryptedMessage:
+        case .notificationsMerged:
+            event = .notificationsMerged
+        case .encryptedMessage, .encryptedMessageLegacy:
             let payload = try container.decodeIfPresent(String.self, forKey: .payload)
             event = .encryptedMessage(payload: payload)
         default:

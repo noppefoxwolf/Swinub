@@ -1,3 +1,4 @@
+/// Property wrapper that boxes a value, allowing recursive value types.
 @propertyWrapper
 public enum Indirect<T: Sendable>: Sendable {
     indirect case wrapped(T)

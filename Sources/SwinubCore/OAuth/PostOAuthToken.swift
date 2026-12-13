@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#token
 public struct PostOAuthToken: HTTPEndpointRequest, Sendable {
     public typealias Response = OAuthToken
 
@@ -49,6 +50,7 @@ public struct PostOAuthToken: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Token/
 public struct OAuthToken: Codable, Sendable {
     public let accessToken: String
     public let tokenType: String

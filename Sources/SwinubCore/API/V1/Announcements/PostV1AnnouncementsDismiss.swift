@@ -17,4 +17,5 @@ public struct PostV1AnnouncementsDismiss: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/announcements/\(id)/dismiss" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/announcements/#dismiss
 public struct PostV1AnnouncementsDismissResponse: Codable, Sendable {}

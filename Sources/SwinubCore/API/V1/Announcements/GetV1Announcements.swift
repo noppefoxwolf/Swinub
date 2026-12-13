@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/announcements/#get
 public struct GetV1Announcements: HTTPEndpointRequest, Sendable {
     public typealias Response = [Announcement]
 

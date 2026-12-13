@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/featured_tags/#get-account
+// https://docs.joinmastodon.org/methods/accounts/#featured_tags
 public struct GetV1AccountFeaturedTags: HTTPEndpointRequest, Sendable {
     public typealias Response = [FeaturedTag]
 

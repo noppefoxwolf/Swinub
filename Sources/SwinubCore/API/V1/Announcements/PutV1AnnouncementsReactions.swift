@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/announcements/#add-reaction
+// https://docs.joinmastodon.org/methods/announcements/#put-reactions
 public struct PutV1AnnouncementsReactions: HTTPEndpointRequest, Sendable {
     public typealias Response = PutV1AnnouncementsReactionsResponse
 
@@ -22,4 +22,5 @@ public struct PutV1AnnouncementsReactions: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/announcements/#put-reactions
 public struct PutV1AnnouncementsReactionsResponse: Codable, Sendable {}

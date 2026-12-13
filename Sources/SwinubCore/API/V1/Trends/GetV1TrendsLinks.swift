@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/trends/#links
 public struct GetV1TrendsLinks: HTTPEndpointRequest, Sendable {
     public typealias Response = [TrendsLink]
 

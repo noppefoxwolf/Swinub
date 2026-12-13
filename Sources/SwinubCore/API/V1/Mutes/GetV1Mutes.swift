@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/mutes/#get
 public struct GetV1Mutes: HTTPEndpointRequest, Sendable {
     public typealias Response = [Account]
 

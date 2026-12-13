@@ -1,6 +1,7 @@
 import Foundation
 import RegexBuilder
 
+/// Pagination cursor derived from the `Link` response header.
 public struct PrevCursor: Codable, Equatable, Sendable {
     public init(minID: String) {
         self.minID = minID
@@ -9,6 +10,7 @@ public struct PrevCursor: Codable, Equatable, Sendable {
     public let minID: String
 }
 
+/// Pagination cursor derived from the `Link` response header.
 public struct NextCursor: Codable, Equatable, Sendable {
     public init(maxID: String) {
         self.maxID = maxID
@@ -22,6 +24,7 @@ fileprivate enum Relation: String {
     case next
 }
 
+/// Decodes pagination cursors from the `Link` response header.
 public struct ResponseHeaderLinkDecoder {
     public init() {}
 

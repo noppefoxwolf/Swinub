@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/markers/#post
+// https://docs.joinmastodon.org/methods/markers/#create
 public struct PostV1Markers: HTTPEndpointRequest, Sendable {
     public typealias Response = [String: Marker]
 

@@ -20,4 +20,5 @@ public struct PostV1NotificationsDismiss: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/notifications/#dismiss-deprecated
 public struct PostV1NotificationsDismissResponse: Codable, Sendable {}

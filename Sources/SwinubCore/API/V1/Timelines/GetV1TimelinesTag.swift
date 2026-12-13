@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/timelines/#tag
 public struct GetV1TimelinesTag: HTTPEndpointRequest, Sendable {
     public typealias Response = [Status]
 

@@ -4,6 +4,7 @@ import FoundationNetworking
 #endif
 import SwinubCore
 
+/// A WebSocket connection task that decodes streaming messages.
 public final class WebSocketTask<Message: Decodable & Sendable>: Sendable {
     public let task: URLSessionWebSocketTask
     public let messages: AsyncThrowingStream<Message, any Error>

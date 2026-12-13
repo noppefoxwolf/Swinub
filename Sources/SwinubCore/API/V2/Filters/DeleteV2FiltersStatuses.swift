@@ -17,4 +17,5 @@ public struct DeleteV2FiltersStatuses: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#statuses-remove
 public struct DeleteV2FiltersStatusesResponse: Codable, Sendable {}

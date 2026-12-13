@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Error/
 public struct MastodonError: LocalizedError, Decodable, Sendable {
     enum CodingKeys: CodingKey {
         case error
@@ -23,6 +24,7 @@ public struct MastodonError: LocalizedError, Decodable, Sendable {
     }
 }
 
+/// A generic error response returned by the server.
 public struct GeneralError: LocalizedError, Sendable {
     public var errorDescription: String?
 
@@ -31,6 +33,7 @@ public struct GeneralError: LocalizedError, Sendable {
     }
 }
 
+/// Errors thrown by Swinub itself.
 public struct SwinubError: LocalizedError, Sendable {
     public let error: any Error
     public let httpResponse: HTTPResponse

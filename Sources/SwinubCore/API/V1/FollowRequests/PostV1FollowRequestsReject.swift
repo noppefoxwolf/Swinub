@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/follow_requests/#reject
 public struct PostV1FollowRequestsReject: HTTPEndpointRequest, Sendable {
     public typealias Response = Relationship
 

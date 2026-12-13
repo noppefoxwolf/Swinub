@@ -52,6 +52,7 @@ public struct Account: Codable, Identifiable, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Account/
 public struct AccountField: Codable, Sendable {
     public let name: String
     public let value: String

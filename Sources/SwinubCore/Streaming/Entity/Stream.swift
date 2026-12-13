@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/
 public enum Stream: String, Codable, Sendable {
     case `public` = "public"
     case publicMedia = "public:media"

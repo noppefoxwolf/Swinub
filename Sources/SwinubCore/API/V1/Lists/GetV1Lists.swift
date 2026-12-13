@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/lists/#get
 public struct GetV1Lists: HTTPEndpointRequest, Sendable {
     public typealias Response = [List]
 

@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#keywords-delete
 public struct DeleteV2FiltersKeywords: HTTPEndpointRequest, Sendable {
     public typealias Response = DeleteV2FiltersKeywordsResponse
 
@@ -19,4 +20,5 @@ public struct DeleteV2FiltersKeywords: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#keywords-delete
 public struct DeleteV2FiltersKeywordsResponse: Codable, Sendable {}

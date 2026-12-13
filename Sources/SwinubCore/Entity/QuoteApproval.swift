@@ -1,6 +1,7 @@
 import Foundation
 
 // API Version 7
+/// - SeeAlso: https://docs.joinmastodon.org/entities/QuoteApproval/
 public struct QuoteApproval: Codable, Equatable, Sendable {
     /// Describes who is expected to be able to quote that status and have the quote automatically authorized. An empty list means that nobody is expected to be able to quote this post.
     public let automatic: [QuoteApprovalPolicy]
@@ -19,6 +20,7 @@ public struct QuoteApproval: Codable, Equatable, Sendable {
 }
 
 // API Version 7
+/// - SeeAlso: https://docs.joinmastodon.org/entities/QuoteApproval/
 public struct QuoteApprovalPolicy: RawRepresentable, Codable, Equatable, Sendable {
     public let rawValue: String
     
@@ -42,6 +44,7 @@ public struct QuoteApprovalPolicy: RawRepresentable, Codable, Equatable, Sendabl
 }
 
 // API Version 7
+/// - SeeAlso: https://docs.joinmastodon.org/entities/QuoteApproval/
 public struct QuoteApprovalEntitlement: RawRepresentable, Codable, Equatable, Sendable {
     public let rawValue: String
     

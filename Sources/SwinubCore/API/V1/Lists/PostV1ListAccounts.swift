@@ -28,4 +28,5 @@ public struct PostV1ListAccounts: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/lists/#accounts-add
 public struct PostV1ListAccountsResponse: Codable, Sendable {}

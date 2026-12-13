@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/statuses/#reblogged_by
 public struct GetV1StatusesRebloggedBy: HTTPEndpointRequest, Sendable {
     public typealias Response = [Account]
 

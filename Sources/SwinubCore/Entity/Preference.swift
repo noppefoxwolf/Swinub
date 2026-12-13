@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Preferences/
 public struct Preference: Codable, Sendable {
     enum CodingKeys: String, CodingKey {
         case postingDefaultVisibility = "posting:default:visibility"

@@ -20,4 +20,5 @@ public struct DeleteV1DomainBlocks: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/domain_blocks/#unblock
 public struct DeleteV1DomainBlocksResponse: Codable, Sendable {}

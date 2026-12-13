@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Conversation/
 public struct Conversation: Codable, Sendable {
     public let id: ID
     public let unread: Bool

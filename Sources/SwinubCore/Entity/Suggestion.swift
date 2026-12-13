@@ -1,11 +1,13 @@
 
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Suggestion/
 public struct Suggestion: Codable, Sendable {
     public let source: SuggestionSource
     public let sources: [SuggestionSource]?
     public let account: Account
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Suggestion/
 public struct SuggestionSource: Codable, Sendable {
     public let rawValue: String
     

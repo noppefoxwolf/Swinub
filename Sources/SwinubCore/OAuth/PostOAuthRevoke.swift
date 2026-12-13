@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#revoke
 public struct PostOAuthRevoke: HTTPEndpointRequest, Sendable {
     public typealias Response = PostOAuthRevokeResponse
 
@@ -28,4 +29,5 @@ public struct PostOAuthRevoke: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#revoke
 public struct PostOAuthRevokeResponse: Codable, Sendable {}

@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/tags/#get
 public struct GetV1TagsByID: HTTPEndpointRequest, Sendable {
     public typealias Response = Tag
 

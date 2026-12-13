@@ -17,4 +17,5 @@ public struct DeleteV1List: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/lists/\(id)" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/lists/#delete
 public struct DeleteV1ListResponse: Codable, Sendable {}

@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/push/#get
 public struct GetV1PushSubscription: HTTPEndpointRequest, Sendable {
     public typealias Response = WebPushSubscription
 

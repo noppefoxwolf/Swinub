@@ -16,4 +16,5 @@ public struct DeleteV1Statuses: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/statuses/\(statusID)" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/statuses/#delete
 public struct DeleteV1StatusesResponse: Codable, Sendable {}

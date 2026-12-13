@@ -20,4 +20,5 @@ public struct PostV1DomainBlocks: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/domain_blocks/#block
 public struct PostV1DomainBlocksResponse: Codable, Sendable {}

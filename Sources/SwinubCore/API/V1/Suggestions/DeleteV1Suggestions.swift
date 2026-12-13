@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/suggestions/#delete-v1
+// https://docs.joinmastodon.org/methods/suggestions/#remove
 public struct DeleteV1Suggestions: HTTPEndpointRequest, Sendable {
     public typealias Response = DeleteV1SuggestionsResponse
 
@@ -17,4 +17,5 @@ public struct DeleteV1Suggestions: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/suggestions/\(accountID)" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/suggestions/#remove
 public struct DeleteV1SuggestionsResponse: Codable, Sendable {}

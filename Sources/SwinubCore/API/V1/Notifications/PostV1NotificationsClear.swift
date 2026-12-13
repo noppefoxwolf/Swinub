@@ -15,4 +15,5 @@ public struct PostV1NotificationsClear: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/notifications/clear" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/notifications/#clear
 public struct PostV1NotificationsClearResponse: Codable, Sendable {}

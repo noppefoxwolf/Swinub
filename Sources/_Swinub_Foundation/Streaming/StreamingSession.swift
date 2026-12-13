@@ -4,6 +4,8 @@ import FoundationNetworking
 #endif
 import SwinubCore
 
+/// Transport abstraction for streaming (WebSocket) connections.
+/// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/
 public protocol StreamingSession: Sendable {
     func webSocketTask<T: StreamingEndpointRequest>(
         for request: T

@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Filter/
 public struct Filter: Codable, Identifiable, Hashable, Sendable {
     public let id: ID
     public let title: String

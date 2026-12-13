@@ -1,6 +1,7 @@
 import Foundation
 
 // Response model for /api/v1/accounts/verify_credentials
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Account/
 public struct VerifyCredentialAccount: Codable, Identifiable, Sendable {
     public let id: Account.ID
     public let username: String

@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/#events
 public struct Message: Decodable, Sendable {
     public let stream: [Stream]
     public let event: Event

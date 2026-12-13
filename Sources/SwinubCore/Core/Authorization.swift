@@ -1,3 +1,4 @@
+/// Host and credentials used to authorize API requests.
 public struct Authorization: Sendable {
     public init(
         host: String,

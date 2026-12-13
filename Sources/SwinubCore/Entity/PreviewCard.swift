@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/PreviewCard/
 public struct PreviewCard: Codable, Sendable {
     public var url: URL?
     public let title: String

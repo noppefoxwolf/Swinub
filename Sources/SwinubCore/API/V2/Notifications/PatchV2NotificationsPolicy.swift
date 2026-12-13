@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/notifications/#update-policy
+// https://docs.joinmastodon.org/methods/notifications/#update-the-filtering-policy-for-notifications
 public struct PatchV2NotificationsPolicy: HTTPEndpointRequest, Sendable {
     public typealias Response = NotificationPolicy
 

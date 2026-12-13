@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/reports/#post
 public struct PostV1Reports: HTTPEndpointRequest, Sendable {
     public typealias Response = Report
 

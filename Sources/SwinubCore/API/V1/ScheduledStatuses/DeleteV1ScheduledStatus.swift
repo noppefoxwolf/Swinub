@@ -20,4 +20,5 @@ public struct DeleteV1ScheduledStatus: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/scheduled_statuses/#cancel
 public struct DeleteV1ScheduledStatusResponse: Codable, Sendable {}

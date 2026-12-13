@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/push/#create
 public struct PostV1PushSubscription: HTTPEndpointRequest, Sendable {
     public typealias Response = WebPushSubscription
 
@@ -90,6 +91,7 @@ extension Data {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/WebPushSubscription/
 public struct SubscriptionConfiguration: Sendable {
     public enum Policy: String, Sendable {
         case all

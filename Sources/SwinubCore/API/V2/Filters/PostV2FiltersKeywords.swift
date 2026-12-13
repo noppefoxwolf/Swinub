@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#keywords-create
 public struct PostV2FiltersKeywords: HTTPEndpointRequest, Sendable {
     public typealias Response = FilterKeyword
 

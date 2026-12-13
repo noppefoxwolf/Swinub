@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// Wraps a base endpoint request, transforming its response.
 public struct MapHTTPEndpointRequest<Response: Codable & Sendable, Base: HTTPEndpointRequest>:
     HTTPEndpointRequest
 {

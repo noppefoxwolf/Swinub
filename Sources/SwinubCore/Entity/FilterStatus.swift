@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/FilterStatus/
 public struct FilterStatus: Codable, Hashable, Sendable {
     public let id: ID
     public let statusId: Status.ID

@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// Fedibird extension API (not part of the upstream Mastodon API).
 public struct PostV1AccountsUnsubscribe: HTTPEndpointRequest, Sendable {
     public typealias Response = Relationship
 

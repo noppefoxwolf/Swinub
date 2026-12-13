@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/List/
 public struct List: Codable, Identifiable, Equatable, Hashable, Sendable {
     public init(
         id: ID,

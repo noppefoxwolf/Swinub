@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/statuses/#unpin
 public struct PostV1StatusesUnpin: HTTPEndpointRequest, Sendable {
     public typealias Response = Status
 

@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/accounts/#verify_credentials
 public struct GetV1AccountsVerifyCredentials: HTTPEndpointRequest, Sendable {
     public typealias Response = VerifyCredentialAccount
 

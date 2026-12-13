@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Report/
 public struct Report: Codable, Identifiable, Sendable {
     public let id: ID
     public let actionTaken: Bool?

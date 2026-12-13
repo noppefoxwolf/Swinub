@@ -1,5 +1,6 @@
 import Foundation
 
+/// A part of a `multipart/form-data` request body.
 public struct MultipartFormItem: Sendable {
     public struct Part: Sendable {
         public let data: Data

@@ -15,4 +15,5 @@ public struct DeleteV1PushSubscription: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/push/subscription" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/push/#delete
 public struct DeleteV1PushSubscriptionResponse: Codable, Sendable {}

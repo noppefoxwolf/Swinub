@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Filter/
 public struct FilterAction: Codable, Hashable, Sendable, Equatable {
     public let rawValue: String
 

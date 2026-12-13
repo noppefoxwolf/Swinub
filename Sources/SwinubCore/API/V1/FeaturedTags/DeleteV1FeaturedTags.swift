@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/featured_tags/#delete
+// https://docs.joinmastodon.org/methods/featured_tags/#unfeature
 public struct DeleteV1FeaturedTags: HTTPEndpointRequest, Sendable {
     public typealias Response = DeleteV1FeaturedTagsResponse
 
@@ -17,4 +17,5 @@ public struct DeleteV1FeaturedTags: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/featured_tags/\(id)" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/featured_tags/#unfeature
 public struct DeleteV1FeaturedTagsResponse: Codable, Sendable {}

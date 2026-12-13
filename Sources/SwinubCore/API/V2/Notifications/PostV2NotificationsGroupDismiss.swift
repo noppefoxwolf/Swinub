@@ -17,4 +17,5 @@ public struct PostV2NotificationsGroupDismiss: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v2/notifications/\(groupKey)/dismiss" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/grouped_notifications/#dismiss-group
 public struct PostV2NotificationsGroupDismissResponse: Codable, Sendable {}

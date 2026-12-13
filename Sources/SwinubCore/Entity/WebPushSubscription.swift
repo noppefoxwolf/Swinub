@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/WebPushSubscription/
 public struct WebPushSubscription: Codable, Sendable {
     public struct Alerts: Codable, Sendable {
         public let follow: Bool?

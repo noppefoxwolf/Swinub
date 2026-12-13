@@ -4,7 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "SwinubCLI",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS("15.2")],
     products: [
         .executable(
             name: "swinub-cli",

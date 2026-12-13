@@ -12,5 +12,16 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    # The Apple-only targets are excluded from the Linux build, so at
+    # least syntax-check their sources here. This catches syntax errors
+    # only; type errors still need an Apple build to surface.
+    - name: Parse Apple-only sources
+      run: |
+        swiftc -parse \
+          Sources/_Swinub_CoreTransferable/*.swift \
+          Sources/_Swinub_AuthenticationServices/*.swift \
+          Tests/_Swinub_CoreTransferableTests/*.swift \
+          Tests/_Swinub_AuthenticationServicesTests/*.swift
+
     - name: Build and test
       run: swift test

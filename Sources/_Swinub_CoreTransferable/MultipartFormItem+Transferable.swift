@@ -2,6 +2,7 @@
 import CoreTransferable
 import Foundation
 import SwinubCore
+import UniformTypeIdentifiers
 
 extension MultipartFormItem.Part {
     /// Creates a part from a `Transferable` value by exporting it as data.

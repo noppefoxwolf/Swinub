@@ -10,8 +10,8 @@ extension PostV2Media {
         authorization: Authorization
     ) async throws {
         self.init(
-            authorization: authorization,
-            file: try await MultipartFormItem.Part(media)
+            file: try await MultipartFormItem.Part(media),
+            authorization: authorization
         )
     }
 }

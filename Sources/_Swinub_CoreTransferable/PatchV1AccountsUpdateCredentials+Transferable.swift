@@ -6,12 +6,20 @@ import SwinubCore
 extension PatchV1AccountsUpdateCredentials {
     /// Sets the avatar from a `Transferable` value.
     public mutating func setAvatar(_ value: (any Transferable & Sendable)?) async throws {
-        avatar = try await value.map { try await MultipartFormItem.Part($0) }
+        if let value {
+            avatar = try await MultipartFormItem.Part(value)
+        } else {
+            avatar = nil
+        }
     }
 
     /// Sets the header from a `Transferable` value.
     public mutating func setHeader(_ value: (any Transferable & Sendable)?) async throws {
-        header = try await value.map { try await MultipartFormItem.Part($0) }
+        if let value {
+            header = try await MultipartFormItem.Part(value)
+        } else {
+            header = nil
+        }
     }
 }
 #endif

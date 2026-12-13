@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/grouped_notifications/#get-grouped
 public struct GetV2Notifications: HTTPEndpointRequest, Sendable {
-    public typealias Response = GroupedNotificationsResults
+    public typealias Response = GroupedNotificationsResult
 
     public init(authorization: Authorization) {
         self.authorization = authorization
@@ -28,7 +28,7 @@ public struct GetV2Notifications: HTTPEndpointRequest, Sendable {
         case partialAvatars = "partial_avatars"
     }
 
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v2/notifications" }
     public var queryItems: [URLQueryItem] {

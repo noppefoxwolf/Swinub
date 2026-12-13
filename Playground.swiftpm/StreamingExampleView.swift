@@ -3,7 +3,7 @@ import Swinub
 
 struct StreamingExampleView: View {
     @State
-    var webSocketTask: WebSocketTask<Message>
+    var webSocketTask: WebSocketTask<StreamingMessage>
 
     @State
     var statuses: [Swinub.Status] = []

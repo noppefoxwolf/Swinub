@@ -14,8 +14,7 @@ public struct GetV1InstanceTermsOfService: HTTPEndpointRequest, Sendable {
 
     public let host: String
     public let date: String?
-    public var authorization: Authorization?
-    public var authority: String { host }
+    public let authorization: Authorization?
     public let method: HTTPRequest.Method = .get
     public var path: String {
         if let date { return "/api/v1/instance/terms_of_service/\(date)" }

@@ -14,7 +14,7 @@ public struct GetV1NotificationsUnreadCount: HTTPEndpointRequest, Sendable {
     public var types: [String]?
     public var excludeTypes: [String]?
     public var accountID: Account.ID?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/notifications/unread_count" }
     public var queryItems: [URLQueryItem] {

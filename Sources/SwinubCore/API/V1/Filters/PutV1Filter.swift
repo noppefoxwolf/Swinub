@@ -6,16 +6,16 @@ public struct PutV1Filter: HTTPEndpointRequest, Sendable {
     public typealias Response = FilterV1
 
     public init(
-        authorization: Authorization,
-        filterID: String,
+        id: String,
         phrase: String,
         context: [FilterContextV1],
         irreversible: Bool = false,
         wholeWord: Bool = false,
-        expiresIn: Int? = nil
+        expiresIn: Int? = nil,
+        authorization: Authorization
     ) {
         self.authorization = authorization
-        self.filterID = filterID
+        self.filterID = id
         self.phrase = phrase
         self.context = context
         self.irreversible = irreversible
@@ -29,7 +29,7 @@ public struct PutV1Filter: HTTPEndpointRequest, Sendable {
     let irreversible: Bool
     let wholeWord: Bool
     let expiresIn: Int?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var path: String { "/api/v1/filters/\(filterID)" }
     public let method: HTTPRequest.Method = .put
     public var body: EndpointRequestBody? {

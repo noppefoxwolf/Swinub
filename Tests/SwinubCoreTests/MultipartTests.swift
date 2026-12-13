@@ -7,14 +7,14 @@ import Testing
 struct MultipartTests {
     @Test
     func postV2MediaBodyUsesPart() async throws {
-        let authorization = Authorization(host: "example.com", accountID: .init(rawValue: "1"), oauthToken: "token")
+        let authorization = Authorization(host: "example.com", accountID: .init(rawValue: "1"), accessToken: "token")
         var request = PostV2Media(
-            authorization: authorization,
             file: .init(
                 data: Data("jpeg".utf8),
                 filename: "file.jpg",
                 contentType: "public.jpeg"
-            )
+            ),
+            authorization: authorization
         )
         request.description = "alt text"
 
@@ -33,7 +33,7 @@ struct MultipartTests {
 
     @Test
     func updateCredentialsBodyUsesParts() async throws {
-        let authorization = Authorization(host: "example.com", accountID: .init(rawValue: "1"), oauthToken: "token")
+        let authorization = Authorization(host: "example.com", accountID: .init(rawValue: "1"), accessToken: "token")
         var request = PatchV1AccountsUpdateCredentials(authorization: authorization)
         request.avatar = .init(
             data: Data("png".utf8),

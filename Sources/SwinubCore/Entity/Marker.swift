@@ -2,9 +2,14 @@ import Foundation
 
 // https://docs.joinmastodon.org/entities/Marker/
 public struct Marker: Codable, Sendable {
-    public let lastReadId: String
+    public let lastReadID: String
     public let version: Int
     public let updatedAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case lastReadID = "lastReadId"
+        case version, updatedAt
+    }
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/markers/

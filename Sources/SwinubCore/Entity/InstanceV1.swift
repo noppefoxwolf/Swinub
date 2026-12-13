@@ -8,14 +8,14 @@ public struct InstanceV1: Codable, Sendable {
     public let description: String
     public let version: String
     public let stats: Stats
-    // rulesが返ってこないことがあるのでOptionalにした
+    // Optional because some servers omit rules.
     // https://pawoo.net
     public let rules: [Rule]?
 
     public let urls: URLs?
 
     public let thumbnail: URL?
-    // configurationが返ってこないことがあるのでOptionalにした
+    // Optional because some servers omit configuration.
     // https://community.4nonome.com/api/v1/instance
     // https://docs.joinmastodon.org/entities/Instance/#configuration
     public let configuration: InstanceConfiguration?

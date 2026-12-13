@@ -1,6 +1,6 @@
 import Foundation
 
-// firefishの拡張
+// Firefish extension.
 /// - SeeAlso: https://docs.joinmastodon.org/entities/Reaction/
 public struct Reaction: Sendable, Codable {
     public let count: Int
@@ -12,7 +12,7 @@ public struct Reaction: Sendable, Codable {
 
 extension Reaction {
     private enum DecodingKeys: String, CodingKey {
-        case count, me, name, url, staticURL
+        case count, me, name, url, staticURL = "staticUrl"
     }
 
     public init(from decoder: any Decoder) throws {

@@ -19,7 +19,7 @@ public struct PutV1FavouriteDomain: HTTPEndpointRequest, Sendable {
     public let id: FavouriteDomain.ID
     public let name: String
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String { "/api/v1/favourite_domains/\(id)" }
     public var body: EndpointRequestBody? {

@@ -20,7 +20,7 @@ extension KeyedDecodingContainer {
         try? decodeIfPresent([EmojiReaction].self, forKey: key)
     }
 
-    // ["value"]と"value"をどちらもデコードできる
+    // Decodes both ["value"] and "value".
     func decodeArrayOrValue<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> [T] {
         do {
             return try decode([T].self, forKey: key)

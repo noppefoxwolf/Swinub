@@ -16,7 +16,7 @@ public struct GetV1FollowTag: HTTPEndpointRequest, Sendable {
 
     public let id: FollowTag.ID
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/follow_tags/\(id)" }
 }

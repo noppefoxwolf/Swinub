@@ -19,7 +19,7 @@ public struct DeleteV1CircleAccounts: HTTPEndpointRequest, Sendable {
     public let id: Circle.ID
     public let accountIDs: [Account.ID]
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/circles/\(id)/accounts" }
     public var body: EndpointRequestBody? {

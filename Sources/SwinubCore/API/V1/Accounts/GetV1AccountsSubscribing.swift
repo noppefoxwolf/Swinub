@@ -12,7 +12,7 @@ public struct GetV1AccountsSubscribing: HTTPEndpointRequest, Sendable {
 
     public let authorization: Authorization
     public let method: HTTPRequest.Method = .get
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var path: String { "/api/v1/accounts/subscribing" }
 
     public var queryItems: [URLQueryItem] {

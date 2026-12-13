@@ -6,28 +6,28 @@ public struct PostV2Filter: HTTPEndpointRequest, Sendable {
     public typealias Response = Filter
 
     public init(
-        authorization: Authorization,
         title: String,
         context: [FilterContext],
         filterAction: FilterAction,
         expiresIn: Int?,
-        keywordsAttributes: [KeywordsAttribute]
+        keywords: [FilterKeywordInput],
+        authorization: Authorization
     ) {
         self.authorization = authorization
         self.title = title
         self.context = context
         self.filterAction = filterAction
         self.expiresIn = expiresIn
-        self.keywordsAttributes = keywordsAttributes
+        self.keywords = keywords
     }
     public let authorization: Authorization
     let title: String
     let context: [FilterContext]
     let filterAction: FilterAction
     let expiresIn: Int?
-    let keywordsAttributes: [KeywordsAttribute]
+    let keywords: [FilterKeywordInput]
 
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var path: String { "/api/v2/filters" }
     public let method: HTTPRequest.Method = .post
     public var body: EndpointRequestBody? {
@@ -35,7 +35,7 @@ public struct PostV2Filter: HTTPEndpointRequest, Sendable {
             "title": title,
             "context": context.map(\.rawValue),
             "filter_action": filterAction.rawValue,
-            "keywords_attributes": keywordsAttributes.map({ keywordsAttribute in
+            "keywords_attributes": keywords.map({ keywordsAttribute in
                 [
                     "keyword": keywordsAttribute.keyword,
                     "whole_word": keywordsAttribute.wholeWord,

@@ -15,7 +15,7 @@ public struct PostV1AntennaExcludeAccounts: HTTPEndpointRequest, Sendable {
     public let id: Antenna.ID
     public let accountIDs: [Account.ID]
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/antennas/\(id)/exclude_accounts" }
     public var body: EndpointRequestBody? {

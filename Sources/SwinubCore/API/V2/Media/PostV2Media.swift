@@ -6,8 +6,8 @@ public struct PostV2Media: HTTPEndpointRequest, Sendable {
     public typealias Response = MediaAttachment
 
     public init(
-        authorization: Authorization,
-        file: MultipartFormItem.Part
+        file: MultipartFormItem.Part,
+        authorization: Authorization
     ) {
         self.authorization = authorization
         self.file = file
@@ -17,7 +17,7 @@ public struct PostV2Media: HTTPEndpointRequest, Sendable {
     public let file: MultipartFormItem.Part
     public var description: String?
 
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var path: String { "/api/v2/media" }
     public let method: HTTPRequest.Method = .post
 

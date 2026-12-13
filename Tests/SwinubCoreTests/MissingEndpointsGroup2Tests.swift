@@ -9,13 +9,13 @@ struct MissingEndpointsGroup2Tests {
         Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
     }
 
     @Test
     func featuredTagsRequests() throws {
-        let get = GetV1AccountFeaturedTags(id: .init(rawValue: "1"), authorization: authorization)
+        let get = GetV1AccountsFeaturedTags(id: .init(rawValue: "1"), authorization: authorization)
         #expect(get.method == .get)
         #expect(get.path == "/api/v1/accounts/1/featured_tags")
 
@@ -31,7 +31,7 @@ struct MissingEndpointsGroup2Tests {
             #expect(Bool(false))
         }
 
-        let delete = DeleteV1FeaturedTags(id: .init(rawValue: "2"), authorization: authorization)
+        let delete = DeleteV1FeaturedTag(id: .init(rawValue: "2"), authorization: authorization)
         #expect(delete.method == .delete)
         #expect(delete.path == "/api/v1/featured_tags/2")
 
@@ -51,7 +51,7 @@ struct MissingEndpointsGroup2Tests {
 
     @Test
     func endorsementsRequests() {
-        let get = GetV1Endorsements(authorization: authorization, limit: 10)
+        let get = GetV1Endorsements(limit: 10, authorization: authorization)
         #expect(get.path == "/api/v1/endorsements")
         #expect(get.queryItems == [URLQueryItem(name: "limit", value: "10")])
 
@@ -99,7 +99,7 @@ struct MissingEndpointsGroup2Tests {
         )
         #expect(endpoint.method == .post)
         #expect(endpoint.path == "/api/v1/accounts")
-        #expect(endpoint.authorization?.oauthToken == "app-token")
+        #expect(endpoint.authorization?.accessToken == "app-token")
 
         let json = #"{"access_token":"t","token_type":"Bearer","scope":"read","created_at":1700000000}"#
         let token = try endpoint.decode(Data(json.utf8))
@@ -118,18 +118,18 @@ struct MissingEndpointsGroup2Tests {
             ]
         )
 
-        let suggestions = GetV1Suggestions(authorization: authorization, limit: 5)
+        let suggestions = GetV1Suggestions(limit: 5, authorization: authorization)
         #expect(suggestions.path == "/api/v1/suggestions")
         #expect(suggestions.queryItems == [URLQueryItem(name: "limit", value: "5")])
 
-        let delete = DeleteV1Suggestions(id: .init(rawValue: "1"), authorization: authorization)
+        let delete = DeleteV1Suggestion(id: .init(rawValue: "1"), authorization: authorization)
         #expect(delete.method == .delete)
         #expect(delete.path == "/api/v1/suggestions/1")
     }
 
     @Test
     func searchRequests() {
-        let v2 = GetV2Search(authorization: authorization, q: "swift", type: .accounts, limit: 10)
+        let v2 = GetV2Search(query: "swift", type: .accounts, limit: 10, authorization: authorization)
         #expect(v2.path == "/api/v2/search")
         #expect(
             v2.queryItems == [
@@ -139,7 +139,7 @@ struct MissingEndpointsGroup2Tests {
             ]
         )
 
-        let v1 = GetV1Search(authorization: authorization, q: "swift", resolve: true)
+        let v1 = GetV1Search(query: "swift", resolve: true, authorization: authorization)
         #expect(v1.path == "/api/v1/search")
         #expect(
             v1.queryItems == [

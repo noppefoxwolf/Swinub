@@ -5,14 +5,14 @@ import Foundation
 public struct ReactionDeckEmoji: Codable, Equatable, Hashable, Sendable {
     public let name: String
     public let url: URL?
-    public let staticUrl: URL?
+    public let staticURL: URL?
     public let width: Int?
     public let height: Int?
 
     enum CodingKeys: String, CodingKey {
         case name
         case url
-        case staticUrl
+        case staticURL = "staticUrl"
         case width
         case height
     }
@@ -23,7 +23,7 @@ extension ReactionDeckEmoji {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.name = try container.decode(String.self, forKey: .name)
         self.url = try container.decodeLenientURLIfPresent(forKey: .url)
-        self.staticUrl = try container.decodeLenientURLIfPresent(forKey: .staticUrl)
+        self.staticURL = try container.decodeLenientURLIfPresent(forKey: .staticURL)
         self.width = try container.decodeIfPresent(Int.self, forKey: .width)
         self.height = try container.decodeIfPresent(Int.self, forKey: .height)
     }

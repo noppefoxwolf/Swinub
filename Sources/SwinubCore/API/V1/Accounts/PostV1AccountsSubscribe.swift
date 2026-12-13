@@ -12,8 +12,8 @@ public struct PostV1AccountsSubscribe: HTTPEndpointRequest, Sendable {
 
     public let accountID: Account.ID
     public var byAccountID: Account.ID { authorization.accountID }
-    public var authorization: Authorization
-    public var authority: String { authorization.host }
+    public let authorization: Authorization
+    public var host: String { authorization.host }
     public var path: String { "/api/v1/accounts/\(accountID)/subscribe" }
     public let method: HTTPRequest.Method = .post
 

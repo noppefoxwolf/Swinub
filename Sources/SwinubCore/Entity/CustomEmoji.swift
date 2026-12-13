@@ -6,7 +6,7 @@ public struct CustomEmoji: Codable, Sendable {
 
     public let url: URL?
 
-    public let staticUrl: URL?
+    public let staticURL: URL?
 
     public let visibleInPicker: Bool
     public let category: String?
@@ -19,14 +19,14 @@ public struct CustomEmoji: Codable, Sendable {
 
 extension CustomEmoji {
     private enum DecodingKeys: String, CodingKey {
-        case shortcode, url, staticUrl, visibleInPicker, category, width, height, aliases
+        case shortcode, url, staticURL = "staticUrl", visibleInPicker, category, width, height, aliases
     }
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: DecodingKeys.self)
         self.shortcode = try container.decode(String.self, forKey: .shortcode)
         self.url = try container.decodeLenientURLIfPresent(forKey: .url)
-        self.staticUrl = try container.decodeLenientURLIfPresent(forKey: .staticUrl)
+        self.staticURL = try container.decodeLenientURLIfPresent(forKey: .staticURL)
         self.visibleInPicker = try container.decode(Bool.self, forKey: .visibleInPicker)
         self.category = try container.decodeIfPresent(String.self, forKey: .category)
         self.width = try container.decodeIfPresent(Int.self, forKey: .width)

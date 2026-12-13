@@ -47,7 +47,7 @@ extension Auth {
             let placeholderAuthorization = Authorization(
                 host: host,
                 accountID: Account.ID(rawValue: ""),
-                oauthToken: accessToken
+                accessToken: accessToken
             )
             let account = try await SwinubDefaults.session.response(
                 for: GetV1AccountsVerifyCredentials(authorization: placeholderAuthorization)
@@ -90,7 +90,7 @@ extension Auth {
                 throw ValidationError("Authorization code is empty.")
             }
 
-            let token = try await service.exchangeCode(code, for: authorizationRequest)
+            let token = try await service.exchange(code: code, for: authorizationRequest)
             return token.accessToken
         }
 
@@ -107,8 +107,8 @@ extension Auth {
 
             let authorizationURL = try WebAuthenticationSessionDataFactory(
                 host: host,
-                clientId: application.clientId,
-                redirectUri: redirectURI,
+                clientID: application.clientID,
+                redirectURI: redirectURI,
                 scopes: scopes.scopes
             ).makeURL()
             let callbackServer = try LocalOAuthCallbackServer(
@@ -129,9 +129,9 @@ extension Auth {
             let token = try await SwinubDefaults.session.response(
                 for: PostOAuthToken(
                     host: host,
-                    clientId: application.clientId,
+                    clientID: application.clientID,
                     clientSecret: application.clientSecret,
-                    redirectUri: redirectURI,
+                    redirectURI: redirectURI,
                     code: code,
                     scopes: scopes.scopes
                 )

@@ -10,12 +10,12 @@ public struct GetV1AccountsRelationships: HTTPEndpointRequest, Sendable {
         self.authorization = authorization
     }
 
-    public var accountIDs: [Account.ID]
+    public let accountIDs: [Account.ID]
     public var byAccountID: Account.ID { authorization.accountID }
     public let authorization: Authorization
     public var path: String { "/api/v1/accounts/relationships" }
     public let method: HTTPRequest.Method = .get
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var queryItems: [URLQueryItem] {
         [
             URLQueryItem(name: "id", value: accountIDs.map(\.rawValue).joined(separator: ","))

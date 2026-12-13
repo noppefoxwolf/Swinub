@@ -49,7 +49,7 @@ struct Edit: AsyncParsableCommand {
 
         let editedStatus = try await SwinubDefaults.session.response(
             for: PutV1Statuses(
-                statusID: Status.ID(rawValue: statusID),
+                id: Status.ID(rawValue: statusID),
                 parameters: parameters,
                 authorization: authorization
             )

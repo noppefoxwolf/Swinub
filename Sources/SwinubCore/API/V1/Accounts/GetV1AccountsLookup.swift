@@ -11,11 +11,10 @@ public struct GetV1AccountsLookup: HTTPEndpointRequest, Sendable {
         self.acct = acct
     }
 
-    public var host: String
-    public var acct: String
+    public let host: String
+    public let acct: String
     public var path: String { "/api/v1/accounts/lookup" }
     public let method: HTTPRequest.Method = .get
-    public var authority: String { host }
     public var queryItems: [URLQueryItem] {
         [
             URLQueryItem(name: "acct", value: acct)

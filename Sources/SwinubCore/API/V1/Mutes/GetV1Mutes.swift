@@ -10,7 +10,7 @@ public struct GetV1Mutes: HTTPEndpointRequest, Sendable {
     }
     public let authorization: Authorization
     public var limit: Int = 40
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/mutes" }
     public var queryItems: [URLQueryItem] {

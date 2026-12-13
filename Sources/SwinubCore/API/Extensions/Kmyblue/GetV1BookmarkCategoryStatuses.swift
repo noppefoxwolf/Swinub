@@ -19,7 +19,7 @@ public struct GetV1BookmarkCategoryStatuses: HTTPEndpointRequest, Sendable {
     public let sinceID: String?
     public let limit: Int?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/bookmark_categories/\(id)/statuses" }
     public var queryItems: [URLQueryItem] {

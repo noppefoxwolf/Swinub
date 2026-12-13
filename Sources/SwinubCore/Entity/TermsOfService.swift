@@ -5,5 +5,5 @@ public struct TermsOfService: Codable, Sendable {
     public let effectiveDate: String
     public let effective: Bool
     public let content: String
-    public let succeededBy: Indirect<TermsOfService>?
+    public let succeededBy: Boxed<TermsOfService>?
 }

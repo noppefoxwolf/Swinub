@@ -93,7 +93,7 @@ struct WebPushSubscriptionTests {
         let authorization = Authorization(
             host: "mstdn.jp",
             accountID: Account.ID(rawValue: ""),
-            oauthToken: ""
+            accessToken: ""
         )
         let request = GetV1PushSubscription(authorization: authorization)
         let response = try await SwinubDefaults.session.response(for: request)
@@ -104,7 +104,7 @@ struct WebPushSubscriptionTests {
         let authorization = Authorization(
             host: "mstdn.jp",
             accountID: Account.ID(rawValue: ""),
-            oauthToken: ""
+            accessToken: ""
         )
         var request = PutV1PushSubscription(authorization: authorization)
         request.configuration = .init(

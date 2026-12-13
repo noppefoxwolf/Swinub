@@ -8,15 +8,31 @@ public struct GetV1StatusesMentionedBy: HTTPEndpointRequest, Sendable {
 
     public init(
         id: Status.ID,
+        maxID: String? = nil,
+        sinceID: String? = nil,
+        limit: Int? = nil,
         authorization: Authorization
     ) {
         self.id = id
+        self.maxID = maxID
+        self.sinceID = sinceID
+        self.limit = limit
         self.authorization = authorization
     }
 
     public let id: Status.ID
+    public let maxID: String?
+    public let sinceID: String?
+    public let limit: Int?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/statuses/\(id)/mentioned_by" }
+    public var queryItems: [URLQueryItem] {
+        var items: [URLQueryItem] = []
+        if let maxID { items.append(URLQueryItem(name: "max_id", value: maxID)) }
+        if let sinceID { items.append(URLQueryItem(name: "since_id", value: sinceID)) }
+        if let limit { items.append(URLQueryItem(name: "limit", value: String(limit))) }
+        return items
+    }
 }

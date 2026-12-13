@@ -13,7 +13,7 @@ public struct GetV1BookmarkCategory: HTTPEndpointRequest, Sendable {
 
     public let id: BookmarkCategory.ID
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/bookmark_categories/\(id)" }
 }

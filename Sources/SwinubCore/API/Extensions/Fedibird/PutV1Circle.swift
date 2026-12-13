@@ -19,7 +19,7 @@ public struct PutV1Circle: HTTPEndpointRequest, Sendable {
     public let id: Circle.ID
     public let title: String
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String { "/api/v1/circles/\(id)" }
     public var body: EndpointRequestBody? {

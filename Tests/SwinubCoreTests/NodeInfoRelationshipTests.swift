@@ -20,7 +20,7 @@ struct NNodeInfoRelationshipTests {
 
     @Test
     func sortLinks() async throws {
-        let response = GetWellKnownNodeinfoResponse(links: [
+        let response = GetWellKnownNodeInfoResponse(links: [
             .init(rel: .v21, href: .temporaryDirectory),
             .init(rel: .v10, href: .temporaryDirectory),
         ])

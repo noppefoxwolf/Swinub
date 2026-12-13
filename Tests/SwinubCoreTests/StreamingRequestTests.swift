@@ -10,7 +10,7 @@ struct StreamingRequestTests {
         request.authorization = Authorization(
             host: "example.com",
             accountID: .init(rawValue: "1"),
-            oauthToken: "secret-token",
+            accessToken: "secret-token",
             userAgent: "TestAgent/1.0"
         )
 

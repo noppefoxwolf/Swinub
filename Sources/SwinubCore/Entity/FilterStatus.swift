@@ -1,7 +1,12 @@
 /// - SeeAlso: https://docs.joinmastodon.org/entities/FilterStatus/
 public struct FilterStatus: Codable, Hashable, Sendable {
     public let id: ID
-    public let statusId: Status.ID
+    public let statusID: Status.ID
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case statusID = "statusId"
+    }
 
     public struct ID: Equatable, Hashable, Sendable, Codable, CustomStringConvertible {
         public let rawValue: String

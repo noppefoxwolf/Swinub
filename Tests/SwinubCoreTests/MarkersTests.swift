@@ -9,7 +9,7 @@ struct MarkersTests {
         Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
     }
 
@@ -36,9 +36,9 @@ struct MarkersTests {
         )
         let markers = try endpoint.decode(Data(json.utf8))
 
-        #expect(markers["home"]?.lastReadId == "103194548")
+        #expect(markers["home"]?.lastReadID == "103194548")
         #expect(markers["home"]?.version == 42)
-        #expect(markers["notifications"]?.lastReadId == "12345")
+        #expect(markers["notifications"]?.lastReadID == "12345")
         #expect(markers["notifications"]?.version == 7)
     }
 

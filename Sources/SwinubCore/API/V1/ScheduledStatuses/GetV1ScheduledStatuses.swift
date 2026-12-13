@@ -6,11 +6,11 @@ public struct GetV1ScheduledStatuses: HTTPEndpointRequest, Sendable {
     public typealias Response = [ScheduledStatus]
 
     public init(
-        authorization: Authorization,
         maxID: ScheduledStatus.ID? = nil,
         sinceID: ScheduledStatus.ID? = nil,
         minID: ScheduledStatus.ID? = nil,
-        limit: Int? = nil
+        limit: Int? = nil,
+        authorization: Authorization
     ) {
         self.authorization = authorization
         self.maxID = maxID
@@ -20,7 +20,7 @@ public struct GetV1ScheduledStatuses: HTTPEndpointRequest, Sendable {
     }
 
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var path: String { "/api/v1/scheduled_statuses" }
     public let method: HTTPRequest.Method = .get
 

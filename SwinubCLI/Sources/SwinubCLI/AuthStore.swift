@@ -130,7 +130,7 @@ struct AuthStore: Sendable {
             let placeholderAuthorization = Authorization(
                 host: resolvedHost,
                 accountID: Account.ID(rawValue: ""),
-                oauthToken: explicitToken
+                accessToken: explicitToken
             )
             let account = try await SwinubDefaults.session.response(
                 for: GetV1AccountsVerifyCredentials(authorization: placeholderAuthorization)
@@ -139,7 +139,7 @@ struct AuthStore: Sendable {
             return Authorization(
                 host: resolvedHost,
                 accountID: account.id,
-                oauthToken: explicitToken
+                accessToken: explicitToken
             )
         }
 
@@ -152,7 +152,7 @@ struct AuthStore: Sendable {
             return Authorization(
                 host: active.host,
                 accountID: Account.ID(rawValue: active.accountID),
-                oauthToken: active.accessToken
+                accessToken: active.accessToken
             )
         }
 

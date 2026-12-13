@@ -5,21 +5,21 @@ import HTTPTypes
 public struct GetV1TimelinesTag: HTTPEndpointRequest, Sendable {
     public typealias Response = [Status]
 
-    public init(authorization: Authorization, hashtag: String) {
+    public init(tag: String, authorization: Authorization) {
         self.authorization = authorization
-        self.hashtag = hashtag.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)!
+        self.tag = tag.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)!
     }
     public let authorization: Authorization
     public var sinceID: Status.ID? = nil
     public var nextCursor: NextCursor? = nil
-    public var prevCursor: PrevCursor? = nil
+    public var previousCursor: PreviousCursor? = nil
     public var limit: Int = 20
-    let hashtag: String
+    let tag: String
     public var onlyMedia: Bool = false
     public let method: HTTPRequest.Method = .get
 
-    public var authority: String { authorization.host }
-    public var path: String { "/api/v1/timelines/tag/\(hashtag)" }
+    public var host: String { authorization.host }
+    public var path: String { "/api/v1/timelines/tag/\(tag)" }
     public var queryItems: [URLQueryItem] {
         var items: [URLQueryItem] = []
         if let sinceID = sinceID?.rawValue {
@@ -28,7 +28,7 @@ public struct GetV1TimelinesTag: HTTPEndpointRequest, Sendable {
         if let maxID = nextCursor?.maxID {
             items.append(URLQueryItem(name: "max_id", value: maxID))
         }
-        if let minID = prevCursor?.minID {
+        if let minID = previousCursor?.minID {
             items.append(URLQueryItem(name: "min_id", value: minID))
         }
         items.append(URLQueryItem(name: "limit", value: String(limit)))

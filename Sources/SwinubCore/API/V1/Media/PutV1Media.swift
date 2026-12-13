@@ -24,7 +24,7 @@ public struct PutV1Media: HTTPEndpointRequest, Sendable {
     public let focusX: Double?
     public let focusY: Double?
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String { "/api/v1/media/\(id.rawValue)" }
     public var body: EndpointRequestBody? {

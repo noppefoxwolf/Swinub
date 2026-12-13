@@ -15,7 +15,7 @@ public struct DeleteV1AntennaExcludeKeywords: HTTPEndpointRequest, Sendable {
     public let id: Antenna.ID
     public let keywords: [String]
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/antennas/\(id)/exclude_keywords" }
     public var body: EndpointRequestBody? {

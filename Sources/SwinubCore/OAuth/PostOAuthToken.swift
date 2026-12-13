@@ -7,36 +7,34 @@ public struct PostOAuthToken: HTTPEndpointRequest, Sendable {
 
     public init(
         host: String,
-        clientId: String,
+        clientID: String,
         clientSecret: String,
-        redirectUri: String,
+        redirectURI: String,
         code: String,
-        scopes: [Scope]
+        scopes: [OAuthScope]
     ) {
         self.host = host
-        self.clientId = clientId
+        self.clientID = clientID
         self.clientSecret = clientSecret
-        self.redirectUri = redirectUri
+        self.redirectURI = redirectURI
         self.code = code
         self.scopes = scopes
     }
 
-    var host: String
-    var clientId: String
-    var clientSecret: String
-    var redirectUri: String
-    var code: String
-    var scopes: [Scope]
-
-    public var authority: String { host }
+    public let host: String
+    let clientID: String
+    let clientSecret: String
+    let redirectURI: String
+    let code: String
+    let scopes: [OAuthScope]
     public var path: String { "/oauth/token" }
     public let method: HTTPRequest.Method = .post
     public var body: EndpointRequestBody? {
         .jsonObject([
             "grant_type": "authorization_code",
-            "client_id": clientId,
+            "client_id": clientID,
             "client_secret": clientSecret,
-            "redirect_uri": redirectUri,
+            "redirect_uri": redirectURI,
             "code": code,
             "scope": scopes.map(\.rawValue).joined(separator: " "),
         ])

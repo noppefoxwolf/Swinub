@@ -12,7 +12,7 @@ public struct GetV1List: HTTPEndpointRequest, Sendable {
 
     public let id: List.ID
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/lists/\(id)" }
 }

@@ -12,8 +12,7 @@ public struct GetV1InstanceTranslationLanguages: HTTPEndpointRequest, Sendable {
     }
 
     public let host: String
-    public var authorization: Authorization?
-    public var authority: String { host }
+    public let authorization: Authorization?
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/instance/translation_languages" }
 }

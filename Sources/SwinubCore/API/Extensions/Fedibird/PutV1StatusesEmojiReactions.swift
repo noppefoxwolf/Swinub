@@ -31,7 +31,7 @@ public struct PutV1StatusesEmojiReactions: HTTPEndpointRequest, Sendable {
     public let authorization: Authorization
     public let statusID: Status.ID
     public let emoji: Emoji
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .put
     public var path: String {
         let emoji =

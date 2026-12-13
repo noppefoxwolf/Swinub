@@ -13,25 +13,25 @@ public enum QuoteState: String, CaseIterable, Codable, Sendable {
 /// - SeeAlso: https://docs.joinmastodon.org/entities/Quote/
 public struct Quote: Codable, Sendable {
     public let state: QuoteState
-    public let quotedStatus: Indirect<Status>?
+    public let quotedStatus: Boxed<Status>?
 
     public init(from decoder: any Decoder) throws {
         var state: QuoteState
-        var quotedStatus: Indirect<Status>?
+        var quotedStatus: Boxed<Status>?
 
         do {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             state = try container.decode(QuoteState.self, forKey: .state)
             quotedStatus = try container.decodeIfPresent(
-                Indirect<Status>.self,
+                Boxed<Status>.self,
                 forKey: .quotedStatus
             )
         } catch {
             do {
-                // fedibirdの場合
+                // Fedibird variant.
                 let container = try decoder.singleValueContainer()
                 state = .accepted
-                quotedStatus = try container.decode(Indirect<Status>.self)
+                quotedStatus = try container.decode(Boxed<Status>.self)
             } catch {
                 throw error
             }

@@ -10,7 +10,7 @@ public struct GetV2Filters: HTTPEndpointRequest, Sendable {
     }
     public let authorization: Authorization
 
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public var path: String { "/api/v2/filters" }
     public let method: HTTPRequest.Method = .get
 }

@@ -15,7 +15,7 @@ public struct GetV1Notifications: HTTPEndpointRequest, Sendable {
     public var types: [String]?
     /// Set to an empty array to request all available fallback representations.
     public var supportedTypes: [String]?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/notifications" }
     public var queryItems: [URLQueryItem] {

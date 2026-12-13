@@ -38,7 +38,7 @@ struct LocalOAuthCallbackServer: Sendable {
 
         var logger = Logger(label: "dev.noppe.SwinubCLI.local-oauth-callback")
         logger.logLevel = .critical
-        let app = Application(
+        let app = MastodonApplication(
             router: router,
             configuration: .init(address: .hostname("127.0.0.1", port: port)),
             logger: logger

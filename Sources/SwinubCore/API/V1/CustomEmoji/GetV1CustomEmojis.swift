@@ -12,7 +12,6 @@ public struct GetV1CustomEmojis: HTTPEndpointRequest, Sendable {
 
     public var authorization: Authorization? = nil
     public let host: String
-    public var authority: String { host }
     public var path: String { "/api/v1/custom_emojis" }
     public let method: HTTPRequest.Method = .get
 }

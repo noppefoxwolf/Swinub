@@ -7,7 +7,7 @@ struct PostV1StatusesTests {
     @Test
     func parameters() throws {
         let parameters = PostV1Statuses.Parameters()
-        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), oauthToken: "")
+        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), accessToken: "")
         let endpoint = PostV1Statuses(parameters: parameters, authorization: authorization)
         let body = endpoint.body
         switch body {
@@ -26,7 +26,7 @@ struct PostV1StatusesTests {
     func fedibirdQuoteParameter() throws {
         var parameters = PostV1Statuses.Parameters()
         parameters.quote = .fedibird(.init(rawValue: "fedibird-quote"))
-        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), oauthToken: "")
+        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), accessToken: "")
         let endpoint = PostV1Statuses(parameters: parameters, authorization: authorization)
         let body = endpoint.body
         switch body {
@@ -45,7 +45,7 @@ struct PostV1StatusesTests {
     func mastodonQuoteParameter() throws {
         var parameters = PostV1Statuses.Parameters()
         parameters.quote = .mastodon(.init(rawValue: "mastodon-quote"))
-        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), oauthToken: "")
+        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), accessToken: "")
         let endpoint = PostV1Statuses(parameters: parameters, authorization: authorization)
         let body = endpoint.body
         switch body {

@@ -14,7 +14,7 @@ public struct PostV1AccountsNote: HTTPEndpointRequest, Sendable {
     public let accountID: Account.ID
     public let comment: String
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/accounts/\(accountID)/note" }
     public var body: EndpointRequestBody? {

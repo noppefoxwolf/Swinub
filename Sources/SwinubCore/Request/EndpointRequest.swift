@@ -8,8 +8,8 @@ public protocol EndpointRequest: Sendable {
     /// https
     var scheme: String { get }
 
-    /// example.com
-    var authority: String { get }
+    /// Instance host, for example `example.com`.
+    var host: String { get }
 
     /// /users/1
     var path: String { get }

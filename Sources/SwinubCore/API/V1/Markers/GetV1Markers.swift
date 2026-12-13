@@ -15,7 +15,7 @@ public struct GetV1Markers: HTTPEndpointRequest, Sendable {
 
     public let timelines: [MarkerTimeline]
     public let authorization: Authorization
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/markers" }
     public var queryItems: [URLQueryItem] {

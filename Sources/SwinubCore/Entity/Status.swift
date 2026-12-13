@@ -8,8 +8,8 @@ public struct Status: Codable, Identifiable, Sendable {
     public let account: Account
     public let content: String
     public let url: URL?
-    public let inReplyToId: Status.ID?
-    public let inReplyToAccountId: Account.ID?
+    public let inReplyToID: Status.ID?
+    public let inReplyToAccountID: Account.ID?
     public let visibility: StatusVisibility
     
     // API Version 7
@@ -21,7 +21,7 @@ public struct Status: Codable, Identifiable, Sendable {
     public let sensitive: Bool
     public let spoilerText: String
     public let language: String?
-    public let reblog: Indirect<Status>?
+    public let reblog: Boxed<Status>?
     // fedibird
     public let quote: Quote?
     public let poll: Poll?
@@ -98,7 +98,7 @@ extension Status {
 
 extension Status {
     private enum DecodingKeys: String, CodingKey {
-        case id, createdAt, editedAt, account, content, url, inReplyToId, inReplyToAccountId, visibility, quoteApproval, visibilityEx, sensitive, spoilerText, language, reblog, quote, poll, card, mediaAttachments, mentions, application, tags, emojis, reblogsCount, favouritesCount, repliesCount, favourited, reblogged, muted, bookmarked, pinned, filtered, emojiReactions, reactions
+        case id, createdAt, editedAt, account, content, url, inReplyToID = "inReplyToId", inReplyToAccountID = "inReplyToAccountId", visibility, quoteApproval, visibilityEx, sensitive, spoilerText, language, reblog, quote, poll, card, mediaAttachments, mentions, application, tags, emojis, reblogsCount, favouritesCount, repliesCount, favourited, reblogged, muted, bookmarked, pinned, filtered, emojiReactions, reactions
     }
 
     public init(from decoder: any Decoder) throws {
@@ -109,15 +109,15 @@ extension Status {
         self.account = try container.decode(Account.self, forKey: .account)
         self.content = try container.decode(String.self, forKey: .content)
         self.url = try container.decodeLenientURLIfPresent(forKey: .url)
-        self.inReplyToId = try container.decodeIfPresent(Status.ID.self, forKey: .inReplyToId)
-        self.inReplyToAccountId = try container.decodeIfPresent(Account.ID.self, forKey: .inReplyToAccountId)
+        self.inReplyToID = try container.decodeIfPresent(Status.ID.self, forKey: .inReplyToID)
+        self.inReplyToAccountID = try container.decodeIfPresent(Account.ID.self, forKey: .inReplyToAccountID)
         self.visibility = try container.decode(StatusVisibility.self, forKey: .visibility)
         self.quoteApproval = try container.decodeIfPresent(QuoteApproval.self, forKey: .quoteApproval)
         self.visibilityEx = try container.decodeIfPresent(StatusVisibility.self, forKey: .visibilityEx)
         self.sensitive = try container.decode(Bool.self, forKey: .sensitive)
         self.spoilerText = try container.decode(String.self, forKey: .spoilerText)
         self.language = try container.decodeIfPresent(String.self, forKey: .language)
-        self.reblog = try container.decodeIfPresent(Indirect<Status>.self, forKey: .reblog)
+        self.reblog = try container.decodeIfPresent(Boxed<Status>.self, forKey: .reblog)
         self.quote = try container.decodeIfPresent(Quote.self, forKey: .quote)
         self.poll = try container.decodeIfPresent(Poll.self, forKey: .poll)
         self.card = try container.decodeIfPresent(PreviewCard.self, forKey: .card)

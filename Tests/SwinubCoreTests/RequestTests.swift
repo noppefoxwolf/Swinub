@@ -12,7 +12,7 @@ struct RequestTests {
 
             var method: HTTPRequest.Method = .get
 
-            var authority: String = "pokemon.mastportal.info/"
+            var host: String = "pokemon.mastportal.info/"
 
             var path: String = "/api/v1/timelines/home"
         }
@@ -40,7 +40,7 @@ extension RequestTests {
             }
 
             var method: HTTPRequest.Method = .get
-            var authority: String = "example.com"
+            var host: String = "example.com"
             var path: String = "/api/v1/example"
             var queryItems: [URLQueryItem] = [
                 URLQueryItem(name: "limit", value: "20")

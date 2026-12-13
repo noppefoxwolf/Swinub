@@ -24,8 +24,8 @@ public struct PostV1AccountsFollow: HTTPEndpointRequest, Sendable {
     public let notify: Bool
     public let languages: [String]?
     public var byAccountID: Account.ID { authorization.accountID }
-    public var authorization: Authorization
-    public var authority: String { authorization.host }
+    public let authorization: Authorization
+    public var host: String { authorization.host }
     public var path: String { "/api/v1/accounts/\(accountID)/follow" }
     public let method: HTTPRequest.Method = .post
     

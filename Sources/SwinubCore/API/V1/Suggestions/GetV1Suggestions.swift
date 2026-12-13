@@ -5,14 +5,14 @@ import HTTPTypes
 public struct GetV1Suggestions: HTTPEndpointRequest, Sendable {
     public typealias Response = [Account]
 
-    public init(authorization: Authorization, limit: Int? = nil) {
+    public init(limit: Int? = nil, authorization: Authorization) {
         self.authorization = authorization
         self.limit = limit
     }
 
     public let authorization: Authorization
     public let limit: Int?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/suggestions" }
     public var queryItems: [URLQueryItem] {

@@ -9,7 +9,7 @@ struct ListsTests {
         Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
     }
 
@@ -138,13 +138,13 @@ struct ListsTests {
 
     @Test
     func getListAccountsRequest() {
-        let endpoint = GetV1ListAccounts(
-            authorization: authorization,
-            listID: "13585",
+        let endpoint = GetV1ListsAccounts(
+            id: "13585",
             maxID: .init(rawValue: "100"),
             sinceID: .init(rawValue: "10"),
             minID: .init(rawValue: "20"),
-            limit: 80
+            limit: 80,
+            authorization: authorization
         )
 
         #expect(endpoint.method == .get)
@@ -159,8 +159,8 @@ struct ListsTests {
 
     @Test
     func postListAccountsRequest() throws {
-        let endpoint = PostV1ListAccounts(
-            id: .init(rawValue: "13585"),
+        let endpoint = PostV1ListsAccounts(
+            listID: .init(rawValue: "13585"),
             accountIDs: [.init(rawValue: "1"), .init(rawValue: "2")],
             authorization: authorization
         )
@@ -182,8 +182,8 @@ struct ListsTests {
 
     @Test
     func deleteListAccountsRequest() throws {
-        let endpoint = DeleteV1ListAccounts(
-            id: .init(rawValue: "13585"),
+        let endpoint = DeleteV1ListsAccounts(
+            listID: .init(rawValue: "13585"),
             accountIDs: [.init(rawValue: "1"), .init(rawValue: "2")],
             authorization: authorization
         )
@@ -205,8 +205,8 @@ struct ListsTests {
 
     @Test
     func getAccountListsRequest() {
-        let endpoint = GetV1AccountLists(
-            accountID: .init(rawValue: "42"),
+        let endpoint = GetV1AccountsLists(
+            id: .init(rawValue: "42"),
             authorization: authorization
         )
 

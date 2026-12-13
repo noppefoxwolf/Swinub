@@ -6,11 +6,11 @@ public struct GetV1Conversations: HTTPEndpointRequest, Sendable {
     public typealias Response = [Conversation]
 
     public init(
-        authorization: Authorization,
         maxID: String? = nil,
         sinceID: String? = nil,
         minID: String? = nil,
-        limit: Int? = nil
+        limit: Int? = nil,
+        authorization: Authorization
     ) {
         self.authorization = authorization
         self.maxID = maxID
@@ -24,7 +24,7 @@ public struct GetV1Conversations: HTTPEndpointRequest, Sendable {
     public let sinceID: String?
     public let minID: String?
     public let limit: Int?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/conversations" }
     public var queryItems: [URLQueryItem] {

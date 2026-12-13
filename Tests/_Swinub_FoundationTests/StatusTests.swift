@@ -79,7 +79,7 @@ struct StatusTests {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         decoder.dateDecodingStrategy = .millisecondsISO8601
-        _ = try decoder.decode(SwinubCore.Message.self, from: Data(json.utf8))
+        _ = try decoder.decode(SwinubCore.StreamingMessage.self, from: Data(json.utf8))
 
     }
 

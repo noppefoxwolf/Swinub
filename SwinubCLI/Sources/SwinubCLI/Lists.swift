@@ -256,13 +256,13 @@ struct Lists: AsyncParsableCommand {
                 accessToken: accessToken
             )
             let accounts = try await SwinubDefaults.session.response(
-                for: GetV1ListAccounts(
-                    authorization: authorization,
-                    listID: id,
+                for: GetV1ListsAccounts(
+                    id: id,
                     maxID: maxID.map(Account.ID.init(rawValue:)),
                     sinceID: sinceID.map(Account.ID.init(rawValue:)),
                     minID: minID.map(Account.ID.init(rawValue:)),
-                    limit: limit
+                    limit: limit,
+                    authorization: authorization
                 )
             ).response
 
@@ -303,8 +303,8 @@ struct Lists: AsyncParsableCommand {
                 accessToken: accessToken
             )
             _ = try await SwinubDefaults.session.response(
-                for: PostV1ListAccounts(
-                    id: Swinub.List.ID(rawValue: id),
+                for: PostV1ListsAccounts(
+                    listID: Swinub.List.ID(rawValue: id),
                     accountIDs: accountIDs.map(Account.ID.init(rawValue:)),
                     authorization: authorization
                 )
@@ -340,8 +340,8 @@ struct Lists: AsyncParsableCommand {
                 accessToken: accessToken
             )
             _ = try await SwinubDefaults.session.response(
-                for: DeleteV1ListAccounts(
-                    id: Swinub.List.ID(rawValue: id),
+                for: DeleteV1ListsAccounts(
+                    listID: Swinub.List.ID(rawValue: id),
                     accountIDs: accountIDs.map(Account.ID.init(rawValue:)),
                     authorization: authorization
                 )
@@ -374,8 +374,8 @@ struct Lists: AsyncParsableCommand {
                 accessToken: accessToken
             )
             let lists = try await SwinubDefaults.session.response(
-                for: GetV1AccountLists(
-                    accountID: Account.ID(rawValue: accountID),
+                for: GetV1AccountsLists(
+                    id: Account.ID(rawValue: accountID),
                     authorization: authorization
                 )
             ).response

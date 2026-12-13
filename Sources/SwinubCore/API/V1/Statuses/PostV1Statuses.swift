@@ -16,7 +16,7 @@ public struct PostV1Statuses: HTTPEndpointRequest, Sendable {
         public init() {}
         public var status: String = ""
         public var visibility: StatusVisibility? = nil
-        public var inReplyToId: Status.ID? = nil
+        public var inReplyToID: Status.ID? = nil
         public var mediaIDs: [MediaAttachment.ID]? = nil
         public var sensitive: Bool = false
         public var spoilerText: String? = nil
@@ -31,9 +31,9 @@ public struct PostV1Statuses: HTTPEndpointRequest, Sendable {
         self.authorization = authorization
         self._parameters = parameters
     }
-    public var authorization: Authorization
-    var _parameters: Parameters
-    public var authority: String { authorization.host }
+    public let authorization: Authorization
+    let _parameters: Parameters
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/statuses" }
     public var body: EndpointRequestBody? {
@@ -48,7 +48,7 @@ extension PostV1Statuses.Parameters {
         if let value = visibility?.rawValue {
             body["visibility"] = value
         }
-        if let value = inReplyToId?.rawValue {
+        if let value = inReplyToID?.rawValue {
             body["in_reply_to_id"] = value
         }
         if let value = mediaIDs?.map(\.rawValue), !value.isEmpty {

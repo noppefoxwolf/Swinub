@@ -15,7 +15,7 @@ public struct GetV1StatusesQuotes: HTTPEndpointRequest, Sendable {
     public var maxID: Status.ID?
     public var sinceID: Status.ID?
     public var limit: Int?
-    public var authority: String { authorization.host }
+    public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
     public var path: String { "/api/v1/statuses/\(statusID)/quotes" }
     public var queryItems: [URLQueryItem] {

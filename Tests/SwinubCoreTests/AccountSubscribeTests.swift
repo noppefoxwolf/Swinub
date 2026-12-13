@@ -8,7 +8,7 @@ struct AccountSubscribeTests {
     func subscribeRequestBodyOptions() throws {
         var request = PostV1AccountsSubscribe(
             id: .init(rawValue: "42"),
-            authorization: Authorization(host: "example.com", accountID: .init(rawValue: "100"), oauthToken: "token")
+            authorization: Authorization(host: "example.com", accountID: .init(rawValue: "100"), accessToken: "token")
         )
         #expect(request.body == nil)
 
@@ -33,7 +33,7 @@ struct AccountSubscribeTests {
     func unsubscribeRequestBodyOptions() throws {
         var request = PostV1AccountsUnsubscribe(
             id: .init(rawValue: "42"),
-            authorization: Authorization(host: "example.com", accountID: .init(rawValue: "100"), oauthToken: "token")
+            authorization: Authorization(host: "example.com", accountID: .init(rawValue: "100"), accessToken: "token")
         )
 
         #expect(request.body == nil)

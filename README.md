@@ -32,7 +32,7 @@ let package = Package(
 | --- | --- | --- |
 | `Swinub` | iOS, macOS | Umbrella product that re-exports `SwinubCore` and `_Swinub_Foundation`. Import this for normal app use. |
 | `SwinubCore` | iOS, macOS, Linux | Entities, endpoint request definitions, request building, and response decoding. No transport: it does not talk to the network by itself. |
-| `_Swinub_Foundation` | iOS, macOS, Linux | The `URLSession` transport: `Session` conformance for HTTP requests and WebSocket streaming. |
+| `_Swinub_Foundation` | iOS, macOS, Linux | The `URLSession` transport: `EndpointSession` conformance for HTTP requests and WebSocket streaming. |
 | `_Swinub_AuthenticationServices` | iOS, macOS | OAuth helpers built on AuthenticationServices. |
 | `_Swinub_CoreTransferable` | iOS, macOS | `Transferable` conveniences for multipart uploads. |
 
@@ -56,7 +56,7 @@ import Swinub
 let authorization = Authorization(
     host: "mastodon.social",
     accountID: .init(rawValue: "123456"),
-    oauthToken: "<access token>",
+    accessToken: "<access token>",
     userAgent: "YourApp/1.0"
 )
 
@@ -66,7 +66,7 @@ let (statuses, httpResponse) = try await URLSession.shared.response(for: request
 
 `response(for:)` returns the decoded response together with the
 `HTTPResponse`, so status, rate-limit, and `Link` headers stay accessible.
-`SwinubDefaults.session` holds a replaceable default `Session` if you prefer
+`SwinubDefaults.session` holds a replaceable default `EndpointSession` if you prefer
 not to pass `URLSession.shared` around.
 
 ### Streaming
@@ -106,6 +106,17 @@ var body: EndpointRequestBody? {
     .json(try! JSONEncoder().encode(Parameters(name: "example")))
 }
 ```
+
+## Naming conventions
+
+Endpoint types are named after the HTTP method, API version, and resource
+path (`GetV1StatusesContext` for `GET /api/v1/statuses/:id/context`).
+Collection segments keep the plural form used in the path; when an endpoint
+addresses exactly one resource and the collection name would collide or
+mislead, the final segment is singular (`GetV1Status`, `GetV1Poll`,
+`GetV1Tag`). In endpoint initializers, a single ID parameter is labeled
+`id:` (multiple IDs keep named labels such as `filterID:`/`statusID:`), and
+`authorization:` always comes last.
 
 ## Apps Using
 

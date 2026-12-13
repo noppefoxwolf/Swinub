@@ -9,10 +9,18 @@ public struct Report: Codable, Identifiable, Sendable {
     public let comment: String?
     public let forwarded: Bool?
     public let createdAt: Date?
-    public let statusIds: [Status.ID]?
-    public let ruleIds: [String]?
-    public let collectionIds: [String]?
+    public let statusIDs: [Status.ID]?
+    public let ruleIDs: [String]?
+    public let collectionIDs: [String]?
     public let targetAccount: Account?
+
+    enum CodingKeys: String, CodingKey {
+        case id, actionTaken, actionTakenAt, category, comment, forwarded, createdAt
+        case statusIDs = "statusIds"
+        case ruleIDs = "ruleIds"
+        case collectionIDs = "collectionIds"
+        case targetAccount
+    }
 
     public struct ID: Equatable, Hashable, Sendable, Codable, CustomStringConvertible {
         public let rawValue: String

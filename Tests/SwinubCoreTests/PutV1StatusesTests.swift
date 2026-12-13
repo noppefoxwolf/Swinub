@@ -18,10 +18,10 @@ struct PutV1StatusesTests {
         let authorization = Authorization(
             host: "example.com",
             accountID: .init(rawValue: "account-1"),
-            oauthToken: "token"
+            accessToken: "token"
         )
         let endpoint = PutV1Statuses(
-            statusID: .init(rawValue: "status-1"),
+            id: .init(rawValue: "status-1"),
             parameters: parameters,
             authorization: authorization
         )
@@ -52,9 +52,9 @@ struct PutV1StatusesTests {
         parameters.pollMultiple = true
         parameters.pollHideTotals = true
 
-        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), oauthToken: "")
+        let authorization = Authorization(host: "", accountID: .init(rawValue: ""), accessToken: "")
         let endpoint = PutV1Statuses(
-            statusID: .init(rawValue: "status-1"),
+            id: .init(rawValue: "status-1"),
             parameters: parameters,
             authorization: authorization
         )

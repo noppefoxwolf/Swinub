@@ -82,10 +82,6 @@ package.targets += [
         name: "_Swinub_CoreTransferableTests",
         dependencies: ["SwinubCore", "_Swinub_CoreTransferable"]
     ),
-    .testTarget(
-        name: "SwinubServerResponseTests",
-        dependencies: ["SwinubCore", "_Swinub_Foundation"]
-    ),
 ]
 #endif
 

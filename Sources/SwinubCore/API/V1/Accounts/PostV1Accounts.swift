@@ -52,7 +52,7 @@ public struct PostV1Accounts: HTTPEndpointRequest, Sendable {
         if let reason {
             jsonObject["reason"] = reason
         }
-        return .json(jsonObject)
+        return .jsonObject(jsonObject)
     }
 
     public func decode(_ data: Data) throws -> OAuthToken {

@@ -19,7 +19,7 @@ public struct PostV1AntennaExcludeTags: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/antennas/\(id)/exclude_tags" }
     public var body: EndpointRequestBody? {
-        .json(["tags": tags])
+        .jsonObject(["tags": tags])
     }
 }
 

@@ -19,7 +19,7 @@ public struct PostV1AntennaKeywords: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/antennas/\(id)/keywords" }
     public var body: EndpointRequestBody? {
-        .json(["keywords": keywords])
+        .jsonObject(["keywords": keywords])
     }
 }
 

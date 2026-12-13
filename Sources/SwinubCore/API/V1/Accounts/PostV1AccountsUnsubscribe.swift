@@ -21,7 +21,7 @@ public struct PostV1AccountsUnsubscribe: HTTPEndpointRequest, Sendable {
 
     public var body: EndpointRequestBody? {
         guard let listID else { return nil }
-        return .json([
+        return .jsonObject([
             "list_id": listID.rawValue
         ])
     }

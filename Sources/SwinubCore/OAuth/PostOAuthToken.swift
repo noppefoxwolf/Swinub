@@ -32,7 +32,7 @@ public struct PostOAuthToken: HTTPEndpointRequest, Sendable {
     public var path: String { "/oauth/token" }
     public let method: HTTPRequest.Method = .post
     public var body: EndpointRequestBody? {
-        .json([
+        .jsonObject([
             "grant_type": "authorization_code",
             "client_id": clientId,
             "client_secret": clientSecret,

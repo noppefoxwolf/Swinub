@@ -66,7 +66,7 @@ public struct PostV1PushSubscription: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/push/subscription" }
     public var body: EndpointRequestBody? {
-        .json([
+        .jsonObject([
             "subscription": [
                 "endpoint": endpoint.absoluteString,
                 "keys": [

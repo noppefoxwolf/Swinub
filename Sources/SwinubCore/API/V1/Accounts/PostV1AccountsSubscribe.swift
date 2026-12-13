@@ -36,6 +36,6 @@ public struct PostV1AccountsSubscribe: HTTPEndpointRequest, Sendable {
             json["list_id"] = listID.rawValue
         }
 
-        return json.isEmpty ? nil : .json(json)
+        return json.isEmpty ? nil : .jsonObject(json)
     }
 }

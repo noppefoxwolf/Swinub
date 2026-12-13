@@ -16,7 +16,7 @@ public struct PostV1PollsVotes: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/polls/\(pollID)/votes" }
     public var body: EndpointRequestBody? {
-        .json([
+        .jsonObject([
             "choices": choices
         ])
     }

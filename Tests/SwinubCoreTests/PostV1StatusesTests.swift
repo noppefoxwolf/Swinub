@@ -12,7 +12,7 @@ struct PostV1StatusesTests {
         let body = endpoint.body
         switch body {
         case .json(let jsonBody):
-            let jsonData = try JSONSerialization.data(withJSONObject: jsonBody)
+            let jsonData = jsonBody
             let jsonString = String(data: jsonData, encoding: .utf8)!
             #expect(!jsonString.contains("media_ids"))
         case .multipart:
@@ -31,7 +31,7 @@ struct PostV1StatusesTests {
         let body = endpoint.body
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["quote_id"] as? String == "fedibird-quote")
             #expect(dictionary["quoted_status_id"] == nil)
         case .multipart:
@@ -50,7 +50,7 @@ struct PostV1StatusesTests {
         let body = endpoint.body
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["quote_id"] == nil)
             #expect(dictionary["quoted_status_id"] as? String == "mastodon-quote")
         case .multipart:

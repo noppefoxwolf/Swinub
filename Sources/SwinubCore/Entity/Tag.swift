@@ -15,3 +15,17 @@ public struct TagHistory: Codable, Sendable {
     public let accounts: String
     public let uses: String
 }
+
+extension Tag {
+    private enum DecodingKeys: String, CodingKey {
+        case name, url, history, following
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: DecodingKeys.self)
+        self.name = try container.decode(String.self, forKey: .name)
+        self.url = try container.decodeLenientURLIfPresent(forKey: .url)
+        self.history = try container.decode([TagHistory].self, forKey: .history)
+        self.following = try container.decodeIfPresent(Bool.self, forKey: .following)
+    }
+}

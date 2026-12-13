@@ -37,6 +37,6 @@ public struct PutV1List: HTTPEndpointRequest, Sendable {
         if let exclusive {
             json["exclusive"] = exclusive
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

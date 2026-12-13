@@ -71,7 +71,7 @@ struct MarkersTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             let home = try #require(dictionary["home"] as? [String: String])
             #expect(home["last_read_id"] == "103194548")
             let notifications = try #require(
@@ -93,7 +93,7 @@ struct MarkersTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["home"] != nil)
             #expect(dictionary["notifications"] == nil)
         case .multipart:

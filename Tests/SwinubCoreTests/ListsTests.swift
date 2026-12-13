@@ -89,7 +89,7 @@ struct ListsTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["title"] as? String == "Friends")
             #expect(dictionary["replies_policy"] as? String == "followed")
             #expect(dictionary["exclusive"] as? Bool == true)
@@ -114,7 +114,7 @@ struct ListsTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["title"] as? String == "Close Friends")
             #expect(dictionary["replies_policy"] as? String == "none")
             #expect(dictionary["exclusive"] as? Bool == false)
@@ -171,7 +171,7 @@ struct ListsTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["account_ids"] as? [String] == ["1", "2"])
         case .multipart:
             #expect(Bool(false))
@@ -194,7 +194,7 @@ struct ListsTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["account_ids"] as? [String] == ["1", "2"])
         case .multipart:
             #expect(Bool(false))

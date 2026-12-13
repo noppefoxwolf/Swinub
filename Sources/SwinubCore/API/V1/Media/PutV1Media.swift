@@ -35,6 +35,6 @@ public struct PutV1Media: HTTPEndpointRequest, Sendable {
         if let focusX, let focusY {
             json["focus"] = "\(focusX),\(focusY)"
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

@@ -32,7 +32,7 @@ struct PutV1StatusesTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["status"] as? String == "edited")
             #expect(dictionary["spoiler_text"] as? String == "CW")
             #expect(dictionary["sensitive"] as? Bool == true)
@@ -62,7 +62,7 @@ struct PutV1StatusesTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             let poll = try #require(dictionary["poll"] as? [String: Any])
             #expect(poll["options"] as? [String] == ["Yes", "No"])
             #expect(poll["expires_in"] as? Int == 3_600)

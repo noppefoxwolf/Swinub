@@ -19,7 +19,7 @@ public struct DeleteV1AntennaDomains: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/antennas/\(id)/domains" }
     public var body: EndpointRequestBody? {
-        .json(["domains": domains])
+        .jsonObject(["domains": domains])
     }
 }
 

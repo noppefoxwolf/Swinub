@@ -29,6 +29,6 @@ public struct PostV1Markers: HTTPEndpointRequest, Sendable {
         if let notificationsLastReadID {
             json["notifications"] = ["last_read_id": notificationsLastReadID]
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

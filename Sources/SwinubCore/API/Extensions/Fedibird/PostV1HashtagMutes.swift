@@ -28,6 +28,6 @@ public struct PostV1HashtagMutes: HTTPEndpointRequest, Sendable {
         if let expiresIn {
             json["expires_in"] = expiresIn
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

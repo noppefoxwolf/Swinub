@@ -1,20 +1,25 @@
 import Foundation
 
-// Override decode
-public extension KeyedDecodingContainer {
-    func decodeIfPresent(_ type: URL.Type, forKey key: Key) throws -> URL? {
-        try? decode(type, forKey: key)
-    }
-}
-
-// Fedibird以外で同じキーを使おうとしているならnilにする
-public extension KeyedDecodingContainer {
-    func decodeIfPresent(_ type: [EmojiReaction].Type, forKey key: Key) throws -> [EmojiReaction]? {
-        try? decode(type, forKey: key)
-    }
-}
-
 extension KeyedDecodingContainer {
+    /// Decodes an optional URL, returning `nil` instead of throwing when the
+    /// value is missing, null, or not a valid URL.
+    ///
+    /// Entities call this explicitly for URL fields that compatible servers
+    /// sometimes fill with unusable values. It is internal so that importing
+    /// SwinubCore does not change `decodeIfPresent` behavior in client code.
+    func decodeLenientURLIfPresent(forKey key: Key) throws -> URL? {
+        try? decodeIfPresent(URL.self, forKey: key)
+    }
+
+    /// Decodes optional emoji reactions, returning `nil` instead of throwing
+    /// when the value has an incompatible shape.
+    ///
+    /// Some servers reuse the same key with a different structure; entities
+    /// call this explicitly for that field.
+    func decodeLenientEmojiReactionsIfPresent(forKey key: Key) throws -> [EmojiReaction]? {
+        try? decodeIfPresent([EmojiReaction].self, forKey: key)
+    }
+
     // ["value"]と"value"をどちらもデコードできる
     func decodeArrayOrValue<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> [T] {
         do {

@@ -16,7 +16,7 @@ public struct DeleteV1DomainBlocks: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/domain_blocks" }
     public var body: EndpointRequestBody? {
-        .json(["domain": domain])
+        .jsonObject(["domain": domain])
     }
 }
 

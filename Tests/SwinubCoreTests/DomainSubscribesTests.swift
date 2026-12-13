@@ -99,7 +99,7 @@ struct DomainSubscribesTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["domain"] as? String == "mastodon.social")
             #expect(dictionary["list_id"] as? String == "13585")
             #expect(dictionary["exclude_reblog"] as? Bool == false)
@@ -119,7 +119,7 @@ struct DomainSubscribesTests {
         let body = try #require(endpoint.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: Any])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: Any])
             #expect(dictionary["domain"] as? String == "mastodon.social")
             #expect(dictionary["list_id"] == nil)
             #expect(dictionary["exclude_reblog"] == nil)

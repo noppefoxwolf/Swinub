@@ -63,3 +63,28 @@ extension Notification {
         public let description: String?
     }
 }
+
+extension Notification.Collection {
+    private enum DecodingKeys: String, CodingKey {
+        case id, uri, name, description, language, accountId, local, sensitive, discoverable, url, itemCount, createdAt, updatedAt, tag, items
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: DecodingKeys.self)
+        self.id = try container.decode(String.self, forKey: .id)
+        self.uri = try container.decode(URL.self, forKey: .uri)
+        self.name = try container.decode(String.self, forKey: .name)
+        self.description = try container.decodeIfPresent(String.self, forKey: .description)
+        self.language = try container.decodeIfPresent(String.self, forKey: .language)
+        self.accountId = try container.decode(Account.ID.self, forKey: .accountId)
+        self.local = try container.decode(Bool.self, forKey: .local)
+        self.sensitive = try container.decode(Bool.self, forKey: .sensitive)
+        self.discoverable = try container.decode(Bool.self, forKey: .discoverable)
+        self.url = try container.decodeLenientURLIfPresent(forKey: .url)
+        self.itemCount = try container.decode(Int.self, forKey: .itemCount)
+        self.createdAt = try container.decode(Date.self, forKey: .createdAt)
+        self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        self.tag = try container.decodeIfPresent(Tag.self, forKey: .tag)
+        self.items = try container.decode([Item].self, forKey: .items)
+    }
+}

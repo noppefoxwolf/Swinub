@@ -23,6 +23,6 @@ public struct DeleteV1ListSubscribes: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/lists/\(listID)/subscribes" }
     public var body: EndpointRequestBody? {
-        return .json(["account_ids": accountIDs.map(\.rawValue)])
+        return .jsonObject(["account_ids": accountIDs.map(\.rawValue)])
     }
 }

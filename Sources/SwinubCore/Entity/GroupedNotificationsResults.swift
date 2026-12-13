@@ -36,3 +36,20 @@ public struct NotificationGroup: Codable, Sendable {
     public let fallback: Notification.Fallback?
     public let collection: Notification.Collection?
 }
+
+extension PartialAccountWithAvatar {
+    private enum DecodingKeys: String, CodingKey {
+        case id, acct, url, avatar, avatarStatic, locked, bot
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: DecodingKeys.self)
+        self.id = try container.decode(Account.ID.self, forKey: .id)
+        self.acct = try container.decode(String.self, forKey: .acct)
+        self.url = try container.decodeLenientURLIfPresent(forKey: .url)
+        self.avatar = try container.decodeLenientURLIfPresent(forKey: .avatar)
+        self.avatarStatic = try container.decodeLenientURLIfPresent(forKey: .avatarStatic)
+        self.locked = try container.decode(Bool.self, forKey: .locked)
+        self.bot = try container.decode(Bool.self, forKey: .bot)
+    }
+}

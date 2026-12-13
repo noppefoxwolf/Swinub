@@ -45,6 +45,6 @@ public struct PutV1DomainSubscribe: HTTPEndpointRequest, Sendable {
         if let mediaOnly {
             json["media_only"] = mediaOnly
         }
-        return .json(json)
+        return .jsonObject(json)
     }
 }

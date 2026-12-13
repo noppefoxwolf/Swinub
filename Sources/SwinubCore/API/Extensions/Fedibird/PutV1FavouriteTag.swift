@@ -25,6 +25,6 @@ public struct PutV1FavouriteTag: HTTPEndpointRequest, Sendable {
     public var body: EndpointRequestBody? {
         var json: [String: Any] = [:]
         json["name"] = name
-        return .json(json)
+        return .jsonObject(json)
     }
 }

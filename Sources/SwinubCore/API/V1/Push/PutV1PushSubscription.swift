@@ -16,7 +16,7 @@ public struct PutV1PushSubscription: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .put
     public var path: String { "/api/v1/push/subscription" }
     public var body: EndpointRequestBody? {
-        .json([
+        .jsonObject([
             "data": [
                 "policy": configuration.policy.rawValue,
                 "alerts": configuration.alerts.parameters,

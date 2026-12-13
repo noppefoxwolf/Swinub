@@ -31,3 +31,32 @@ struct RequestTests {
         }
     }
 }
+
+extension RequestTests {
+    @Test func mapForwardsQueryItemsAndRelaxesResponse() throws {
+        struct BaseRequest: HTTPEndpointRequest, Sendable {
+            struct Response: Decodable, Sendable {
+                let value: Int
+            }
+
+            var method: HTTPRequest.Method = .get
+            var authority: String = "example.com"
+            var path: String = "/api/v1/example"
+            var queryItems: [URLQueryItem] = [
+                URLQueryItem(name: "limit", value: "20")
+            ]
+        }
+
+        // The mapped response only needs to be Decodable, not Codable.
+        struct MappedResponse: Decodable, Sendable {
+            let doubled: Int
+        }
+
+        let mapped = BaseRequest().map { MappedResponse(doubled: $0.value * 2) }
+        #expect(mapped.queryItems == [URLQueryItem(name: "limit", value: "20")])
+        #expect(mapped.method == .get)
+        #expect(mapped.path == "/api/v1/example")
+        let response = try mapped.decode(Data(#"{"value":21}"#.utf8))
+        #expect(response.doubled == 42)
+    }
+}

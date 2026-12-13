@@ -72,7 +72,7 @@ public struct PutV1Statuses: HTTPEndpointRequest, Sendable {
             body["quote_approval_policy"] = value.rawValue
         }
 
-        return .json(body)
+        return .jsonObject(body)
     }
 
     private var pollParameters: [String: Any]? {

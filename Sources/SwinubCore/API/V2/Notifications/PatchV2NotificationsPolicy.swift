@@ -25,6 +25,6 @@ public struct PatchV2NotificationsPolicy: HTTPEndpointRequest, Sendable {
         if let forNewAccounts { parameters["for_new_accounts"] = forNewAccounts.rawValue }
         if let forPrivateMentions { parameters["for_private_mentions"] = forPrivateMentions.rawValue }
         if let forLimitedAccounts { parameters["for_limited_accounts"] = forLimitedAccounts.rawValue }
-        return .json(parameters)
+        return .jsonObject(parameters)
     }
 }

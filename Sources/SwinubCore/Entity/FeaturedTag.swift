@@ -3,7 +3,11 @@ public struct FeaturedTag: Codable, Identifiable, Sendable {
     public let id: ID
     public let name: String
     public let statusesCount: Int
-    // ISO 8601 Date
+    /// ISO 8601 date string as returned by the server.
+    ///
+    /// This stays a `String` rather than a `Date` because Mastodon returns a
+    /// date only (for example `"2024-09-06"`) here, not a date-time;
+    /// converting it would invent a time of day the server did not provide.
     public let lastStatusAt: String?
 
     public struct ID: Equatable, Hashable, Sendable, Codable, CustomStringConvertible {

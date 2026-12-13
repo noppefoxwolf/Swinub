@@ -18,7 +18,7 @@ public struct PostV1AccountsMute: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .post
     public var path: String { "/api/v1/accounts/\(accountID)/mute" }
     public var body: EndpointRequestBody? {
-        .json([
+        .jsonObject([
             "notifications": notifications,
             "duration": duration,
         ])

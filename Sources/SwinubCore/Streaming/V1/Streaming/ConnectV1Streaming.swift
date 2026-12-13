@@ -12,9 +12,11 @@ public struct ConnectV1Streaming: StreamingEndpointRequest {
     public let path: String = "/api/v1/streaming"
 
     public var queryItems: [URLQueryItem] {
+        // Authentication goes in the Authorization header (see
+        // StreamingEndpointRequest.headerFields), not in the query, so the
+        // token does not end up in request URLs and logs.
         var items = [
-            URLQueryItem(name: "access_token", value: authorization?.oauthToken),
-            URLQueryItem(name: "stream", value: stream.stream.rawValue),
+            URLQueryItem(name: "stream", value: stream.stream.rawValue)
         ]
         if let name = stream.queryItem?.name, let value = stream.queryItem?.value {
             let item = URLQueryItem(name: name, value: value)

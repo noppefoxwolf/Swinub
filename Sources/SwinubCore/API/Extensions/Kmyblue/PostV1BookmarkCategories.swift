@@ -19,6 +19,6 @@ public struct PostV1BookmarkCategories: HTTPEndpointRequest, Sendable {
     public var body: EndpointRequestBody? {
         var json: [String: Any] = [:]
         json["title"] = title
-        return .json(json)
+        return .jsonObject(json)
     }
 }

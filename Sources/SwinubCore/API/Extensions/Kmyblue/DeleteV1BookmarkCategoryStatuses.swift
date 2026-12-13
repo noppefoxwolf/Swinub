@@ -19,7 +19,7 @@ public struct DeleteV1BookmarkCategoryStatuses: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
     public var path: String { "/api/v1/bookmark_categories/\(id)/statuses" }
     public var body: EndpointRequestBody? {
-        .json(["status_ids": statusIDs.map(\.rawValue)])
+        .jsonObject(["status_ids": statusIDs.map(\.rawValue)])
     }
 }
 

@@ -25,6 +25,6 @@ public struct PutV1Circle: HTTPEndpointRequest, Sendable {
     public var body: EndpointRequestBody? {
         var json: [String: Any] = [:]
         json["title"] = title
-        return .json(json)
+        return .jsonObject(json)
     }
 }

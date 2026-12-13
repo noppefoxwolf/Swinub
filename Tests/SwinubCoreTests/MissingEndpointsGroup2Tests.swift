@@ -25,7 +25,7 @@ struct MissingEndpointsGroup2Tests {
         let body = try #require(post.body)
         switch body {
         case .json(let jsonBody):
-            let dictionary = try #require(jsonBody as? [String: String])
+            let dictionary = try #require(JSONSerialization.jsonObject(with: jsonBody) as? [String: String])
             #expect(dictionary["name"] == "swift")
         case .multipart:
             #expect(Bool(false))

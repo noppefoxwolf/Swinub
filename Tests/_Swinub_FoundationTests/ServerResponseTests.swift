@@ -3,9 +3,9 @@ import _Swinub_Foundation
 import Testing
 
 @Suite
-
-struct SwinubServerResponseTests {
-    func xtestConfiguration() async throws {
+struct ServerResponseTests {
+    @Test(.enabled(if: !isRunningInCI()))
+    func configuration() async throws {
         // Popular mastodon hosts.
         let hosts = [
             "fedibird.com",

@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "Playground",
     platforms: [
-        .iOS(.v17)
+        .iOS("18.2")
     ],
     products: [
         .iOSApplication(

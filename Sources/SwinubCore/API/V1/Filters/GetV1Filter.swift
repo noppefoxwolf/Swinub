@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#get-one-v1
 public struct GetV1Filter: HTTPEndpointRequest, Sendable {
     public typealias Response = FilterV1
 

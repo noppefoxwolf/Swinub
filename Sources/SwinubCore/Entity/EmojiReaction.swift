@@ -1,5 +1,7 @@
 import Foundation
 
+/// Fedibird extension API (not part of the upstream Mastodon API).
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Reaction/
 public struct EmojiReaction: Codable, Sendable {
     public let name: String
     public let count: Int

@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// Fetches statistics from the joinmastodon.org server directory (api.joinmastodon.org).
 public struct GetServerDirectoryStatistics: HTTPEndpointRequest, Sendable {
     public typealias Response = [ServerDirectoryStatistic]
     public typealias AuthorizationType = Never

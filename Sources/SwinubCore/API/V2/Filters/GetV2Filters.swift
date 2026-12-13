@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#get
 public struct GetV2Filters: HTTPEndpointRequest, Sendable {
     public typealias Response = [Filter]
 

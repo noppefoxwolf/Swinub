@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Quote/
 public enum QuoteState: String, CaseIterable, Codable, Sendable {
     case pending
     case accepted
@@ -9,6 +10,7 @@ public enum QuoteState: String, CaseIterable, Codable, Sendable {
     case unauthorized
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Quote/
 public struct Quote: Codable, Sendable {
     public let state: QuoteState
     public let quotedStatus: Indirect<Status>?

@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/statuses/#translate
 public struct PostV1StatusesTranslate: HTTPEndpointRequest, Sendable {
     public typealias Response = Translate
 
@@ -24,6 +25,7 @@ public struct PostV1StatusesTranslate: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Translation/
 public struct Translate: Codable, Sendable {
     public let content: String
     public let detectedSourceLanguage: String

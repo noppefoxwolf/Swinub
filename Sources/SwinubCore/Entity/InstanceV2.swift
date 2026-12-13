@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceV2: Codable, Sendable {
     public let domain: String
     public let title: String
@@ -15,11 +16,13 @@ public struct InstanceV2: Codable, Sendable {
     public let featureQuote: Bool?
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct APIVersions: Codable, Sendable {
     // Added Mastodon 4.3
     public let mastodon: Int
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct Usage: Codable, Sendable {
     public struct Users: Codable, Sendable {
         public let activeMonth: Bool
@@ -27,6 +30,7 @@ public struct Usage: Codable, Sendable {
     public let users: Users
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct Registrations: Codable, Sendable {
     public let enabled: Bool
     public let approvalRequired: Bool
@@ -35,16 +39,19 @@ public struct Registrations: Codable, Sendable {
     public let url: String?
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct Contact: Codable, Sendable {
     public let email: String
     public let account: Account?
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct Thumbnail: Codable, Sendable {
     public let url: String
     public let blurhash: String?
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Rule/
 public struct Rule: Codable, Sendable {
     public let id: ID
     public let text: String
@@ -76,6 +83,7 @@ public struct Rule: Codable, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/V1_Instance/
 public struct Stats: Codable, Sendable {
     public let userCount: Int
     public let statusCount: Int
@@ -97,19 +105,23 @@ public struct InstanceConfiguration: Codable, Sendable {
     public let reactions: InstanceReactionsConfiguration?
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceURLsConfiguration: Codable, Sendable {
     public let streaming: String
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceAccountsConfiguration: Codable, Sendable {
     public let maxFeaturedTags: Int
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceStatusesConfiguration: Codable, Sendable {
     public let maxCharacters: Int
     public let maxMediaAttachments: Int
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceMediaAttachmentsConfiguration: Codable, Sendable {
     public let supportedMimeTypes: [String]
     public let imageSizeLimit: Int
@@ -122,6 +134,7 @@ public struct InstanceMediaAttachmentsConfiguration: Codable, Sendable {
     public let videoMatrixLimit: Int
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstancePollsConfiguration: Codable, Sendable {
     public let maxOptions: Int
     public let maxCharactersPerOption: Int
@@ -129,11 +142,13 @@ public struct InstancePollsConfiguration: Codable, Sendable {
     public let maxExpiration: Int
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceSearchConfiguration: Codable, Sendable {
     // fedibird拡張ではあるが、同じキーがあるとは限らないので念の為optionalにしている
     public let supportedPrefix: [String]?
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
 public struct InstanceReactionsConfiguration: Codable, Sendable {
     // firefish拡張ではあるが、同じキーがあるとは限らないので念の為optionalにしている
     public let maxReactions: Int?

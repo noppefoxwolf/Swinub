@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/featured_tags/#create
+// https://docs.joinmastodon.org/methods/featured_tags/#feature
 public struct PostV1FeaturedTags: HTTPEndpointRequest, Sendable {
     public typealias Response = FeaturedTag
 

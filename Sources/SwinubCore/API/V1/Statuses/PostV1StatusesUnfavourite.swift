@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/statuses/#unfavourite
 public struct PostV1StatusesUnfavourite: HTTPEndpointRequest, Sendable {
     public typealias Response = Status
 

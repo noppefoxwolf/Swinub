@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/endorsements/#pin
+// https://docs.joinmastodon.org/methods/accounts/#pin
 public struct PostV1AccountsPin: HTTPEndpointRequest, Sendable {
     public typealias Response = Relationship
 

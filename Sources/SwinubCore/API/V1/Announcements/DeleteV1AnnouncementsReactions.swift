@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/announcements/#remove-reaction
+// https://docs.joinmastodon.org/methods/announcements/#delete-reactions
 public struct DeleteV1AnnouncementsReactions: HTTPEndpointRequest, Sendable {
     public typealias Response = DeleteV1AnnouncementsReactionsResponse
 
@@ -22,4 +22,5 @@ public struct DeleteV1AnnouncementsReactions: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/announcements/#delete-reactions
 public struct DeleteV1AnnouncementsReactionsResponse: Codable, Sendable {}

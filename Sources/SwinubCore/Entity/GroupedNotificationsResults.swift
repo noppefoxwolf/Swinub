@@ -19,6 +19,7 @@ public struct PartialAccountWithAvatar: Codable, Identifiable, Sendable {
     public let bot: Bool
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/grouped_notifications/
 public struct NotificationGroup: Codable, Sendable {
     public let groupKey: String
     public let notificationsCount: Int

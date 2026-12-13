@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/CustomEmoji/
 public struct CustomEmoji: Codable, Sendable {
     public let shortcode: String
 

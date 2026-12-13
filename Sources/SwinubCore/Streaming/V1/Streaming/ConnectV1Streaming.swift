@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/
 public struct ConnectV1Streaming: StreamingEndpointRequest {
     public typealias Response = Message
 

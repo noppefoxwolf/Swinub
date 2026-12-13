@@ -1,3 +1,5 @@
+/// A NodeInfo document describing a server.
+/// - SeeAlso: https://nodeinfo.diaspora.software/
 public struct NodeInfo: Codable, Sendable {
     public let version: String
     public let openRegistrations: Bool

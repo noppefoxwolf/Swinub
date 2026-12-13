@@ -1,7 +1,7 @@
 import Foundation
 import HTTPTypes
 
-// https://docs.joinmastodon.org/methods/suggestions/#get-v1
+// https://docs.joinmastodon.org/methods/suggestions/#v1
 public struct GetV1Suggestions: HTTPEndpointRequest, Sendable {
     public typealias Response = [Account]
 

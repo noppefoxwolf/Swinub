@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/MediaAttachment/
 public struct MediaAttachmentType: Codable, Sendable, Equatable {
     public let rawValue: String
 

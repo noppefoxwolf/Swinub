@@ -1,3 +1,4 @@
+/// Wrapper for enums that may gain new cases in future server versions, preserving unknown raw values.
 public enum NonFrozenEnum<T>: Sendable where T: RawRepresentable & Sendable, T.RawValue: Sendable {
     case value(T)
     case unknown(T.RawValue)

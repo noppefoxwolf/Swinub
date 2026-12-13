@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// Fetches categories from the joinmastodon.org server directory (api.joinmastodon.org).
 public struct GetServerDirectoryCategories: HTTPEndpointRequest, Sendable {
     public typealias Response = [ServerDirectoryCategory]
     public typealias AuthorizationType = Never

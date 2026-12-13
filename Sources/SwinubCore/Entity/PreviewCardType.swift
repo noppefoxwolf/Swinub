@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/PreviewCard/
 public struct PreviewCardType: Codable, Sendable, Equatable {
     public let rawValue: String
 

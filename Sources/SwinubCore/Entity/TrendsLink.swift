@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/PreviewCard/
 public struct TrendsLink: Codable, Sendable {
     public let url: URL
     public let title: String
@@ -18,6 +19,7 @@ public struct TrendsLink: Codable, Sendable {
     public let history: [TrendsLinkHistory]
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/PreviewCard/
 public struct TrendsLinkHistory: Codable, Sendable {
     /// UNIX timestamp
     public let day: String

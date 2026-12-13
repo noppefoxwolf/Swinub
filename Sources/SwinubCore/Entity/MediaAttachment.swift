@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/MediaAttachment/
 public struct MediaAttachment: Codable, Identifiable, Sendable {
     public let id: ID
     public let type: MediaAttachmentType

@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/
 public struct KeywordsAttribute: Codable, Sendable {
     public init(keyword: String, wholeWord: Bool) {
         self.keyword = keyword

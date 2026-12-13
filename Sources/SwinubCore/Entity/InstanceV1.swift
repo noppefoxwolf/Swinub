@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/V1_Instance/
 public struct InstanceV1: Codable, Sendable {
     public let uri: String
     public let title: String

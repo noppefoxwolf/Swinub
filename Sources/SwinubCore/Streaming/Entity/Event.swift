@@ -29,6 +29,7 @@ struct EventType: Codable, Sendable, Equatable {
     static var encryptedMessage: Self { Self.init(rawValue: "encryptedMessage") }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/#events
 public enum Event: Sendable {
     case update(Status)
     case delete(statusID: Status.ID)

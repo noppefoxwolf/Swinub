@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/favourites/#get
 public struct GetV1AccountFavourites: HTTPEndpointRequest, Sendable {
     public typealias Response = [Status]
 

@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Status/
 public struct StatusVisibility: Codable, Sendable, Equatable, Hashable {
     public let rawValue: String
 

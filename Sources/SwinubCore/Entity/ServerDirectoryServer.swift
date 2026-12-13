@@ -1,5 +1,6 @@
 import Foundation
 
+/// A server listed in the joinmastodon.org server directory.
 public struct ServerDirectoryServer: Codable, Hashable, Sendable {
     public let domain: String
     public let version: String

@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#delete-v1
 public struct DeleteV1Filter: HTTPEndpointRequest, Sendable {
     public typealias Response = DeleteV1FilterResponse
 
@@ -18,4 +19,5 @@ public struct DeleteV1Filter: HTTPEndpointRequest, Sendable {
     public let method: HTTPRequest.Method = .delete
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/filters/#delete-v1
 public struct DeleteV1FilterResponse: Codable, Sendable {}

@@ -2,6 +2,8 @@
 
 public import Foundation
 
+/// A link to a NodeInfo document from the discovery endpoint.
+/// - SeeAlso: https://nodeinfo.diaspora.software/
 public struct NodeInfoLink: Codable, Sendable {
     public let rel: Relationship
     public let href: URL

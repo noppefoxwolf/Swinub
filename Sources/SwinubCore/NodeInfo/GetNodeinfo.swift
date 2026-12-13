@@ -1,5 +1,7 @@
 import HTTPTypes
 
+/// Fetches a server's NodeInfo document.
+/// - SeeAlso: https://nodeinfo.diaspora.software/
 public struct GetNodeinfo: HTTPEndpointRequest, Sendable {
     public typealias Response = NodeInfo
     public typealias AuthorizationType = Never

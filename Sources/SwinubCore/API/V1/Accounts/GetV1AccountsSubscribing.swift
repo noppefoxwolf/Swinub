@@ -1,6 +1,8 @@
 import Foundation
 import HTTPTypes
 
+/// Fedibird extension API (not part of the upstream Mastodon API).
+/// - SeeAlso: https://github.com/fedibird/mastodon/blob/fedibird/app/controllers/api/v1/accounts/subscribing_accounts_controller.rb
 public struct GetV1AccountsSubscribing: HTTPEndpointRequest, Sendable {
     public typealias Response = [Account]
 

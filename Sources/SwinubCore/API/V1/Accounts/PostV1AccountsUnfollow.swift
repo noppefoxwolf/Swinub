@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/accounts/#unfollow
 public struct PostV1AccountsUnfollow: HTTPEndpointRequest, Sendable {
     public typealias Response = Relationship
 

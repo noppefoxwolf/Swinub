@@ -1,3 +1,4 @@
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Application/
 public struct Application: Codable, Identifiable, Sendable {
     public let id: String
     public let name: String

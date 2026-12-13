@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/accounts/#block
 public struct PostV1AccountsBlock: HTTPEndpointRequest, Sendable {
     public typealias Response = Relationship
 

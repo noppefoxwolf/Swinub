@@ -2,6 +2,8 @@ import Foundation
 import SwinubCore
 import _Swinub_Foundation
 
+/// OAuth authorization using the out-of-band (copy/paste code) flow.
+/// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
 public struct OAuthOutOfBandAuthenticationService: Sendable {
     public static let redirectURI = "urn:ietf:wg:oauth:2.0:oob"
 
@@ -58,6 +60,8 @@ public struct OAuthOutOfBandAuthenticationService: Sendable {
     }
 }
 
+/// Parameters for an out-of-band OAuth authorization request.
+/// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
 public struct OAuthOutOfBandAuthorizationRequest: Sendable {
     public let host: String
     public let application: Application

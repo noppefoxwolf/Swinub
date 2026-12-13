@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/media/#get
 public struct GetV1Media: HTTPEndpointRequest, Sendable {
     public typealias Response = MediaAttachment
 

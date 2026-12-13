@@ -1,5 +1,6 @@
 import Foundation
 
+/// - SeeAlso: https://docs.joinmastodon.org/entities/Poll/
 public struct Poll: Codable, Identifiable, Sendable {
     public let id: ID
     public let expiresAt: Date?

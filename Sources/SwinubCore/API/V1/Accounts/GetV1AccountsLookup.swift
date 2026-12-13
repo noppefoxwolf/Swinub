@@ -1,6 +1,7 @@
 import Foundation
 import HTTPTypes
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/accounts/#lookup
 public struct GetV1AccountsLookup: HTTPEndpointRequest, Sendable {
     public typealias Response = Account
     public typealias AuthorizationType = Never

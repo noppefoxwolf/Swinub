@@ -28,4 +28,5 @@ public struct DeleteV1ListAccounts: HTTPEndpointRequest, Sendable {
     }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/lists/#accounts-remove
 public struct DeleteV1ListAccountsResponse: Codable, Sendable {}

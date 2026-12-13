@@ -17,4 +17,5 @@ public struct DeleteV1Conversation: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/conversations/\(id)" }
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/conversations/#delete
 public struct DeleteV1ConversationResponse: Codable, Sendable {}

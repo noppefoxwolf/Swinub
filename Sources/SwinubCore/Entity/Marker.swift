@@ -7,6 +7,7 @@ public struct Marker: Codable, Sendable {
     public let updatedAt: Date
 }
 
+/// - SeeAlso: https://docs.joinmastodon.org/methods/markers/
 public struct MarkerTimeline: Codable, Hashable, Sendable, Equatable {
     public let rawValue: String
 

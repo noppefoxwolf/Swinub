@@ -2,7 +2,7 @@
 import CoreTransferable
 import Foundation
 import HTTPTypes
-import Swinub_Core
+import SwinubCore
 
 // https://docs.joinmastodon.org/methods/media/#v2
 public struct PostV2Media: HTTPEndpointRequest, Sendable {

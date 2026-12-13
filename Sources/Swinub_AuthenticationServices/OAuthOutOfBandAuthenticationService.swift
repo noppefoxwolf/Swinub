@@ -1,5 +1,5 @@
 import Foundation
-import Swinub_Core
+import SwinubCore
 import Swinub_Foundation
 
 public struct OAuthOutOfBandAuthenticationService: Sendable {

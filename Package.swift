@@ -8,8 +8,8 @@ let package = Package(
     platforms: [.iOS(.v16), .macOS(.v15)],
     products: [
         .library(
-            name: "Swinub_Core",
-            targets: ["Swinub_Core"]
+            name: "SwinubCore",
+            targets: ["SwinubCore"]
         ),
         .library(
             name: "Swinub_Foundation",
@@ -21,7 +21,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Swinub_Core",
+            name: "SwinubCore",
             dependencies: [
                 .product(name: "HTTPTypes", package: "swift-http-types"),
             ]
@@ -29,19 +29,19 @@ let package = Package(
         .target(
             name: "Swinub_Foundation",
             dependencies: [
-                "Swinub_Core",
+                "SwinubCore",
                 .product(name: "HTTPTypes", package: "swift-http-types"),
                 .product(name: "HTTPTypesFoundation", package: "swift-http-types"),
             ],
             resources: [.copy("Resources/PrivacyInfo.xcprivacy")]
         ),
         .testTarget(
-            name: "Swinub_CoreTests",
-            dependencies: ["Swinub_Core"]
+            name: "SwinubCoreTests",
+            dependencies: ["SwinubCore"]
         ),
         .testTarget(
             name: "Swinub_FoundationTests",
-            dependencies: ["Swinub_Core", "Swinub_Foundation"]
+            dependencies: ["SwinubCore", "Swinub_Foundation"]
         ),
     ]
 )
@@ -63,11 +63,11 @@ package.dependencies += [
 package.targets += [
     .target(
         name: "Swinub",
-        dependencies: ["Swinub_Core", "Swinub_Foundation"]
+        dependencies: ["SwinubCore", "Swinub_Foundation"]
     ),
     .target(
         name: "Swinub_AuthenticationServices",
-        dependencies: ["Swinub_Core", "Swinub_Foundation"]
+        dependencies: ["SwinubCore", "Swinub_Foundation"]
     ),
     .testTarget(
         name: "Swinub_AuthenticationServicesTests",
@@ -75,7 +75,7 @@ package.targets += [
     ),
     .testTarget(
         name: "SwinubServerResponseTests",
-        dependencies: ["Swinub_Core", "Swinub_Foundation"]
+        dependencies: ["SwinubCore", "Swinub_Foundation"]
     ),
 ]
 // Transferable-based multipart support is Apple-only.

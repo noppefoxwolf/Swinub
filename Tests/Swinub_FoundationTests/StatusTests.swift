@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import Swinub_Core
+@testable import SwinubCore
 @testable import Swinub_Foundation
 
 @Suite
@@ -60,7 +60,7 @@ struct StatusTests {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         decoder.dateDecodingStrategy = .millisecondsISO8601
-        let status = try decoder.decode(Swinub_Core.Status.self, from: Data(json.utf8))
+        let status = try decoder.decode(SwinubCore.Status.self, from: Data(json.utf8))
         #expect(status.id.rawValue == "110064600195523314")
         #expect(status.editedAt == nil)
 
@@ -68,7 +68,7 @@ struct StatusTests {
             of: #""edited_at": null"#,
             with: #""edited_at": "2023-03-22T03:00:00.000Z""#
         )
-        let editedStatus = try decoder.decode(Swinub_Core.Status.self, from: Data(editedJSON.utf8))
+        let editedStatus = try decoder.decode(SwinubCore.Status.self, from: Data(editedJSON.utf8))
         #expect(editedStatus.editedAt != nil)
     }
 
@@ -79,7 +79,7 @@ struct StatusTests {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         decoder.dateDecodingStrategy = .millisecondsISO8601
-        _ = try decoder.decode(Swinub_Core.Message.self, from: Data(json.utf8))
+        _ = try decoder.decode(SwinubCore.Message.self, from: Data(json.utf8))
 
     }
 

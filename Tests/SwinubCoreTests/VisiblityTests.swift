@@ -1,6 +1,6 @@
 import Testing
 
-@testable import Swinub_Core
+@testable import SwinubCore
 
 @Suite
 

@@ -1,2 +1,2 @@
-@_exported import Swinub_Core
+@_exported import SwinubCore
 @_exported import Swinub_Foundation

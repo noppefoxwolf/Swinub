@@ -2,7 +2,7 @@
 import CoreTransferable
 import Foundation
 import HTTPTypes
-import Swinub_Core
+import SwinubCore
 
 // https://docs.joinmastodon.org/methods/accounts/#update_credentials
 public struct PatchV1AccountsUpdateCredentials: HTTPEndpointRequest, Sendable {

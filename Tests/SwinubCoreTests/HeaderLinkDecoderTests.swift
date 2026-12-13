@@ -2,7 +2,7 @@ import Foundation
 import RegexBuilder
 import Testing
 
-@testable import Swinub_Core
+@testable import SwinubCore
 
 @Suite
 struct HeaderLinkDecoderTests {

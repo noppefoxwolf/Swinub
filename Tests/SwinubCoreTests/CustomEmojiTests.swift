@@ -1,5 +1,5 @@
 import Foundation
-import Swinub_Core
+import SwinubCore
 import Testing
 
 @Suite
@@ -15,6 +15,6 @@ struct CustomEmojiTests {
         let data = Data(json.utf8)
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
-        _ = try decoder.decode(Swinub_Core.CustomEmoji.self, from: data)
+        _ = try decoder.decode(SwinubCore.CustomEmoji.self, from: data)
     }
 }

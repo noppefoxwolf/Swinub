@@ -4,7 +4,7 @@ import FoundationNetworking
 #endif
 import HTTPTypes
 import HTTPTypesFoundation
-import Swinub_Core
+import SwinubCore
 
 extension URLSession: Session {
     public func response<T: HTTPEndpointRequest>(

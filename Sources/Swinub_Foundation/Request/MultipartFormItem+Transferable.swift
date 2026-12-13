@@ -2,7 +2,7 @@
 import CoreTransferable
 import CoreTransferableBackport
 import Foundation
-import Swinub_Core
+import SwinubCore
 
 extension MultipartFormItem {
     public init(name: String, value: (any Transferable & Sendable)?) {

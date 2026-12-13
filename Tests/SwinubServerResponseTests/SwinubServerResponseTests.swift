@@ -1,4 +1,4 @@
-import Swinub_Core
+import SwinubCore
 import Swinub_Foundation
 import Testing
 

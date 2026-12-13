@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import Swinub_Core
+@testable import SwinubCore
 import Swinub_Foundation
 
 @Suite

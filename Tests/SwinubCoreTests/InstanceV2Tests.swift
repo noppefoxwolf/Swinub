@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Swinub_Core
+@testable import SwinubCore
 
 @Suite
 struct InstanceV2Tests {

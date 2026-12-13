@@ -4,7 +4,7 @@ import CoreTransferableBackport
 import Foundation
 import Testing
 
-@testable import Swinub_Core
+@testable import SwinubCore
 @testable import Swinub_Foundation
 
 @Suite

@@ -2,7 +2,7 @@ import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
-import Swinub_Core
+import SwinubCore
 
 public final class WebSocketTask<Message: Decodable & Sendable>: Sendable {
     public let task: URLSessionWebSocketTask

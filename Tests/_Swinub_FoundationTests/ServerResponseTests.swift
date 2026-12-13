@@ -1,10 +1,15 @@
+import Foundation
 import SwinubCore
 import _Swinub_Foundation
 import Testing
 
+/// Live-server tests: fetch real responses from popular Mastodon hosts.
+///
+/// Disabled by default so CI and local runs don't hit the network.
+/// Enable with `SWINUB_LIVE_SERVER_TESTS=1 swift test`.
 @Suite
 struct ServerResponseTests {
-    @Test(.enabled(if: !isRunningInCI()))
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["SWINUB_LIVE_SERVER_TESTS"] == "1"))
     func configuration() async throws {
         // Popular mastodon hosts.
         let hosts = [

@@ -82,22 +82,24 @@ let request = PostV2Media(file: part, authorization: authorization)
 ```
 
 `Transferable` support is additive convenience in
-`_Swinub_CoreTransferable`. Note the conversion is eager, so these
-initializers are now `async throws`:
+`_Swinub_CoreTransferable`. Conversion is deferred until the request
+body is assembled, so these initializers are synchronous:
 
 ```swift
 import _Swinub_CoreTransferable
 
-let request = try await PostV2Media(media: image, authorization: authorization)
+let request = PostV2Media(media: image, authorization: authorization)
 
 var update = PatchV1AccountsUpdateCredentials(authorization: authorization)
-try await update.setAvatar(avatarImage)
-try await update.setHeader(headerImage)
+update.avatar = MultipartFormItem.Part(avatarImage)
+update.header = MultipartFormItem.Part(headerImage)
 ```
 
 `PatchV1AccountsUpdateCredentials.avatar` / `.header` changed from
-`(any Transferable & Sendable)?` to `MultipartFormItem.Part?`; use
-`setAvatar(_:)` / `setHeader(_:)` for `Transferable` values.
+`(any Transferable & Sendable)?` to `MultipartFormItem.Part?`.
+`MultipartFormItem.Part` is a lazily loaded value: it no longer exposes
+`data` / `filename` / `contentType`, and custom deferred parts can be
+created with `MultipartFormItem.Part(load:)`.
 
 ## Renamed types and parameters
 

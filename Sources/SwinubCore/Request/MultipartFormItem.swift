@@ -2,15 +2,27 @@ import Foundation
 
 /// A part of a `multipart/form-data` request body.
 public struct MultipartFormItem: Sendable {
+    /// A file part whose contents are loaded lazily, when the request
+    /// body is assembled.
     public struct Part: Sendable {
-        public let data: Data
-        public let filename: String?
-        public let contentType: String?
+        struct Content: Sendable {
+            let data: Data
+            let filename: String?
+            let contentType: String?
+        }
+
+        let loadContent: @Sendable () async throws -> Content
 
         public init(data: Data, filename: String? = nil, contentType: String? = nil) {
-            self.data = data
-            self.filename = filename
-            self.contentType = contentType
+            loadContent = {
+                Content(data: data, filename: filename, contentType: contentType)
+            }
+        }
+
+        /// Creates a part that is loaded on demand, when the request body
+        /// is assembled, instead of at initialization time.
+        public init(load: @escaping @Sendable () async throws -> Part) {
+            loadContent = { try await load().loadContent() }
         }
     }
 

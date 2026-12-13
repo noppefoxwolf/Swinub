@@ -82,4 +82,31 @@ struct MultipartTests {
         #expect(body.contains(#"filename="evilContent-Type: text/html""#))
         #expect(!body.contains("\r\nContent-Type: text/html\r\n\r\n"))
     }
+
+    @Test
+    func partLoadIsDeferredUntilBuild() async throws {
+        let authorization = Authorization(host: "example.com", accountID: .init(rawValue: "1"), accessToken: "token")
+        let counter = LoadCounter()
+        let request = PostV2Media(
+            file: MultipartFormItem.Part(load: {
+                await counter.increment()
+                return MultipartFormItem.Part(data: Data("jpeg".utf8), filename: "file.jpg")
+            }),
+            authorization: authorization
+        )
+        guard case .multipart(let items) = request.body else {
+            Issue.record("expected multipart body")
+            return
+        }
+        #expect(await counter.count == 0)
+
+        let data = try await MultipartBuilder().build(items)
+        #expect(await counter.count == 1)
+        #expect(String(decoding: data, as: UTF8.self).contains("jpeg"))
+    }
+}
+
+actor LoadCounter {
+    private(set) var count = 0
+    func increment() { count += 1 }
 }

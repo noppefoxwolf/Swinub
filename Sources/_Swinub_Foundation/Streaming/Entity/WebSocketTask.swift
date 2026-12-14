@@ -45,14 +45,9 @@ public final class WebSocketTask<Message: Decodable & Sendable>: Sendable {
 
     /// Sends a WebSocket ping frame and waits for the matching pong.
     public func ping() async throws {
-        try await withCheckedThrowingContinuation {
-            (continuation: CheckedContinuation<Void, any Error>) in
+        try await sendWebSocketPing { pongReceiveHandler in
             task.sendPing { error in
-                if let error {
-                    continuation.resume(throwing: error)
-                } else {
-                    continuation.resume()
-                }
+                pongReceiveHandler(error)
             }
         }
     }
@@ -69,6 +64,83 @@ protocol StreamingSocket: Sendable {
 }
 
 extension WebSocketTask: StreamingSocket where Message == StreamingMessage {}
+
+/// Bridges a callback-based WebSocket ping into `async throws`, ensuring the
+/// continuation is resumed at most once even if `sendPing` invokes its handler
+/// multiple times or the surrounding task is cancelled.
+func sendWebSocketPing(
+    _ send: @Sendable (@escaping @Sendable ((any Error)?) -> Void) -> Void
+) async throws {
+    let state = PingContinuationState()
+    try await withTaskCancellationHandler {
+        try await withCheckedThrowingContinuation { continuation in
+            guard state.begin(continuation: continuation) else {
+                continuation.resume(throwing: CancellationError())
+                return
+            }
+            send { error in
+                if let error {
+                    state.finish(throwing: error)
+                } else {
+                    state.finish()
+                }
+            }
+        }
+    } onCancel: {
+        state.finish(throwing: CancellationError())
+    }
+}
+
+private final class PingContinuationState: @unchecked Sendable {
+    private enum Phase {
+        case pending
+        case waiting(CheckedContinuation<Void, any Error>)
+        case finished
+    }
+
+    private let lock = NSLock()
+    private var phase: Phase = .pending
+
+    func begin(continuation: CheckedContinuation<Void, any Error>) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        switch phase {
+        case .pending:
+            phase = .waiting(continuation)
+            return true
+        case .waiting, .finished:
+            return false
+        }
+    }
+
+    func finish() {
+        resume { $0.resume() }
+    }
+
+    func finish(throwing error: any Error) {
+        resume { $0.resume(throwing: error) }
+    }
+
+    private func resume(_ body: (CheckedContinuation<Void, any Error>) -> Void) {
+        lock.lock()
+        let continuation: CheckedContinuation<Void, any Error>?
+        switch phase {
+        case .waiting(let cont):
+            phase = .finished
+            continuation = cont
+        case .pending:
+            phase = .finished
+            continuation = nil
+        case .finished:
+            continuation = nil
+        }
+        lock.unlock()
+
+        if let continuation {
+            body(continuation)
+        }
+    }
+}
 
 /// Receives messages until one decodes successfully.
 ///

@@ -23,11 +23,16 @@ struct WebSocketTaskTests {
     }
 
     @Test func pingIgnoresDuplicateErrorCallbacks() async {
-        await #expect(throws: URLError.self) {
+        do {
             try await sendWebSocketPing { completion in
                 completion(URLError(.networkConnectionLost))
                 completion(URLError(.cancelled))
             }
+            Issue.record("Expected URLError")
+        } catch let error as URLError {
+            #expect(error.code == .networkConnectionLost)
+        } catch {
+            Issue.record("Unexpected error: \(error)")
         }
     }
 
@@ -38,19 +43,36 @@ struct WebSocketTaskTests {
         }
     }
 
-    @Test func pingResumesWithCancellationErrorWhenTaskCancelled() async {
+    @Test func pingIgnoresDuplicateAsyncCallbacks() async throws {
         let handlerBox = HandlerBox()
+        let (readyStream, readyContinuation) = AsyncStream<Void>.makeStream()
 
         let task = Task {
             try await sendWebSocketPing { completion in
                 handlerBox.store(completion)
+                readyContinuation.finish()
             }
         }
 
-        // Wait until the handler is captured, then cancel the task.
-        while !handlerBox.hasHandler {
-            await Task.yield()
+        for await _ in readyStream {}
+        handlerBox.invoke(with: nil)
+        handlerBox.invoke(with: URLError(.cancelled))
+
+        try await task.value
+    }
+
+    @Test func pingResumesWithCancellationErrorWhenTaskCancelled() async {
+        let handlerBox = HandlerBox()
+        let (readyStream, readyContinuation) = AsyncStream<Void>.makeStream()
+
+        let task = Task {
+            try await sendWebSocketPing { completion in
+                handlerBox.store(completion)
+                readyContinuation.finish()
+            }
         }
+
+        for await _ in readyStream {}
         task.cancel()
 
         await #expect(throws: CancellationError.self) {
@@ -86,12 +108,6 @@ struct WebSocketTaskTests {
 private final class HandlerBox: @unchecked Sendable {
     private let lock = NSLock()
     private var handler: (@Sendable ((any Error)?) -> Void)?
-
-    var hasHandler: Bool {
-        lock.lock()
-        defer { lock.unlock() }
-        return handler != nil
-    }
 
     func store(_ handler: @escaping @Sendable ((any Error)?) -> Void) {
         lock.lock()

@@ -124,14 +124,15 @@ public struct OAuthPKCE: Sendable, Equatable {
             h7 = h7 &+ h
         }
 
-        return [h0, h1, h2, h3, h4, h5, h6, h7].flatMap { word in
-            [
-                UInt8((word >> 24) & 0xff),
-                UInt8((word >> 16) & 0xff),
-                UInt8((word >> 8) & 0xff),
-                UInt8(word & 0xff),
-            ]
+        var digest: [UInt8] = []
+        digest.reserveCapacity(32)
+        for word in [h0, h1, h2, h3, h4, h5, h6, h7] {
+            digest.append(UInt8((word >> 24) & 0xff))
+            digest.append(UInt8((word >> 16) & 0xff))
+            digest.append(UInt8((word >> 8) & 0xff))
+            digest.append(UInt8(word & 0xff))
         }
+        return digest
     }
 
     private static func rotateRight(_ value: UInt32, by count: UInt32) -> UInt32 {

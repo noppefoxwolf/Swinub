@@ -2,6 +2,8 @@ import Foundation
 import SwinubCore
 
 /// OAuth authorization using the out-of-band (copy/paste code) flow.
+/// Automatically discovers `S256` PKCE support via `/.well-known/oauth-authorization-server`
+/// and falls back to non-PKCE for Mastodon servers older than 4.3.0.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
 public struct OAuthAuthenticationService: Sendable {
     public static let redirectURI = "urn:ietf:wg:oauth:2.0:oob"
@@ -21,7 +23,8 @@ public struct OAuthAuthenticationService: Sendable {
         scopes: [OAuthScope] = [.read],
         locale: Locale = .current
     ) async throws -> OAuthAuthorizationRequest {
-        let application = try await session.response(
+        async let supportsPKCE = session.supportsS256PKCE(host: host)
+        async let application = session.response(
             for: PostV1Apps(
                 host: host,
                 clientName: clientName,
@@ -30,18 +33,26 @@ public struct OAuthAuthenticationService: Sendable {
             )
         ).response
 
+        let resolvedApplication = try await application
+        let pkce = await supportsPKCE ? OAuthPKCE.generate() : nil
+        let state = OAuthPKCE.generateState()
+
         let authorizationURL = try WebAuthenticationSessionDataFactory(
             host: host,
-            clientID: application.clientID,
+            clientID: resolvedApplication.clientID,
             redirectURI: Self.redirectURI,
-            scopes: scopes
+            scopes: scopes,
+            pkce: pkce,
+            state: state
         ).makeURL(locale: locale)
 
         return OAuthAuthorizationRequest(
             host: host,
-            application: application,
+            application: resolvedApplication,
             authorizationURL: authorizationURL,
-            scopes: scopes
+            scopes: scopes,
+            pkce: pkce,
+            state: state
         )
     }
 
@@ -56,17 +67,29 @@ public struct OAuthAuthenticationService: Sendable {
                 clientSecret: request.application.clientSecret,
                 redirectURI: Self.redirectURI,
                 code: code,
-                scopes: request.scopes
+                scopes: request.scopes,
+                codeVerifier: request.pkce?.codeVerifier
             )
         ).response
     }
+
+    /// Validates `state` in `callbackURL`, extracts the authorization code, and exchanges it for a token.
+    public func exchange(
+        callbackURL: URL,
+        for request: OAuthAuthorizationRequest
+    ) async throws -> OAuthToken {
+        let code = try OAuthCallback.extractCode(from: callbackURL, expectedState: request.state)
+        return try await exchange(code: code, for: request)
+    }
 }
 
-/// Parameters for an out-of-band OAuth authorization request.
+/// Parameters for an OAuth authorization request.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
 public struct OAuthAuthorizationRequest: Sendable {
     public let host: String
     public let application: MastodonApplication
     public let authorizationURL: URL
     public let scopes: [OAuthScope]
+    public let pkce: OAuthPKCE?
+    public let state: String
 }

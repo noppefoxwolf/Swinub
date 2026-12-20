@@ -4,10 +4,10 @@ import SwinubCore
 /// Creates data for `ASWebAuthenticationSession`-based OAuth authorization.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
 public struct WebAuthenticationSessionDataFactory: Sendable {
-    let host: String
-    let clientID: String
-    let redirectURI: String
-    let scopes: [OAuthScope]
+    public let host: String
+    public let clientID: String
+    public let redirectURI: String
+    public let scopes: [OAuthScope]
     public let pkce: OAuthPKCE?
     public let state: String?
 

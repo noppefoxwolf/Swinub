@@ -74,7 +74,7 @@ package.targets += [
     ),
     .testTarget(
         name: "_Swinub_AuthenticationServicesTests",
-        dependencies: ["_Swinub_AuthenticationServices"]
+        dependencies: ["SwinubCore", "_Swinub_AuthenticationServices"]
     ),
     .target(
         name: "_Swinub_CoreTransferable",

@@ -1,9 +1,9 @@
 import Foundation
 import SwinubCore
 
-/// OAuth authorization using the out-of-band (copy/paste code) flow.
+/// OAuth authorization flow supporting both out-of-band (copy/paste code) and redirect URIs.
 /// Automatically discovers `S256` PKCE support via `/.well-known/oauth-authorization-server`
-/// and falls back to non-PKCE for Mastodon servers older than 4.3.0.
+/// and falls back to non-PKCE only when the discovery endpoint is absent (Mastodon < 4.3.0).
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
 public struct OAuthAuthenticationService: Sendable {
     public static let redirectURI = "urn:ietf:wg:oauth:2.0:oob"
@@ -20,6 +20,7 @@ public struct OAuthAuthenticationService: Sendable {
     public func makeAuthorizationRequest(
         host: String,
         clientName: String,
+        redirectURI: String = Self.redirectURI,
         scopes: [OAuthScope] = [.read],
         locale: Locale = .current
     ) async throws -> OAuthAuthorizationRequest {
@@ -28,19 +29,19 @@ public struct OAuthAuthenticationService: Sendable {
             for: PostV1Apps(
                 host: host,
                 clientName: clientName,
-                redirectURI: Self.redirectURI,
+                redirectURI: redirectURI,
                 scopes: scopes
             )
         ).response
 
         let resolvedApplication = try await application
-        let pkce = await supportsPKCE ? OAuthPKCE.generate() : nil
+        let pkce = try await supportsPKCE ? OAuthPKCE.generate() : nil
         let state = OAuthPKCE.generateState()
 
         let authorizationURL = try WebAuthenticationSessionDataFactory(
             host: host,
             clientID: resolvedApplication.clientID,
-            redirectURI: Self.redirectURI,
+            redirectURI: redirectURI,
             scopes: scopes,
             pkce: pkce,
             state: state
@@ -50,6 +51,7 @@ public struct OAuthAuthenticationService: Sendable {
             host: host,
             application: resolvedApplication,
             authorizationURL: authorizationURL,
+            redirectURI: redirectURI,
             scopes: scopes,
             pkce: pkce,
             state: state
@@ -65,7 +67,7 @@ public struct OAuthAuthenticationService: Sendable {
                 host: request.host,
                 clientID: request.application.clientID,
                 clientSecret: request.application.clientSecret,
-                redirectURI: Self.redirectURI,
+                redirectURI: request.redirectURI,
                 code: code,
                 scopes: request.scopes,
                 codeVerifier: request.pkce?.codeVerifier
@@ -89,6 +91,7 @@ public struct OAuthAuthorizationRequest: Sendable {
     public let host: String
     public let application: MastodonApplication
     public let authorizationURL: URL
+    public let redirectURI: String
     public let scopes: [OAuthScope]
     public let pkce: OAuthPKCE?
     public let state: String

@@ -28,7 +28,7 @@ struct WebAuthenticationSessionDataFactoryTests {
     }
 
     @Test func makeURLWithPKCEAndState() throws {
-        let pkce = OAuthPKCE(codeVerifier: "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk")
+        let pkce = try OAuthPKCE(codeVerifier: "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk")
         let factory = WebAuthenticationSessionDataFactory(
             host: "mastodon.social",
             clientID: "client-id",

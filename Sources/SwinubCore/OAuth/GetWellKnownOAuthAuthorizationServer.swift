@@ -20,6 +20,21 @@ public struct OAuthAuthorizationServerMetadata: Codable, Sendable, Equatable {
     public var supportsS256PKCE: Bool {
         codeChallengeMethodsSupported?.contains("S256") == true
     }
+
+    /// Validates that `issuer` matches `https://<host>` per RFC 8414 §3.3
+    /// (case-insensitive scheme/host, ignoring a trailing slash).
+    public func matchesHost(_ host: String) -> Bool {
+        guard let issuer,
+              let issuerURL = URL(string: issuer),
+              issuerURL.scheme?.lowercased() == "https",
+              let issuerHost = issuerURL.host?.lowercased()
+        else {
+            return false
+        }
+        let path = issuerURL.path
+        let isRootPath = path.isEmpty || path == "/"
+        return isRootPath && issuerHost == host.lowercased()
+    }
 }
 
 /// Discovers a server's OAuth Authorization Server Metadata via `/.well-known/oauth-authorization-server`.
@@ -39,14 +54,25 @@ public struct GetWellKnownOAuthAuthorizationServer: HTTPEndpointRequest, Sendabl
 
 extension EndpointSession {
     /// Checks whether `host` advertises `S256` PKCE support in `/.well-known/oauth-authorization-server`.
-    /// Returns `false` when discovery fails (for example, on Mastodon servers older than 4.3.0).
-    public func supportsS256PKCE(host: String) async -> Bool {
+    /// Falls back to `false` only when the endpoint is explicitly absent (`404`, `405`, or `501`),
+    /// such as on Mastodon servers older than 4.3.0. Cancellation, TLS/transport errors, 5xx errors,
+    /// and RFC 8414 `issuer` mismatches are propagated instead of silently downgrading.
+    public func supportsS256PKCE(host: String) async throws -> Bool {
         do {
             let (metadata, _) = try await response(
                 for: GetWellKnownOAuthAuthorizationServer(host: host)
             )
+            guard metadata.matchesHost(host) else {
+                throw MessageError(
+                    errorDescription: "OAuth authorization server metadata issuer does not match \(host)."
+                )
+            }
             return metadata.supportsS256PKCE
-        } catch {
+        } catch let error as SwinubError
+            where error.httpResponse.status == .notFound
+                || error.httpResponse.status == .methodNotAllowed
+                || error.httpResponse.status == .notImplemented
+        {
             return false
         }
     }

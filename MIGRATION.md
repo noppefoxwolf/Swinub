@@ -1,3 +1,82 @@
+# Migrating from 0.3.x to 0.4.0
+
+Swinub 0.4.0 is a breaking release focused on public API naming consistency
+and stronger ID typing. No compatibility aliases are kept. It also includes
+OAuth PKCE (`S256`), `state` validation, and authorization server metadata
+discovery (`/.well-known/oauth-authorization-server`).
+
+```swift
+// Package.swift
+.package(url: "https://github.com/noppefoxwolf/Swinub", from: "0.4.0")
+```
+
+## API endpoint request renames
+
+Singular/plural and `ByID` suffixes were unified across single-resource endpoints:
+
+| 0.3.x | 0.4.0 |
+| --- | --- |
+| `PutV1Statuses` | `PutV1Status` |
+| `DeleteV1Statuses` | `DeleteV1Status` |
+| `PostV1Lists` | `PostV1List` |
+| `PostV1Circles` | `PostV1Circle` |
+| `PostV1Antennas` | `PostV1Antenna` |
+| `PostV1BookmarkCategories` | `PostV1BookmarkCategory` |
+| `PutV1StatusesEmojiReactions` | `PutV1StatusesEmojiReaction` |
+| `GetV1AccountsByID` | `GetV1Account` |
+| `GetV1NotificationsByID` | `GetV1Notification` |
+
+## Entity and Streaming renames
+
+Generic types were nested under `InstanceV2` (matching `NodeInfo.Usage` and
+`InstanceV1.URLs`), shared instance types were prefixed with `Instance`, and
+redundant or verb-form names were cleaned up:
+
+| 0.3.x | 0.4.0 |
+| --- | --- |
+| `Translate` | `StatusTranslation` |
+| `APIVersions` | `InstanceV2.APIVersions` |
+| `Usage` | `InstanceV2.Usage` |
+| `Registrations` | `InstanceV2.Registrations` |
+| `Contact` | `InstanceV2.Contact` |
+| `Thumbnail` | `InstanceV2.Thumbnail` |
+| `Rule` | `InstanceRule` |
+| `Stats` | `InstanceStats` |
+| `StreamKind` | `StreamingKind` |
+| `StreamingStreamQuery` | `StreamQuery` |
+| `WebAuthenticationSessionDataFactory` | `OAuthAuthorizationURLBuilder` |
+| `PaginationLinks.Link.queryValue(forName:)` | `PaginationLinks.Link.value(for:)` |
+
+## Strongly typed IDs and `id` property unification
+
+Several endpoints now use `id` instead of an entity-specific stored property
+name, and remaining `String` IDs now use typed `*.ID` values:
+
+| Endpoint | 0.3.x | 0.4.0 |
+| --- | --- | --- |
+| `GetV1Media` | `mediaAttachmentID` (internal) | `id` |
+| `GetV1Notification` | `notificationID: Notification.ID` | `id: Notification.ID` |
+| `GetV1ListsAccounts` | `id: String` / `listID: String` | `id: List.ID` |
+| `DeleteV1Filter` | `id: String` / `filterID: String` | `id: FilterV1.ID` |
+| `DeleteV2Filter` | `id: String` / `filterID: String` | `id: Filter.ID` |
+| `GetV2FilterKeywords` | `id: String` / `filterID: String` | `id: Filter.ID` |
+| `GetV2FilterStatuses` | `id: String` / `filterID: String` | `id: Filter.ID` |
+| `PostV2FilterStatuses` | `filterID: String` | `filterID: Filter.ID` |
+
+## File layout changes (no API impact)
+
+Co-located response entities and link decoder types were split into dedicated
+files matching their primary type name:
+
+- `Entity/StatusContext.swift`
+- `Entity/StatusTranslation.swift`
+- `Entity/GetWellKnownNodeInfoResponse.swift`
+- `Entity/OAuthAuthorizationServerMetadata.swift`
+- `Extensions/PaginationLinks.swift`
+- `Extensions/ResponseHeaderLinkDecoder.swift`
+
+---
+
 # Migrating from 0.2.x to 0.3.0
 
 Swinub 0.3.0 is a breaking release. The package was split into layered

@@ -2,7 +2,7 @@ import Foundation
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/#events
 public struct StreamingMessage: Decodable, Sendable {
-    public let streams: [StreamKind]
+    public let streams: [StreamingKind]
     public let event: StreamingEvent
 
     enum CodingKeys: String, CodingKey {
@@ -17,7 +17,7 @@ public struct StreamingMessage: Decodable, Sendable {
         jsonDecoder.dateDecodingStrategy = .iso8601WithOptionalFractionalSeconds
 
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.streams = try container.decode([StreamKind].self, forKey: .streams)
+        self.streams = try container.decode([StreamingKind].self, forKey: .streams)
         let eventType = try container.decode(StreamingEventType.self, forKey: .event)
         switch eventType {
         case .update:

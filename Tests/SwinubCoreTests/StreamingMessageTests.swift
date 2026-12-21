@@ -76,7 +76,7 @@ struct StreamingMessageTests {
         let message = try decode(
             #"{"stream":["future:stream"],"event":"future.event","payload":"{\"a\":1}"}"#
         )
-        #expect(message.streams == [StreamKind(rawValue: "future:stream")])
+        #expect(message.streams == [StreamingKind(rawValue: "future:stream")])
         guard case .unknown(let name, let payload) = message.event else {
             Issue.record("Expected unknown, got \(message.event)")
             return

@@ -5,7 +5,7 @@ public struct InstanceV2: Codable, Sendable {
     public let version: String
     public let description: String
     public let thumbnail: Thumbnail
-    public let rules: [Rule]
+    public let rules: [InstanceRule]
     public let configuration: InstanceConfiguration
     public let contact: Contact
     public let registrations: Registrations
@@ -16,43 +16,45 @@ public struct InstanceV2: Codable, Sendable {
     public let featureQuote: Bool?
 }
 
-/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
-public struct APIVersions: Codable, Sendable {
-    // Added Mastodon 4.3
-    public let mastodon: Int
-}
-
-/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
-public struct Usage: Codable, Sendable {
-    public struct Users: Codable, Sendable {
-        public let activeMonth: Bool
+extension InstanceV2 {
+    /// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
+    public struct APIVersions: Codable, Sendable {
+        // Added Mastodon 4.3
+        public let mastodon: Int
     }
-    public let users: Users
-}
 
-/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
-public struct Registrations: Codable, Sendable {
-    public let enabled: Bool
-    public let approvalRequired: Bool
-    public let reasonRequired: Bool?
-    public let message: String?
-    public let url: String?
-}
+    /// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
+    public struct Usage: Codable, Sendable {
+        public struct Users: Codable, Sendable {
+            public let activeMonth: Bool
+        }
+        public let users: Users
+    }
 
-/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
-public struct Contact: Codable, Sendable {
-    public let email: String
-    public let account: Account?
-}
+    /// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
+    public struct Registrations: Codable, Sendable {
+        public let enabled: Bool
+        public let approvalRequired: Bool
+        public let reasonRequired: Bool?
+        public let message: String?
+        public let url: String?
+    }
 
-/// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
-public struct Thumbnail: Codable, Sendable {
-    public let url: String
-    public let blurhash: String?
+    /// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
+    public struct Contact: Codable, Sendable {
+        public let email: String
+        public let account: Account?
+    }
+
+    /// - SeeAlso: https://docs.joinmastodon.org/entities/Instance/
+    public struct Thumbnail: Codable, Sendable {
+        public let url: String
+        public let blurhash: String?
+    }
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/entities/Rule/
-public struct Rule: Codable, Sendable {
+public struct InstanceRule: Codable, Sendable {
     public let id: ID
     public let text: String
     public let hint: String?
@@ -73,7 +75,7 @@ public struct Rule: Codable, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/entities/V1_Instance/
-public struct Stats: Codable, Sendable {
+public struct InstanceStats: Codable, Sendable {
     public let userCount: Int
     public let statusCount: Int
     public let domainCount: Int

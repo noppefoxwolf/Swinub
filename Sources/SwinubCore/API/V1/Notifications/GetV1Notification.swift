@@ -2,7 +2,7 @@ import Foundation
 import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/notifications/#get
-public struct GetV1NotificationsByID: HTTPEndpointRequest, Sendable {
+public struct GetV1Notification: HTTPEndpointRequest, Sendable {
     public typealias Response = Notification
 
     public init(id: Notification.ID, authorization: Authorization) {

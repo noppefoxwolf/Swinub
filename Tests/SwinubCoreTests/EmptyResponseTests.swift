@@ -10,13 +10,13 @@ struct EmptyResponseTests {
     }
 
     @Test func decodesEmptyObject() throws {
-        let request = DeleteV1Statuses(id: .init(rawValue: "10"), authorization: authorization)
+        let request = DeleteV1Status(id: .init(rawValue: "10"), authorization: authorization)
         #expect(try request.decode(Data("{}".utf8)) == EmptyResponse())
     }
 
     /// Some servers answer empty-body endpoints with 204 and no body.
     @Test func decodesEmptyBody() throws {
-        let request = DeleteV1Statuses(id: .init(rawValue: "10"), authorization: authorization)
+        let request = DeleteV1Status(id: .init(rawValue: "10"), authorization: authorization)
         #expect(try request.decode(Data()) == EmptyResponse())
         #expect(try request.decode(Data(" \n".utf8)) == EmptyResponse())
     }

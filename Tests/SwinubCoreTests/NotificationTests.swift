@@ -21,7 +21,7 @@ struct NotificationTests {
         request.types = []
         #expect(!request.queryItems.contains { $0.name == "types[]" })
 
-        var detail = GetV1NotificationsByID(id: .init(rawValue: "1"), authorization: authorization)
+        var detail = GetV1Notification(id: .init(rawValue: "1"), authorization: authorization)
         #expect(detail.queryItems.isEmpty)
         detail.supportedTypes = []
         #expect(detail.queryItems == [URLQueryItem(name: "supported_types[]", value: "")])

@@ -2,7 +2,7 @@ import Foundation
 import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/lists/#create
-public struct PostV1Lists: HTTPEndpointRequest, Sendable {
+public struct PostV1List: HTTPEndpointRequest, Sendable {
     public typealias Response = List
 
     public init(

@@ -123,7 +123,7 @@ struct Lists: AsyncParsableCommand {
                 accessToken: accessToken
             )
             let list = try await SwinubDefaults.session.response(
-                for: PostV1Lists(
+                for: PostV1List(
                     title: title,
                     repliesPolicy: parsedRepliesPolicy,
                     exclusive: exclusive,

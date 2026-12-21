@@ -140,7 +140,7 @@ struct TransportResponseTests {
 
     /// A 204 with no body must not fail an `EmptyResponse` endpoint.
     @Test func emptyBody204DecodesAsEmptyResponse() throws {
-        let request = DeleteV1Statuses(id: .init(rawValue: "10"), authorization: authorization)
+        let request = DeleteV1Status(id: .init(rawValue: "10"), authorization: authorization)
         let (response, httpResponse) = try decodeTransportResponse(
             for: request,
             data: Data(),

@@ -2,7 +2,7 @@ import Foundation
 import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/statuses/#edit
-public struct PutV1Statuses: HTTPEndpointRequest, Sendable {
+public struct PutV1Status: HTTPEndpointRequest, Sendable {
     public typealias Response = Status
 
     public struct Parameters: Sendable {

@@ -76,7 +76,7 @@ struct ListsTests {
 
     @Test
     func postListsRequest() throws {
-        let endpoint = PostV1Lists(
+        let endpoint = PostV1List(
             title: "Friends",
             repliesPolicy: .followed,
             exclusive: true,

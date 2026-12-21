@@ -7,7 +7,7 @@ import Testing
 struct PutV1StatusesTests {
     @Test
     func request() throws {
-        var parameters = PutV1Statuses.Parameters()
+        var parameters = PutV1Status.Parameters()
         parameters.status = "edited"
         parameters.spoilerText = "CW"
         parameters.sensitive = true
@@ -20,7 +20,7 @@ struct PutV1StatusesTests {
             accountID: .init(rawValue: "account-1"),
             accessToken: "token"
         )
-        let endpoint = PutV1Statuses(
+        let endpoint = PutV1Status(
             id: .init(rawValue: "status-1"),
             parameters: parameters,
             authorization: authorization
@@ -46,14 +46,14 @@ struct PutV1StatusesTests {
 
     @Test
     func pollParameters() throws {
-        var parameters = PutV1Statuses.Parameters()
+        var parameters = PutV1Status.Parameters()
         parameters.pollOptions = ["Yes", "", "No"]
         parameters.pollExpiresIn = 3_600
         parameters.pollMultiple = true
         parameters.pollHideTotals = true
 
         let authorization = Authorization(host: "", accountID: .init(rawValue: ""), accessToken: "")
-        let endpoint = PutV1Statuses(
+        let endpoint = PutV1Status(
             id: .init(rawValue: "status-1"),
             parameters: parameters,
             authorization: authorization

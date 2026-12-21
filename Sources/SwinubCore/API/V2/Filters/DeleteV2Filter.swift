@@ -6,17 +6,17 @@ public struct DeleteV2Filter: HTTPEndpointRequest, Sendable {
     public typealias Response = EmptyResponse
 
     public init(
-        id: String,
+        id: Filter.ID,
         authorization: Authorization
     ) {
         self.authorization = authorization
-        self.filterID = id
+        self.id = id
     }
     public let authorization: Authorization
-    public let filterID: String
+    public let id: Filter.ID
 
     public var host: String { authorization.host }
-    public var path: String { "/api/v2/filters/\(filterID)" }
+    public var path: String { "/api/v2/filters/\(id)" }
     public let method: HTTPRequest.Method = .delete
 }
 

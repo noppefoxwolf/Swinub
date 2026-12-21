@@ -7,12 +7,12 @@ public struct GetV1Media: HTTPEndpointRequest, Sendable {
 
     public init(id: MediaAttachment.ID, authorization: Authorization) {
         self.authorization = authorization
-        self.mediaAttachmentID = id
+        self.id = id
     }
 
     public let authorization: Authorization
-    let mediaAttachmentID: MediaAttachment.ID
+    let id: MediaAttachment.ID
     public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
-    public var path: String { "/api/v1/media/\(mediaAttachmentID.rawValue)" }
+    public var path: String { "/api/v1/media/\(id.rawValue)" }
 }

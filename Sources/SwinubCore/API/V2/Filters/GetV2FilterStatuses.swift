@@ -5,14 +5,14 @@ import HTTPTypes
 public struct GetV2FilterStatuses: HTTPEndpointRequest, Sendable {
     public typealias Response = [FilterStatus]
 
-    public init(id: String, authorization: Authorization) {
+    public init(id: Filter.ID, authorization: Authorization) {
         self.authorization = authorization
-        self.filterID = id
+        self.id = id
     }
 
     public let authorization: Authorization
-    public let filterID: String
+    public let id: Filter.ID
     public var host: String { authorization.host }
-    public var path: String { "/api/v2/filters/\(filterID)/statuses" }
+    public var path: String { "/api/v2/filters/\(id)/statuses" }
     public let method: HTTPRequest.Method = .get
 }

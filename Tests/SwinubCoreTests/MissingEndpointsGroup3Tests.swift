@@ -138,7 +138,7 @@ struct MissingEndpointsGroup3Tests {
     @Test
     func filterRequests() throws {
         #expect(
-            GetV2FilterKeywords(id: "1", authorization: authorization).path
+            GetV2FilterKeywords(id: .init(rawValue: "1"), authorization: authorization).path
                 == "/api/v2/filters/1/keywords"
         )
         #expect(
@@ -154,11 +154,11 @@ struct MissingEndpointsGroup3Tests {
         #expect(put.path == "/api/v2/filters/keywords/2")
 
         #expect(
-            GetV2FilterStatuses(id: "1", authorization: authorization).path
+            GetV2FilterStatuses(id: .init(rawValue: "1"), authorization: authorization).path
                 == "/api/v2/filters/1/statuses"
         )
         let post = PostV2FilterStatuses(
-            filterID: "1",
+            filterID: .init(rawValue: "1"),
             statusID: .init(rawValue: "3"),
             authorization: authorization
         )

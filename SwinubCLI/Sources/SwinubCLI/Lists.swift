@@ -257,7 +257,7 @@ struct Lists: AsyncParsableCommand {
             )
             let accounts = try await SwinubDefaults.session.response(
                 for: GetV1ListsAccounts(
-                    id: id,
+                    id: .init(rawValue: id),
                     maxID: maxID.map(Account.ID.init(rawValue:)),
                     sinceID: sinceID.map(Account.ID.init(rawValue:)),
                     minID: minID.map(Account.ID.init(rawValue:)),

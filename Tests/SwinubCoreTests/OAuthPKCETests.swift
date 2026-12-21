@@ -123,6 +123,50 @@ struct OAuthPKCETests {
         #expect(supported.matchesHost("mastodon.social") == true)
         #expect(supported.matchesHost("MASTODON.SOCIAL") == true)
         #expect(supported.matchesHost("evil.example") == false)
+        #expect(OAuthAuthorizationServerMetadata(
+            issuer: "https://mastodon.social?foo=bar",
+            authorizationEndpoint: nil,
+            tokenEndpoint: nil,
+            revocationEndpoint: nil,
+            userinfoEndpoint: nil,
+            scopesSupported: nil,
+            responseTypesSupported: nil,
+            grantTypesSupported: nil,
+            codeChallengeMethodsSupported: ["S256"]
+        ).matchesHost("mastodon.social") == false)
+        #expect(OAuthAuthorizationServerMetadata(
+            issuer: "https://mastodon.social#frag",
+            authorizationEndpoint: nil,
+            tokenEndpoint: nil,
+            revocationEndpoint: nil,
+            userinfoEndpoint: nil,
+            scopesSupported: nil,
+            responseTypesSupported: nil,
+            grantTypesSupported: nil,
+            codeChallengeMethodsSupported: ["S256"]
+        ).matchesHost("mastodon.social") == false)
+        #expect(OAuthAuthorizationServerMetadata(
+            issuer: "https://user:pass@mastodon.social/",
+            authorizationEndpoint: nil,
+            tokenEndpoint: nil,
+            revocationEndpoint: nil,
+            userinfoEndpoint: nil,
+            scopesSupported: nil,
+            responseTypesSupported: nil,
+            grantTypesSupported: nil,
+            codeChallengeMethodsSupported: ["S256"]
+        ).matchesHost("mastodon.social") == false)
+        #expect(OAuthAuthorizationServerMetadata(
+            issuer: "https://mastodon.social:8443",
+            authorizationEndpoint: nil,
+            tokenEndpoint: nil,
+            revocationEndpoint: nil,
+            userinfoEndpoint: nil,
+            scopesSupported: nil,
+            responseTypesSupported: nil,
+            grantTypesSupported: nil,
+            codeChallengeMethodsSupported: ["S256"]
+        ).matchesHost("mastodon.social") == false)
 
         let plainOnlyJSON = Data(
             #"""
@@ -155,6 +199,16 @@ struct OAuthPKCETests {
             (Data(), HTTPResponse(status: .notFound))
         }
         #expect(try await notFoundSession.supportsS256PKCE(host: "mastodon.social") == false)
+
+        let goneSession = StubSession { _ in
+            (Data(), HTTPResponse(status: .gone))
+        }
+        #expect(try await goneSession.supportsS256PKCE(host: "mastodon.social") == false)
+
+        let htmlFallbackSession = StubSession { _ in
+            (Data("<html><body>Not found</body></html>".utf8), HTTPResponse(status: .ok))
+        }
+        #expect(try await htmlFallbackSession.supportsS256PKCE(host: "mastodon.social") == false)
 
         let serverErrorSession = StubSession { _ in
             (Data(), HTTPResponse(status: .internalServerError))

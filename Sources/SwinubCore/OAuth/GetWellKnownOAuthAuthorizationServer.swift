@@ -21,13 +21,18 @@ public struct OAuthAuthorizationServerMetadata: Codable, Sendable, Equatable {
         codeChallengeMethodsSupported?.contains("S256") == true
     }
 
-    /// Validates that `issuer` matches `https://<host>` per RFC 8414 §3.3
-    /// (case-insensitive scheme/host, ignoring a trailing slash).
+    /// Validates that `issuer` matches `https://<host>` per RFC 8414 §2 / §3.3
+    /// (case-insensitive scheme/host, ignoring a trailing slash, rejecting userinfo/query/fragment/non-443 ports).
     public func matchesHost(_ host: String) -> Bool {
         guard let issuer,
               let issuerURL = URL(string: issuer),
               issuerURL.scheme?.lowercased() == "https",
-              let issuerHost = issuerURL.host?.lowercased()
+              let issuerHost = issuerURL.host?.lowercased(),
+              issuerURL.user == nil,
+              issuerURL.password == nil,
+              issuerURL.query == nil,
+              issuerURL.fragment == nil,
+              issuerURL.port == nil || issuerURL.port == 443
         else {
             return false
         }
@@ -54,9 +59,10 @@ public struct GetWellKnownOAuthAuthorizationServer: HTTPEndpointRequest, Sendabl
 
 extension EndpointSession {
     /// Checks whether `host` advertises `S256` PKCE support in `/.well-known/oauth-authorization-server`.
-    /// Falls back to `false` only when the endpoint is explicitly absent (`404`, `405`, or `501`),
-    /// such as on Mastodon servers older than 4.3.0. Cancellation, TLS/transport errors, 5xx errors,
-    /// and RFC 8414 `issuer` mismatches are propagated instead of silently downgrading.
+    /// Falls back to `false` when the endpoint is explicitly absent (`404`, `405`, `410`, or `501`)
+    /// or returns a non-JSON response (such as a `200` HTML SPA fallback on compatible servers).
+    /// Cancellation, TLS/transport errors, other `5xx` errors, and RFC 8414 `issuer` mismatches
+    /// are propagated instead of silently downgrading.
     public func supportsS256PKCE(host: String) async throws -> Bool {
         do {
             let (metadata, _) = try await response(
@@ -71,8 +77,11 @@ extension EndpointSession {
         } catch let error as SwinubError
             where error.httpResponse.status == .notFound
                 || error.httpResponse.status == .methodNotAllowed
+                || error.httpResponse.status == .gone
                 || error.httpResponse.status == .notImplemented
         {
+            return false
+        } catch is DecodingError {
             return false
         }
     }

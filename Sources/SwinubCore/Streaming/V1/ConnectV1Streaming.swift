@@ -5,7 +5,7 @@ import HTTPTypes
 public struct ConnectV1Streaming: StreamingEndpointRequest {
     public typealias Response = StreamingMessage
 
-    public let stream: StreamingStreamQuery?
+    public let stream: StreamQuery?
     private let explicitHost: String?
     public var authorization: Authorization?
     public var host: String { explicitHost ?? authorization?.host ?? "" }
@@ -34,7 +34,7 @@ public struct ConnectV1Streaming: StreamingEndpointRequest {
     public init(
         host: String,
         authorization: Authorization? = nil,
-        stream: StreamingStreamQuery? = nil
+        stream: StreamQuery? = nil
     ) {
         self.explicitHost = host
         self.authorization = authorization
@@ -44,7 +44,7 @@ public struct ConnectV1Streaming: StreamingEndpointRequest {
     /// Connects to the streaming endpoint using the host from `authorization`.
     public init(
         authorization: Authorization,
-        stream: StreamingStreamQuery? = nil
+        stream: StreamQuery? = nil
     ) {
         self.explicitHost = nil
         self.authorization = authorization
@@ -52,7 +52,7 @@ public struct ConnectV1Streaming: StreamingEndpointRequest {
     }
 
     /// Connects to a single stream on the given host.
-    public init(stream: StreamingStreamQuery, host: String) {
+    public init(stream: StreamQuery, host: String) {
         self.explicitHost = host
         self.authorization = nil
         self.stream = stream

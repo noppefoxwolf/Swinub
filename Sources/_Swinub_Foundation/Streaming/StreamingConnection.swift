@@ -67,7 +67,7 @@ public actor StreamingConnection {
     private let continuation: AsyncStream<StreamingConnectionEvent>.Continuation
 
     public private(set) var state: StreamingState = .disconnected
-    public private(set) var subscriptions: Set<StreamingStreamQuery> = []
+    public private(set) var subscriptions: Set<StreamQuery> = []
 
     private let configuration: StreamingConfiguration
     private let makeSocket: @Sendable () throws -> any StreamingSocket
@@ -170,20 +170,20 @@ public actor StreamingConnection {
     ///
     /// If not currently connected, the subscription is recorded and sent
     /// automatically as soon as the connection opens.
-    public func subscribe(_ stream: StreamingStreamQuery) async {
+    public func subscribe(_ stream: StreamQuery) async {
         guard subscriptions.insert(stream).inserted else { return }
         await sendIfConnected(.subscribe(stream))
     }
 
     /// Unsubscribes from a stream on this multiplexed connection.
-    public func unsubscribe(_ stream: StreamingStreamQuery) async {
+    public func unsubscribe(_ stream: StreamQuery) async {
         guard subscriptions.remove(stream) != nil else { return }
         await sendIfConnected(.unsubscribe(stream))
     }
 
     /// Replaces the active subscription set, sending only the added/removed
     /// commands when connected.
-    public func setSubscriptions(_ newSubscriptions: Set<StreamingStreamQuery>) async {
+    public func setSubscriptions(_ newSubscriptions: Set<StreamQuery>) async {
         let removed = subscriptions.subtracting(newSubscriptions)
         let added = newSubscriptions.subtracting(subscriptions)
         subscriptions = newSubscriptions

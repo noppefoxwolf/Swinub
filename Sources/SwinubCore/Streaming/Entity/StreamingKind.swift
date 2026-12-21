@@ -26,7 +26,7 @@ public struct StreamingKind: RawRepresentable, Codable, Equatable, Hashable, Sen
 }
 
 // https://docs.joinmastodon.org/methods/streaming/#events
-public enum StreamingStreamQuery: Codable, Equatable, Hashable, Sendable {
+public enum StreamQuery: Codable, Equatable, Hashable, Sendable {
     case `public`
     case publicMedia
     case publicLocal

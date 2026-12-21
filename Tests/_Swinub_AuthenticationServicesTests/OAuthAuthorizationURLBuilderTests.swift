@@ -4,10 +4,10 @@ import Testing
 
 @testable import _Swinub_AuthenticationServices
 
-@Suite("WebAuthenticationSessionDataFactoryTests")
-struct WebAuthenticationSessionDataFactoryTests {
+@Suite("OAuthAuthorizationURLBuilderTests")
+struct OAuthAuthorizationURLBuilderTests {
     @Test func makeURL() async throws {
-        let factory = WebAuthenticationSessionDataFactory(
+        let factory = OAuthAuthorizationURLBuilder(
             host: "",
             clientID: "",
             redirectURI: "",
@@ -29,7 +29,7 @@ struct WebAuthenticationSessionDataFactoryTests {
 
     @Test func makeURLWithPKCEAndState() throws {
         let pkce = try OAuthPKCE(codeVerifier: "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk")
-        let factory = WebAuthenticationSessionDataFactory(
+        let factory = OAuthAuthorizationURLBuilder(
             host: "mastodon.social",
             clientID: "client-id",
             redirectURI: "callback://",

@@ -105,7 +105,7 @@ extension Auth {
                 )
             ).response
 
-            let authorizationURL = try WebAuthenticationSessionDataFactory(
+            let authorizationURL = try OAuthAuthorizationURLBuilder(
                 host: host,
                 clientID: application.clientID,
                 redirectURI: redirectURI,

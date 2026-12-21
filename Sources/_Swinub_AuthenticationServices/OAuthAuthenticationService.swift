@@ -38,7 +38,7 @@ public struct OAuthAuthenticationService: Sendable {
         let pkce = (try await supportsPKCE) ? OAuthPKCE.generate() : nil
         let state = OAuthPKCE.generateState()
 
-        let authorizationURL = try WebAuthenticationSessionDataFactory(
+        let authorizationURL = try OAuthAuthorizationURLBuilder(
             host: host,
             clientID: resolvedApplication.clientID,
             redirectURI: redirectURI,

@@ -35,7 +35,7 @@ struct HeaderLinkDecoderTests {
         #expect(links.next?.offset == 40)
         #expect(links.next?.offsetCursor == OffsetCursor(offset: 40))
         #expect(links.previous?.offset == 0)
-        #expect(links.next?.queryValue(forName: "limit") == "20")
+        #expect(links.next?.value(for: "limit") == "20")
         #expect(
             links.next?.queryItems == [
                 .init(name: "offset", value: "40"),
@@ -53,7 +53,7 @@ struct HeaderLinkDecoderTests {
             #"<https://mastodon.social/api/v2/search?q=swift&offset=20>; rel="next"; type="application/json""#
         let links = ResponseHeaderLinkDecoder().decodeLinks(from: linkHeader)
         #expect(links.next?.offset == 20)
-        #expect(links.next?.queryValue(forName: "q") == "swift")
+        #expect(links.next?.value(for: "q") == "swift")
         #expect(links.previous == nil)
     }
 

@@ -36,18 +36,18 @@ public struct PaginationLinks: Equatable, Sendable {
             self.queryItems = queryItems
         }
 
-        public func queryValue(forName name: String) -> String? {
+        public func value(for name: String) -> String? {
             queryItems.first(where: { $0.name == name })?.value
         }
 
         /// The `max_id` query value, if present.
-        public var maxID: String? { queryValue(forName: "max_id") }
+        public var maxID: String? { value(for: "max_id") }
 
         /// The `min_id` query value, if present.
-        public var minID: String? { queryValue(forName: "min_id") }
+        public var minID: String? { value(for: "min_id") }
 
         /// The `offset` query value, if present and numeric.
-        public var offset: Int? { queryValue(forName: "offset").flatMap(Int.init) }
+        public var offset: Int? { value(for: "offset").flatMap(Int.init) }
 
         public var nextCursor: NextCursor? { maxID.map(NextCursor.init(maxID:)) }
         public var previousCursor: PreviousCursor? { minID.map(PreviousCursor.init(minID:)) }

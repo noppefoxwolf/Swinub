@@ -20,7 +20,7 @@ struct LoginExampleView: View {
                     )
                     return try await SwinubDefaults.session.response(for: request).response
                 }()
-                let dataFactory = WebAuthenticationSessionDataFactory(
+                let dataFactory = OAuthAuthorizationURLBuilder(
                     host: host,
                     clientID: app.clientID,
                     redirectURI: app.redirectURI

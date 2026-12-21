@@ -16,8 +16,3 @@ public struct GetV1StatusesContext: HTTPEndpointRequest, Sendable {
     public var path: String { "/api/v1/statuses/\(statusID)/context" }
 }
 
-/// - SeeAlso: https://docs.joinmastodon.org/entities/Context/
-public struct StatusContext: Codable, Sendable {
-    public let ancestors: [Status]
-    public let descendants: [Status]
-}

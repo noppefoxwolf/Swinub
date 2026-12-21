@@ -3,17 +3,28 @@ import SwinubCore
 
 /// Creates data for `ASWebAuthenticationSession`-based OAuth authorization.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/oauth/#authorize
-public struct WebAuthenticationSessionDataFactory {
-    let host: String
-    let clientID: String
-    let redirectURI: String
-    let scopes: [OAuthScope]
+public struct WebAuthenticationSessionDataFactory: Sendable {
+    public let host: String
+    public let clientID: String
+    public let redirectURI: String
+    public let scopes: [OAuthScope]
+    public let pkce: OAuthPKCE?
+    public let state: String?
 
-    public init(host: String, clientID: String, redirectURI: String, scopes: [OAuthScope] = [.read]) {
+    public init(
+        host: String,
+        clientID: String,
+        redirectURI: String,
+        scopes: [OAuthScope] = [.read],
+        pkce: OAuthPKCE? = nil,
+        state: String? = nil
+    ) {
         self.host = host
         self.clientID = clientID
         self.redirectURI = redirectURI
         self.scopes = scopes
+        self.pkce = pkce
+        self.state = state
     }
 
     /// https://docs.joinmastodon.org/methods/oauth/#authorize
@@ -24,8 +35,7 @@ public struct WebAuthenticationSessionDataFactory {
         urlComponents.scheme = "https"
         urlComponents.host = host
         urlComponents.path = "/oauth/authorize"
-        urlComponents.queryItems = [
-
+        var queryItems = [
             // Should be set equal to code.
             URLQueryItem(name: "response_type", value: "code"),
 
@@ -44,6 +54,17 @@ public struct WebAuthenticationSessionDataFactory {
                 value: locale.identifier
             ),
         ]
+
+        if let pkce {
+            queryItems.append(URLQueryItem(name: "code_challenge", value: pkce.codeChallenge))
+            queryItems.append(URLQueryItem(name: "code_challenge_method", value: pkce.codeChallengeMethod))
+        }
+
+        if let state {
+            queryItems.append(URLQueryItem(name: "state", value: state))
+        }
+
+        urlComponents.queryItems = queryItems
         let url = urlComponents.url
         guard let url else {
             throw AuthenticationServicesError(errorDescription: "Can not make auth url.")

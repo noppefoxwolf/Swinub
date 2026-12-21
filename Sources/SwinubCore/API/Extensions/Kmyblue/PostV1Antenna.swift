@@ -3,7 +3,7 @@ import HTTPTypes
 
 /// Kmyblue extension API (not part of the upstream Mastodon API).
 /// - SeeAlso: https://github.com/kmycode/mastodon/wiki/アンテナAPI
-public struct PostV1Antennas: HTTPEndpointRequest, Sendable {
+public struct PostV1Antenna: HTTPEndpointRequest, Sendable {
     public typealias Response = Antenna
 
     public init(title: String, listID: List.ID? = nil, insertFeeds: Bool? = nil, stl: Bool? = nil, ltl: Bool? = nil, withMediaOnly: Bool? = nil, ignoreReblog: Bool? = nil, favourite: Bool? = nil, authorization: Authorization) {

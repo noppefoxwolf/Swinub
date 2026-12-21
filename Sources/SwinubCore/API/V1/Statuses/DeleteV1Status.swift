@@ -2,7 +2,7 @@ import Foundation
 import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/statuses/#delete
-public struct DeleteV1Statuses: HTTPEndpointRequest, Sendable {
+public struct DeleteV1Status: HTTPEndpointRequest, Sendable {
     public typealias Response = EmptyResponse
 
     public init(id: Status.ID, authorization: Authorization) {

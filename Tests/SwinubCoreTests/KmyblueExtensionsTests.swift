@@ -20,7 +20,7 @@ struct KmyblueExtensionsTests {
         #expect(get.method == .get)
         #expect(get.path == "/api/v1/antennas")
 
-        let post = PostV1Antennas(title: "news", stl: true, authorization: authorization)
+        let post = PostV1Antenna(title: "news", stl: true, authorization: authorization)
         #expect(post.method == .post)
         #expect(post.path == "/api/v1/antennas")
 
@@ -61,7 +61,7 @@ struct KmyblueExtensionsTests {
         let statuses = GetV1CircleStatuses(id: .init(rawValue: "3"), authorization: authorization)
         #expect(statuses.path == "/api/v1/circles/3/statuses")
 
-        let categories = PostV1BookmarkCategories(title: "later", authorization: authorization)
+        let categories = PostV1BookmarkCategory(title: "later", authorization: authorization)
         #expect(categories.method == .post)
         #expect(categories.path == "/api/v1/bookmark_categories")
 

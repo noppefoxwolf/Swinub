@@ -41,14 +41,14 @@ struct Edit: AsyncParsableCommand {
             host: host,
             accessToken: accessToken
         )
-        var parameters = PutV1Statuses.Parameters()
+        var parameters = PutV1Status.Parameters()
         parameters.status = status
         parameters.spoilerText = spoilerText
         parameters.sensitive = sensitive
         parameters.language = language.map(Locale.Language.init(identifier:))
 
         let editedStatus = try await SwinubDefaults.session.response(
-            for: PutV1Statuses(
+            for: PutV1Status(
                 id: Status.ID(rawValue: statusID),
                 parameters: parameters,
                 authorization: authorization

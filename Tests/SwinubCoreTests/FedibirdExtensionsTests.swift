@@ -23,7 +23,7 @@ struct FedibirdExtensionsTests {
         let tag = try GetV1FavouriteTags(authorization: authorization)
             .decode(Data(#"[{"id":"2","name":"fedibird","updated_at":"2026-01-02T03:04:05.678Z"}]"#.utf8))
         #expect(tag.first?.name == "fedibird")
-        let circle = try PostV1Circles(title: "friends", authorization: authorization)
+        let circle = try PostV1Circle(title: "friends", authorization: authorization)
             .decode(Data(#"{"id":"3","title":"friends"}"#.utf8))
         #expect(circle.title == "friends")
     }

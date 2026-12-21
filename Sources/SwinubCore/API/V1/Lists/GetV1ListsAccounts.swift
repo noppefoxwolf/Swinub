@@ -6,7 +6,7 @@ public struct GetV1ListsAccounts: HTTPEndpointRequest, Sendable {
     public typealias Response = [Account]
 
     public init(
-        id: String,
+        id: List.ID,
         maxID: Account.ID? = nil,
         sinceID: Account.ID? = nil,
         minID: Account.ID? = nil,
@@ -14,7 +14,7 @@ public struct GetV1ListsAccounts: HTTPEndpointRequest, Sendable {
         authorization: Authorization
     ) {
         self.authorization = authorization
-        self.listID = id
+        self.id = id
         self.maxID = maxID
         self.sinceID = sinceID
         self.minID = minID
@@ -22,14 +22,14 @@ public struct GetV1ListsAccounts: HTTPEndpointRequest, Sendable {
     }
 
     public let authorization: Authorization
-    public let listID: String
+    public let id: List.ID
     public let maxID: Account.ID?
     public let sinceID: Account.ID?
     public let minID: Account.ID?
     public let limit: Int?
     public var host: String { authorization.host }
     public let method: HTTPRequest.Method = .get
-    public var path: String { "/api/v1/lists/\(listID)/accounts" }
+    public var path: String { "/api/v1/lists/\(id)/accounts" }
     public var queryItems: [URLQueryItem] {
         var items: [URLQueryItem] = []
         if let maxID {

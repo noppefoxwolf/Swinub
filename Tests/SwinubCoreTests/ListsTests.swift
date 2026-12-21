@@ -139,7 +139,7 @@ struct ListsTests {
     @Test
     func getListAccountsRequest() {
         let endpoint = GetV1ListsAccounts(
-            id: "13585",
+            id: .init(rawValue: "13585"),
             maxID: .init(rawValue: "100"),
             sinceID: .init(rawValue: "10"),
             minID: .init(rawValue: "20"),

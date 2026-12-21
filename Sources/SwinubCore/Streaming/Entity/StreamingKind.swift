@@ -4,7 +4,7 @@ import Foundation
 /// values, so unknown stream names decode instead of failing the whole
 /// message.
 /// - SeeAlso: https://docs.joinmastodon.org/methods/streaming/
-public struct StreamKind: RawRepresentable, Codable, Equatable, Hashable, Sendable {
+public struct StreamingKind: RawRepresentable, Codable, Equatable, Hashable, Sendable {
     public let rawValue: String
 
     public init(rawValue: String) {
@@ -40,7 +40,7 @@ public enum StreamingStreamQuery: Codable, Equatable, Hashable, Sendable {
     case list(id: String)
     case direct
 
-    var kind: StreamKind {
+    var kind: StreamingKind {
         switch self {
         case .public: .public
         case .publicMedia: .publicMedia

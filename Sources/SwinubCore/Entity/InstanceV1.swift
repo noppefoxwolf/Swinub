@@ -7,10 +7,10 @@ public struct InstanceV1: Codable, Sendable {
     public let shortDescription: String?
     public let description: String
     public let version: String
-    public let stats: Stats
+    public let stats: InstanceStats
     // Optional because some servers omit rules.
     // https://pawoo.net
-    public let rules: [Rule]?
+    public let rules: [InstanceRule]?
 
     public let urls: URLs?
 
@@ -46,8 +46,8 @@ extension InstanceV1 {
         self.shortDescription = try container.decodeIfPresent(String.self, forKey: .shortDescription)
         self.description = try container.decode(String.self, forKey: .description)
         self.version = try container.decode(String.self, forKey: .version)
-        self.stats = try container.decode(Stats.self, forKey: .stats)
-        self.rules = try container.decodeIfPresent([Rule].self, forKey: .rules)
+        self.stats = try container.decode(InstanceStats.self, forKey: .stats)
+        self.rules = try container.decodeIfPresent([InstanceRule].self, forKey: .rules)
         self.urls = try container.decodeIfPresent(URLs.self, forKey: .urls)
         self.thumbnail = try container.decodeLenientURLIfPresent(forKey: .thumbnail)
         self.configuration = try container.decodeIfPresent(InstanceConfiguration.self, forKey: .configuration)

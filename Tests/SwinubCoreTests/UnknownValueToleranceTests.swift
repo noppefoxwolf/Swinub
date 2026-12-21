@@ -6,10 +6,10 @@ import Testing
 struct UnknownValueToleranceTests {
     @Test func streamKindDecodesUnknownValue() throws {
         let decoded = try JSONDecoder().decode(
-            [StreamKind].self,
+            [StreamingKind].self,
             from: Data(#"["user","future:stream"]"#.utf8)
         )
-        #expect(decoded == [.user, StreamKind(rawValue: "future:stream")])
+        #expect(decoded == [.user, StreamingKind(rawValue: "future:stream")])
         let encoded = try JSONEncoder().encode(decoded)
         #expect(String(decoding: encoded, as: UTF8.self) == #"["user","future:stream"]"#)
     }

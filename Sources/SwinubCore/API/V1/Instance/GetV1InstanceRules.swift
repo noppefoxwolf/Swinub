@@ -3,7 +3,7 @@ import HTTPTypes
 
 // https://docs.joinmastodon.org/methods/instance/#rules
 public struct GetV1InstanceRules: HTTPEndpointRequest, Sendable {
-    public typealias Response = [Rule]
+    public typealias Response = [InstanceRule]
     public typealias AuthorizationValue = Authorization?
 
     public init(host: String, authorization: Authorization? = nil) {

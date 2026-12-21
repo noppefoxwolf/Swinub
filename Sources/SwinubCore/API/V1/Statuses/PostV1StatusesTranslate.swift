@@ -3,7 +3,7 @@ import HTTPTypes
 
 /// - SeeAlso: https://docs.joinmastodon.org/methods/statuses/#translate
 public struct PostV1StatusesTranslate: HTTPEndpointRequest, Sendable {
-    public typealias Response = Translate
+    public typealias Response = StatusTranslation
 
     /// ISO 639 language code
     public init(id: Status.ID, language: String? = nil, authorization: Authorization) {
@@ -26,7 +26,7 @@ public struct PostV1StatusesTranslate: HTTPEndpointRequest, Sendable {
 }
 
 /// - SeeAlso: https://docs.joinmastodon.org/entities/Translation/
-public struct Translate: Codable, Sendable {
+public struct StatusTranslation: Codable, Sendable {
     public let content: String
     public let detectedSourceLanguage: String
     public let provider: String

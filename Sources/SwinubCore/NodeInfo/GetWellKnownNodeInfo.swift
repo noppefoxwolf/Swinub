@@ -1,12 +1,6 @@
 import Foundation
 import HTTPTypes
 
-/// Response of the NodeInfo discovery endpoint (`/.well-known/nodeinfo`).
-/// - SeeAlso: https://nodeinfo.diaspora.software/
-public struct GetWellKnownNodeInfoResponse: Codable, Sendable {
-    public let links: [NodeInfoLink]
-}
-
 /// Discovers a server's NodeInfo document via `/.well-known/nodeinfo`.
 /// - SeeAlso: https://nodeinfo.diaspora.software/
 public struct GetWellKnownNodeInfo: HTTPEndpointRequest, Sendable {
